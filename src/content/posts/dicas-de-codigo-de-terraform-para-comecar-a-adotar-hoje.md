@@ -1,13 +1,14 @@
 ---
 title: Dicas de código de Terraform para começar a adotar HOJE
 description: ''
-pubDate: '2027-01-05'
+pubDate: '2026-12-31'
 slug: dicas-de-codigo-de-terraform-para-comecar-a-adotar-hoje
 tags:
 - Azure
 - Terraform
 draft: false
 accessTier: public
+featureImage: https://cloudsquad.blob.core.windows.net/ghost-content/images/2026/12/ai-logo-do-terraform-branco-e-fundo-roxo-na-1798761330.png
 ---
 
 <h1>Introdução</h1>
