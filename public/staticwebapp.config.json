@@ -9,6 +9,10 @@
       "allowedRoles": ["admin"]
     },
     {
+      "route": "/api/media/*",
+      "allowedRoles": ["admin"]
+    },
+    {
       "route": "/.auth/login/aad",
       "statusCode": 404
     }

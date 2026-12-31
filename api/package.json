@@ -1,0 +1,9 @@
+{
+  "name": "cloudsquad-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Managed Functions do CloudSquad para upload e listagem no Azure Blob Storage",
+  "dependencies": {
+    "@azure/storage-blob": "^12.26.0"
+  }
+}

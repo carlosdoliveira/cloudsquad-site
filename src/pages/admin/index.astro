@@ -289,6 +289,54 @@ const analyticsConfigured = Boolean(
         </div>
       </div>
 
+      <!-- Upload Direto para Azure Blob Storage -->
+      <div class="hero-card" style="margin-bottom:2rem;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+          <h2 style="font-size:1.2rem;margin:0;">Upload de Mídia → Azure Blob Storage</h2>
+          <span style="font-size:0.8rem;color:#7f7f7f;"><code>cloudsquad / ghost-content</code> (somente @carlosdoliveira)</span>
+        </div>
+        <p style="font-size:0.88rem;color:#595959;margin-top:0;">
+          Envie imagens (PNG, JPG, WebP, GIF, SVG, AVIF), PDF ou MP3 (até 10 MB) direto para o Blob Storage sem sair do painel.
+        </p>
+
+        <div id="media-dropzone" style="border:2px dashed #ffa852;background:#fff6ed;border-radius:10px;padding:1.25rem;text-align:center;margin-bottom:0.9rem;cursor:pointer;">
+          <input id="media-file-input" type="file" accept="image/*,.pdf,.mp3,audio/mpeg,application/pdf" style="display:none;" />
+          <div style="font-weight:600;color:#3f3f3f;">Clique ou arraste um arquivo aqui</div>
+          <div id="media-file-label" style="font-size:0.84rem;color:#7f7f7f;margin-top:0.25rem;">Nenhum arquivo selecionado</div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;">
+          <label style="font-size:0.88rem;color:#595959;">
+            Pasta:
+            <select id="media-folder" style="margin-left:0.35rem;padding:0.4rem 0.6rem;border:1px solid #e8e2dc;border-radius:6px;font-family:inherit;">
+              <option value="images">images/AAAA/MM/ (Artigos e Posts)</option>
+              <option value="brand">brand/ (Logos e Capas)</option>
+            </select>
+          </label>
+          <button id="media-upload-btn" type="button" class="btn btn-primary">Enviar para Blob Storage</button>
+          <button id="media-refresh-btn" type="button" class="btn btn-outline">Atualizar lista</button>
+        </div>
+
+        <div id="media-upload-status" style="font-size:0.85rem;color:#595959;margin-bottom:0.75rem;"></div>
+        <div id="media-upload-result" style="display:none;padding:0.85rem;background:#faf8f6;border:1px solid #e8e2dc;border-radius:8px;margin-bottom:1rem;">
+          <div style="font-size:0.82rem;color:#595959;margin-bottom:0.35rem;">Arquivo publicado:</div>
+          <input id="media-result-url" type="text" readonly class="search-input" style="max-width:100%;margin-bottom:0.5rem;" />
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="media-copy-url" type="button" class="btn btn-primary">Copiar URL</button>
+            <button id="media-copy-md" type="button" class="btn btn-outline">Copiar Markdown</button>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #e8e2dc;padding-top:0.9rem;">
+          <div style="font-size:0.86rem;font-weight:600;color:#595959;margin-bottom:0.6rem;">
+            Mídias recentes no container <code>ghost-content</code>
+          </div>
+          <div id="media-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0.75rem;font-size:0.78rem;color:#7f7f7f;">
+            Carregando...
+          </div>
+        </div>
+      </div>
+
       <!-- Transparência -->
       <div style="padding:1rem 1.25rem;background:#fff6ed;border:1px solid #ffa852;border-radius:10px;font-size:0.86rem;color:#3f3f3f;">
         <strong>Transparência da stack gratuita (Astro + GitHub Free + Azure SWA Free):</strong>
@@ -311,6 +359,152 @@ const analyticsConfigured = Boolean(
         }
       })
       .catch(() => {});
+
+    // ---- Upload e listagem de mídia (Azure Blob Storage via SWA Managed Function) ----
+    const dropzone = document.getElementById('media-dropzone');
+    const fileInput = document.getElementById('media-file-input') as HTMLInputElement | null;
+    const fileLabel = document.getElementById('media-file-label');
+    const folderSelect = document.getElementById('media-folder') as HTMLSelectElement | null;
+    const uploadBtn = document.getElementById('media-upload-btn') as HTMLButtonElement | null;
+    const refreshBtn = document.getElementById('media-refresh-btn') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('media-upload-status');
+    const resultBox = document.getElementById('media-upload-result');
+    const resultUrl = document.getElementById('media-result-url') as HTMLInputElement | null;
+    const copyUrlBtn = document.getElementById('media-copy-url');
+    const copyMdBtn = document.getElementById('media-copy-md');
+    const gallery = document.getElementById('media-gallery');
+
+    let selectedFile: File | null = null;
+
+    function setFile(file: File | null) {
+      selectedFile = file;
+      if (!fileLabel) return;
+      if (!file) {
+        fileLabel.textContent = 'Nenhum arquivo selecionado';
+        return;
+      }
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      fileLabel.textContent = `${file.name} (${mb} MB • ${file.type || 'tipo desconhecido'})`;
+    }
+
+    dropzone?.addEventListener('click', () => fileInput?.click());
+    dropzone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = '#ff7d44';
+    });
+    dropzone?.addEventListener('dragleave', () => {
+      dropzone.style.borderColor = '#ffa852';
+    });
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = '#ffa852';
+      const f = e.dataTransfer?.files?.[0] || null;
+      if (f) setFile(f);
+    });
+    fileInput?.addEventListener('change', () => setFile(fileInput.files?.[0] || null));
+
+    async function loadGallery() {
+      if (!gallery) return;
+      const prefix = folderSelect?.value === 'brand' ? 'brand' : 'images';
+      gallery.textContent = 'Carregando...';
+      try {
+        const res = await fetch(`/api/media/list?prefix=${prefix}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data.items?.length) {
+          gallery.textContent = 'Nenhum arquivo encontrado neste prefixo.';
+          return;
+        }
+        gallery.innerHTML = '';
+        for (const item of data.items) {
+          const card = document.createElement('div');
+          card.style.cssText = 'border:1px solid #e8e2dc;border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column;';
+          const isImg = (item.contentType || '').startsWith('image/') || /\.(png|jpe?g|webp|gif|svg|avif)$/i.test(item.name);
+          if (isImg) {
+            const img = document.createElement('img');
+            img.src = item.url;
+            img.alt = item.name;
+            img.loading = 'lazy';
+            img.style.cssText = 'width:100%;height:96px;object-fit:cover;background:#faf8f6;';
+            card.appendChild(img);
+          }
+          const body = document.createElement('div');
+          body.style.cssText = 'padding:0.45rem;display:flex;flex-direction:column;gap:0.3rem;flex:1;';
+          const name = document.createElement('div');
+          name.textContent = item.name.split('/').pop() || item.name;
+          name.title = item.name;
+          name.style.cssText = 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3f3f3f;font-weight:600;';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Copiar URL';
+          btn.className = 'tag';
+          btn.style.alignSelf = 'flex-start';
+          btn.addEventListener('click', () => navigator.clipboard.writeText(item.url));
+          body.appendChild(name);
+          body.appendChild(btn);
+          card.appendChild(body);
+          gallery.appendChild(card);
+        }
+      } catch {
+        gallery.textContent = 'Faça login como admin em produção para listar as mídias do Blob Storage.';
+      }
+    }
+
+    uploadBtn?.addEventListener('click', async () => {
+      if (!selectedFile) {
+        if (statusEl) statusEl.textContent = 'Selecione um arquivo primeiro.';
+        return;
+      }
+      if (selectedFile.size > 10 * 1024 * 1024) {
+        if (statusEl) statusEl.textContent = 'Arquivo maior que o limite de 10 MB.';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Enviando para o Azure Blob Storage...';
+      if (uploadBtn) uploadBtn.disabled = true;
+
+      try {
+        const base64 = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
+          reader.readAsDataURL(selectedFile as File);
+        });
+        const res = await fetch('/api/media/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: selectedFile.name,
+            contentType: selectedFile.type || 'application/octet-stream',
+            folder: folderSelect?.value || 'images',
+            base64,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (statusEl) statusEl.textContent = `Enviado com sucesso: ${data.blobName}`;
+        if (resultUrl) resultUrl.value = data.url;
+        if (resultBox) resultBox.style.display = 'block';
+        setFile(null);
+        if (fileInput) fileInput.value = '';
+        await loadGallery();
+      } catch (err: any) {
+        if (statusEl) statusEl.textContent = `Erro no upload: ${err?.message || 'falha inesperada'}`;
+      } finally {
+        if (uploadBtn) uploadBtn.disabled = false;
+      }
+    });
+
+    copyUrlBtn?.addEventListener('click', () => {
+      if (resultUrl?.value) navigator.clipboard.writeText(resultUrl.value);
+      if (statusEl) statusEl.textContent = 'URL copiada!';
+    });
+    copyMdBtn?.addEventListener('click', () => {
+      if (resultUrl?.value) navigator.clipboard.writeText(`![descrição](${resultUrl.value})`);
+      if (statusEl) statusEl.textContent = 'Snippet Markdown copiado!';
+    });
+    refreshBtn?.addEventListener('click', loadGallery);
+    folderSelect?.addEventListener('change', loadGallery);
+    loadGallery();
   </script>
 
   <script define:vars={{ initialTheme: theme }}>
