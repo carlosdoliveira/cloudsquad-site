@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'CloudSquad — Azure, Terraform, DevOps, podcast prático e laboratórios mão na massa por Carlos Oliveira.',
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ff7d44" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta property="og:image" content="/brand/cloudsquad-cover.png" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <Logo />
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/" class={pathname === '/' ? 'active' : ''}>Início</a>
+          <a href="/podcast/" class={pathname.startsWith('/podcast') ? 'active' : ''}>Podcast</a>
+          <a href="/artigos/" class={pathname.startsWith('/artigos') ? 'active' : ''}>Artigos & Acervo</a>
+          <a href="/sobre/" class={pathname.startsWith('/sobre') ? 'active' : ''}>Sobre</a>
+          <a href="https://nas.io" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            Comunidade
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:#3f3f3f;">Cloud</strong><strong style="color:#ff8409;">Squad</strong>
+          — Azure, Terraform & DevOps por Carlos Oliveira.
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="https://github.com/carlosdoliveira" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/carlosdoliveira" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="/podcast/">Podcast</a>
+          <a href="/artigos/">Acervo</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

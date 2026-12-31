@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug ?? post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${post.data.title} — CloudSquad`} description={post.data.description}>
+  <article class="container-narrow">
+    <header class="article-header">
+      <div style="font-size:0.88rem;color:#7f7f7f;">
+        <a href="/artigos/">← Voltar para artigos</a> • Publicado em {fmtDate(post.data.pubDate)}
+      </div>
+      <h1>{post.data.title}</h1>
+      <div class="tags" style="margin-top:0.5rem;">
+        {post.data.tags.map((tag) => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+      {post.data.featureImage && (
+        <img class="article-feature" src={post.data.featureImage} alt={post.data.title} />
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <hr style="border:none;border-top:1px solid #e8e2dc;margin:3rem 0 1.5rem;" />
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <a href="/artigos/" class="btn btn-outline">← Ver mais artigos</a>
+      <a href="/podcast/" class="btn btn-primary">Ouvir o Podcast CloudSquad</a>
+    </div>
+  </article>
+</BaseLayout>

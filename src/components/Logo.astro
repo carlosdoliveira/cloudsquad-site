@@ -1,0 +1,22 @@
+---
+interface Props {
+  showWordmark?: boolean;
+  height?: number;
+}
+const { showWordmark = true, height = 38 } = Astro.props;
+---
+
+<a href="/" style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none !important;">
+  <img
+    src="/brand/cloudsquad-logo.png"
+    alt="CloudSquad"
+    width={height}
+    height={height}
+    style={`width:${height}px;height:${height}px;object-fit:contain;display:block;`}
+  />
+  {showWordmark && (
+    <span style="font-size:1.35rem;font-weight:600;letter-spacing:-0.02em;line-height:1;">
+      <span style="color:#595959;">Cloud</span><span style="color:#ff7d44;">Squad</span>
+    </span>
+  )}
+</a>

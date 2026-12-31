@@ -1,0 +1,12 @@
+---
+title: "Criando um CRUD com o APP Services"
+description: "Esta será o primeiro passo de nossa jornada, em nossa primeira parada iremos realizar a criação do nosso App Services do Azure a partir do nosso Visual Studio. Caso ainda não tenha realizado os downloads necessários,..."
+pubDate: 2022-05-02
+updatedDate: 2022-05-08
+slug: "criando-um-crud-com-o-app-services"
+tags:
+  - "Azure"
+draft: false
+---
+
+<p>Esta será o primeiro passo de nossa jornada, em nossa primeira parada iremos realizar a criação do nosso App Services do Azure a partir do nosso Visual Studio.</p><p>Caso ainda não tenha realizado os downloads necessários, volte para o nosso post de introdução <a href="https://cloudsquad.com.br/wp-admin/post.php?post=3279&amp;action=edit">clicando aqui</a>!</p><h4 id="criando-um-novo-projeto-no-visual-studio">Criando um novo projeto no Visual Studio</h4><p>Com o Visual Studio aberto realize a criação de um novo projeto, então selecione a extensão do Blazor Crud que instalamos recentemente.</p><figure class="kg-card kg-image-card"><img src="/images/wordpress/2020/12/ONE.gif" class="kg-image" alt loading="lazy"></figure><h4 id="publicando-no-azure-app-services">Publicando no Azure App Services</h4><p>Siga os passos abaixo e sinta-se a vontade para esolher os nomes desejados, por fim clique em “Finish”.</p><figure class="kg-card kg-image-card"><img src="/images/wordpress/2020/12/Second.gif" class="kg-image" alt loading="lazy"></figure><p>Após clicar em finish, você deverá ter uma tela como essa, portanto clique em “Publish”, para que o app seja publicado no seu novo App Services.</p><figure class="kg-card kg-image-card"><img src="/images/wordpress/2020/12/3-1024x367.png" class="kg-image" alt loading="lazy"></figure><h4 id="mantendo-os-arquivos-importantes-por-perto">Mantendo os arquivos importantes por perto</h4><p>Caso os arquviso “Appsettings.jason e program.cs” ainda não tenham sido abertos automaticamente, siga os passos abaixo para abri-los.</p><figure class="kg-card kg-image-card"><img src="/images/wordpress/2020/12/3.gif" class="kg-image" alt loading="lazy"></figure><p>Para confirmar se está tudo direitinho vá até o seu portal no Azure e procure pelo App Services criado, você deverá ser capaz de encontrar o seu Blazor App.</p><p>Com todos os passos acima completos você será capaz de ir para o nosso segundo passo: <a href="https://cloudsquad.com.br/wp-admin/post.php?post=3305&amp;action=edit">Application Gateway, adicionando robustez ao nosso App</a>.</p><p>Nos vemos lá, bons estudos!!</p>

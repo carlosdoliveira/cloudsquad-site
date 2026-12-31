@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tagCounts = new Map<string, number>();
+for (const p of posts) {
+  for (const t of p.data.tags) {
+    tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  }
+}
+const topTags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 14)
+  .map(([tag]) => tag);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<BaseLayout
+  title="Artigos & Acervo — CloudSquad"
+  description="Acervo completo do CloudSquad com 79 artigos sobre Azure, Terraform, IaC, CAF, DevOps e governança na nuvem."
+>
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Artigos & Acervo ({posts.length})</h1>
+      <p style="color:#595959;margin-top:-0.5rem;margin-bottom:1.5rem;">
+        Todos os artigos publicados desde 2016 migrados do Ghost preservando as URLs originais.
+      </p>
+
+      <div class="filter-bar">
+        <input
+          id="post-search"
+          class="search-input"
+          type="search"
+          placeholder="Buscar por título, assunto ou tag (ex.: Private Endpoint, Terraform, CAF)..."
+          aria-label="Buscar artigos"
+        />
+        <div class="tags" id="tag-filters">
+          <button type="button" class="tag active" data-tag="all">Todos ({posts.length})</button>
+          {topTags.map((tag) => (
+            <button type="button" class="tag" data-tag={tag}>
+              {tag} ({tagCounts.get(tag)})
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="cards-grid" id="posts-grid">
+        {posts.map((post) => {
+          const slug = post.data.slug ?? post.id;
+          return (
+            <article
+              class="card post-item"
+              data-title={post.data.title.toLowerCase()}
+              data-desc={(post.data.description ?? '').toLowerCase()}
+              data-tags={post.data.tags.join('|').toLowerCase()}
+            >
+              {post.data.featureImage && (
+                <a href={`/${slug}/`}>
+                  <img class="card-thumb" src={post.data.featureImage} alt={post.data.title} loading="lazy" />
+                </a>
+              )}
+              <div class="card-body">
+                <div class="card-meta">{fmtDate(post.data.pubDate)}</div>
+                <h2 class="card-title">
+                  <a href={`/${slug}/`}>{post.data.title}</a>
+                </h2>
+                <p class="card-desc">{post.data.description}</p>
+                <div class="tags">
+                  {post.data.tags.slice(0, 3).map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('post-search') as HTMLInputElement | null;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#tag-filters .tag');
+    const items = document.querySelectorAll<HTMLElement>('.post-item');
+    let activeTag = 'all';
+
+    function applyFilter() {
+      const q = (searchInput?.value ?? '').trim().toLowerCase();
+      items.forEach((el) => {
+        const title = el.dataset.title ?? '';
+        const desc = el.dataset.desc ?? '';
+        const tags = (el.dataset.tags ?? '').split('|');
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesQuery = !q || title.includes(q) || desc.includes(q) || tags.some((t) => t.includes(q));
+        el.style.display = matchesTag && matchesQuery ? '' : 'none';
+      });
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTag = (btn.dataset.tag ?? 'all').toLowerCase();
+        applyFilter();
+      });
+    });
+  </script>
+</BaseLayout>
