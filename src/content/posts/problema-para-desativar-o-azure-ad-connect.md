@@ -4,7 +4,7 @@ description: "Estava fazendo alguns laboratórios recentemente e me deparei com 
 pubDate: 2020-06-20
 updatedDate: 2020-06-19
 slug: "problema-para-desativar-o-azure-ad-connect"
-featureImage: "/images/wordpress/2020/06/logo-azure-active-directory.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-azure-active-directory.png"
 tags:
   - "Azure AD Connect"
   - "Office 365"

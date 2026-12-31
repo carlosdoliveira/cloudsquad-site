@@ -4,7 +4,7 @@ description: "Hoje o trabalho remoto já se tornou uma realidade e uma das funci
 pubDate: 2020-05-05
 updatedDate: 2020-06-26
 slug: "adicionar-fundo-customizado-no-teams"
-featureImage: "/images/wordpress/2020/06/logo-teams.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-teams.png"
 tags:
   - "Microsoft Teams"
   - "Office 365"

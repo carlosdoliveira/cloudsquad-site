@@ -4,7 +4,7 @@ description: "O Azure Load Balancer é responsavel pelo balanceamento de carga, 
 pubDate: 2020-11-03
 updatedDate: 2020-11-02
 slug: "o-que-e-o-azure-load-balancer-e-quando-utilizar"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Networking"
@@ -24,7 +24,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="443" height="413" src="/images/wordpress/2020/10/gatewa.png" alt="" class="wp-image-3181" sizes="(max-width: 443px) 100vw, 443px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="443" height="413" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/10/gatewa.png" alt="" class="wp-image-3181" sizes="(max-width: 443px) 100vw, 443px" /></figure></div>
 
 
 

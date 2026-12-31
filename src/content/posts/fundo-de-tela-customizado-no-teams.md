@@ -4,7 +4,7 @@ description: "Agora ficou muito mais fácil de adicionar um efeito de tela custo
 pubDate: 2020-06-12
 updatedDate: 2020-07-28
 slug: "fundo-de-tela-customizado-no-teams"
-featureImage: "/images/wordpress/2020/06/logo-teams.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-teams.png"
 tags:
   - "Microsoft Teams"
   - "Office 365"

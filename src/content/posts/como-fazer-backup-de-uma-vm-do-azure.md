@@ -4,7 +4,7 @@ description: "Os backups do Azure podem ser criados por meio do portal do Azure.
 pubDate: 2017-11-07
 updatedDate: 2018-06-25
 slug: "como-fazer-backup-de-uma-vm-do-azure"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Backup"

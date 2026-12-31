@@ -4,7 +4,7 @@ description: "Recentemente tive uma solicitação bastante curiosa de um cliente
 pubDate: 2019-12-17
 updatedDate: 2020-06-09
 slug: "obter-urls-e-ips-do-office-365-usando-power-query"
-featureImage: "/images/wordpress/2020/06/logo-office365.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-office365.png"
 tags:
   - "Office 365"
   - "Power BI"

@@ -16,7 +16,8 @@
     "githubUrl": "https://github.com/carlosdoliveira",
     "linkedinUrl": "https://linkedin.com/in/carlosdoliveira",
     "spotifyShowUrl": "https://creators.spotify.com",
-    "newsletterProviderUrl": "https://nas.io"
+    "newsletterProviderUrl": "https://nas.io",
+    "mediaBaseUrl": "https://cloudsquad.blob.core.windows.net/ghost-content"
   },
   "hero": {
     "eyebrow": "Nova fase • Áudio + Mão na massa",

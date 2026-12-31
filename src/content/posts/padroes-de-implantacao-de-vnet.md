@@ -4,7 +4,7 @@ description: "Visão geral No Azure, é de conhecimento geral a possibilidade de
 pubDate: 2020-01-03
 updatedDate: 2020-01-17
 slug: "padroes-de-implantacao-de-vnet"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Networking"

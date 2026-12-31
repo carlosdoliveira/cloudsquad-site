@@ -4,7 +4,7 @@ description: "Neste post vou apresentar uma dica super rápida sobre o mais rece
 pubDate: 2020-09-11
 updatedDate: 2020-09-27
 slug: "como-criar-listas-no-microsoft-teams"
-featureImage: "/images/wordpress/2020/07/logo-microsoft-lists.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/logo-microsoft-lists.png"
 tags:
   - "Office 365"
 draft: false
@@ -63,7 +63,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/304jJKhRV7.gif" alt="" class="wp-image-2802"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/304jJKhRV7.gif" alt="" class="wp-image-2802"/></figure></div>
 
 
 
@@ -71,7 +71,7 @@ draft: false
 
 
 
-<div class="wp-block-image is-style-default"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/IOiJvteYL0.gif" alt="" class="wp-image-2803"/></figure></div>
+<div class="wp-block-image is-style-default"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/IOiJvteYL0.gif" alt="" class="wp-image-2803"/></figure></div>
 
 
 
@@ -79,7 +79,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/Ar44F2afYU-1.gif" alt="" class="wp-image-2805"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Ar44F2afYU-1.gif" alt="" class="wp-image-2805"/></figure></div>
 
 
 
@@ -87,7 +87,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/9ckiaJOLO0-1.gif" alt="" class="wp-image-2807"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/9ckiaJOLO0-1.gif" alt="" class="wp-image-2807"/></figure></div>
 
 
 
@@ -95,7 +95,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/XpiYp2hrdA.gif" alt="" class="wp-image-2809"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/XpiYp2hrdA.gif" alt="" class="wp-image-2809"/></figure></div>
 
 
 
@@ -103,7 +103,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/DFIqsXxC7L.gif" alt="" class="wp-image-2810"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/DFIqsXxC7L.gif" alt="" class="wp-image-2810"/></figure></div>
 
 
 
@@ -111,7 +111,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/odDAwyefk5.gif" alt="" class="wp-image-2811"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/odDAwyefk5.gif" alt="" class="wp-image-2811"/></figure></div>
 
 
 
@@ -119,5 +119,5 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/09/rGGX9ZdXVm-1.gif" alt="" class="wp-image-2814"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/rGGX9ZdXVm-1.gif" alt="" class="wp-image-2814"/></figure></div>
 <!--kg-card-end: html-->

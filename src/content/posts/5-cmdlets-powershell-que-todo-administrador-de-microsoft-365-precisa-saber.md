@@ -4,7 +4,7 @@ description: "A vida de um administrador de Microsoft 365 não é fácil e disso
 pubDate: 2020-07-05
 updatedDate: 2020-07-05
 slug: "5-cmdlets-powershell-que-todo-administrador-de-microsoft-365-precisa-saber"
-featureImage: "/images/wordpress/2020/06/logo-office365.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-office365.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"
@@ -32,7 +32,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-24-41_GCHes-1.gif" alt="" class="wp-image-2354"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-24-41_GCHes-1.gif" alt="" class="wp-image-2354"/></figure></div>
 
 
 
@@ -53,7 +53,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-28-18_FgmvM-1.gif" alt="" class="wp-image-2356"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-28-18_FgmvM-1.gif" alt="" class="wp-image-2356"/></figure></div>
 
 
 
@@ -66,7 +66,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-31-04_9Mvv9-1.gif" alt="" class="wp-image-2359"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-31-04_9Mvv9-1.gif" alt="" class="wp-image-2359"/></figure></div>
 
 
 
@@ -90,7 +90,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-35-23_jt8Xp-1.gif" alt="" class="wp-image-2361"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-35-23_jt8Xp-1.gif" alt="" class="wp-image-2361"/></figure></div>
 
 
 
@@ -102,7 +102,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-44-01_8JSHd-1.gif" alt="" class="wp-image-2363"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-44-01_8JSHd-1.gif" alt="" class="wp-image-2363"/></figure></div>
 
 
 
@@ -126,7 +126,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-18-57-11_oGaH0.gif" alt="" class="wp-image-2365"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-18-57-11_oGaH0.gif" alt="" class="wp-image-2365"/></figure></div>
 
 
 
@@ -138,7 +138,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="765" height="317" src="/images/wordpress/2020/07/EXCEL_QvP6JQyAwM.png" alt="" class="wp-image-2364" sizes="(max-width: 765px) 100vw, 765px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="765" height="317" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/EXCEL_QvP6JQyAwM.png" alt="" class="wp-image-2364" sizes="(max-width: 765px) 100vw, 765px" /></figure></div>
 
 
 
@@ -162,7 +162,7 @@ foreach ($user in $users) {
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="1099" height="1032" src="/images/wordpress/2020/07/2020-07-04-19-12-52_1tpUh.gif" alt="" class="wp-image-2368"/></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="1099" height="1032" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/2020-07-04-19-12-52_1tpUh.gif" alt="" class="wp-image-2368"/></figure>
 
 
 

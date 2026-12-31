@@ -4,7 +4,7 @@ description: "Migrar uma plataforma de e-mail é sempre um desafio para a TI e t
 pubDate: 2017-12-05
 updatedDate: 2018-06-08
 slug: "migracao-imap"
-featureImage: "/images/wordpress/2017/12/logo-exchange.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-exchange.png"
 tags:
   - "Exchange Online"
   - "Office 365"

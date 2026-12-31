@@ -4,7 +4,7 @@ description: "Seguem as últimas informações da semana! * This ‘hands-on’ 
 pubDate: 2019-11-11
 updatedDate: 2020-06-09
 slug: "noticias-da-semana-2"
-featureImage: "/images/wordpress/2020/06/logo-ms-news.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-ms-news.png"
 tags:
   - "Atualizações"
   - "Azure"

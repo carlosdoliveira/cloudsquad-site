@@ -4,7 +4,7 @@ description: "Visão geral Uma das principais vantagens que a nuvem traz para os
 pubDate: 2017-06-07
 updatedDate: 2018-06-20
 slug: "por-que-estender-sua-infraestrutura-para-o-microsoft-azure"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Máquinas Virtuais"

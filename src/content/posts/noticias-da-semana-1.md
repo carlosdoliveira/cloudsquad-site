@@ -4,7 +4,7 @@ description: "Trazendo mais novidades para o blog, seguem as últimas notícias 
 pubDate: 2019-11-01
 updatedDate: 2019-11-01
 slug: "noticias-da-semana-1"
-featureImage: "/images/wordpress/2020/06/logo-ms-news.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-ms-news.png"
 tags:
   - "Atualizações"
   - "Azure"

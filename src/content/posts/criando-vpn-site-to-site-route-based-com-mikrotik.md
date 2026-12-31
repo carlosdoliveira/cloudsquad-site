@@ -4,7 +4,7 @@ description: "Sobre este trabalho Primeiramente, devo informar que este trabalho
 pubDate: 2018-08-08
 updatedDate: 2019-12-22
 slug: "criando-vpn-site-to-site-route-based-com-mikrotik"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Networking"

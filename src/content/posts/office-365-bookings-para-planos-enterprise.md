@@ -4,7 +4,7 @@ description: "O Microsoft Bookings traz como promessa um novo conceito para empr
 pubDate: 2017-02-10
 updatedDate: 2022-05-08
 slug: "office-365-bookings-para-planos-enterprise"
-featureImage: "/images/wordpress/2017/11/office365-post.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/11/office365-post.png"
 tags:
   - "Office 365"
   - "Office 365 Bookings"

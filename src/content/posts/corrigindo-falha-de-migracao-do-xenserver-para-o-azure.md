@@ -4,7 +4,7 @@ description: "Fala pessoal! Tudo bem? Vou fugir um pouco do assunto de M365 para
 pubDate: 2020-08-20
 updatedDate: 2020-08-30
 slug: "corrigindo-falha-de-migracao-do-xenserver-para-o-azure"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Máquinas Virtuais"
@@ -28,7 +28,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="640" height="480" src="/images/wordpress/2020/08/secutiry.bmp" alt="" class="wp-image-2648" sizes="(max-width: 640px) 100vw, 640px" /><figcaption>tela de oções de recuperação de sistema</figcaption></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="640" height="480" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/secutiry.bmp" alt="" class="wp-image-2648" sizes="(max-width: 640px) 100vw, 640px" /><figcaption>tela de oções de recuperação de sistema</figcaption></figure></div>
 
 
 
@@ -78,7 +78,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="401" height="445" src="/images/wordpress/2020/08/xenserver1.png" alt="" class="wp-image-2663" sizes="(max-width: 401px) 100vw, 401px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="401" height="445" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver1.png" alt="" class="wp-image-2663" sizes="(max-width: 401px) 100vw, 401px" /></figure></div>
 
 
 
@@ -86,7 +86,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="565" height="326" src="/images/wordpress/2020/08/xenserver2.png" alt="" class="wp-image-2664" sizes="(max-width: 565px) 100vw, 565px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="565" height="326" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver2.png" alt="" class="wp-image-2664" sizes="(max-width: 565px) 100vw, 565px" /></figure></div>
 
 
 
@@ -94,7 +94,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="346" height="116" src="/images/wordpress/2020/08/xenserver3.png" alt="" class="wp-image-2665" sizes="(max-width: 346px) 100vw, 346px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="346" height="116" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver3.png" alt="" class="wp-image-2665" sizes="(max-width: 346px) 100vw, 346px" /></figure></div>
 
 
 
@@ -106,7 +106,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1024" height="509" src="/images/wordpress/2020/08/xenserver4-1024x509.png" alt="" class="wp-image-2666" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1024" height="509" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver4-1024x509.png" alt="" class="wp-image-2666" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></div>
 
 
 
@@ -114,7 +114,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1024" height="574" src="/images/wordpress/2020/08/xenserver5-1024x574.png" alt="" class="wp-image-2667" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1024" height="574" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver5-1024x574.png" alt="" class="wp-image-2667" sizes="(max-width: 1024px) 100vw, 1024px" /></figure></div>
 
 
 
@@ -122,7 +122,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="394" height="441" src="/images/wordpress/2020/08/xenserver6.png" alt="" class="wp-image-2668" sizes="(max-width: 394px) 100vw, 394px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="394" height="441" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver6.png" alt="" class="wp-image-2668" sizes="(max-width: 394px) 100vw, 394px" /></figure></div>
 
 
 
@@ -130,7 +130,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1010" height="455" src="/images/wordpress/2020/08/xenserver7.png" alt="" class="wp-image-2669" sizes="(max-width: 1010px) 100vw, 1010px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1010" height="455" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver7.png" alt="" class="wp-image-2669" sizes="(max-width: 1010px) 100vw, 1010px" /></figure></div>
 
 
 
@@ -138,7 +138,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1009" height="455" src="/images/wordpress/2020/08/xenserver8.png" alt="" class="wp-image-2670" sizes="(max-width: 1009px) 100vw, 1009px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1009" height="455" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver8.png" alt="" class="wp-image-2670" sizes="(max-width: 1009px) 100vw, 1009px" /></figure></div>
 
 
 
@@ -146,7 +146,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1011" height="455" src="/images/wordpress/2020/08/xenserver9.png" alt="" class="wp-image-2671" sizes="(max-width: 1011px) 100vw, 1011px" /></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-large"><img loading="lazy" width="1011" height="455" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/xenserver9.png" alt="" class="wp-image-2671" sizes="(max-width: 1011px) 100vw, 1011px" /></figure></div>
 
 
 

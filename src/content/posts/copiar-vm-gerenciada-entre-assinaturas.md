@@ -4,7 +4,7 @@ description: "Quando nos envolvemos em projetos de migração os cenários são 
 pubDate: 2018-07-31
 updatedDate: 2018-08-17
 slug: "copiar-vm-gerenciada-entre-assinaturas"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Máquinas Virtuais"

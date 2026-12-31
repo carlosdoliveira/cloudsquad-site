@@ -4,7 +4,7 @@ description: "Visão Geral Webapps, integrante do Azure App Service é uma plata
 pubDate: 2017-12-14
 updatedDate: 2017-12-14
 slug: "implantando-seu-primeiro-aplicativo-na-nuvem"
-featureImage: "/images/wordpress/2017/11/Azure-post.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/11/Azure-post.png"
 tags:
   - "Azure"
   - "Azure Web Apps"

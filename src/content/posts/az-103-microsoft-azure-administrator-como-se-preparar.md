@@ -4,7 +4,7 @@ description: "Pessoal neste post quero complementar para vocês como eu me prepa
 pubDate: 2020-01-31
 updatedDate: 2020-06-09
 slug: "az-103-microsoft-azure-administrator-como-se-preparar"
-featureImage: "/images/wordpress/2020/06/logo-cert-azureadmin.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-cert-azureadmin.png"
 tags:
   - "Azure"
 draft: false

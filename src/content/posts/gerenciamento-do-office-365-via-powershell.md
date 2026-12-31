@@ -4,7 +4,7 @@ description: "Muitos administradores têm receio de usar a ferramenta, no entant
 pubDate: 2016-01-25
 updatedDate: 2020-06-08
 slug: "gerenciamento-do-office-365-via-powershell"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"

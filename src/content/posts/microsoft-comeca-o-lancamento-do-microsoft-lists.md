@@ -4,7 +4,7 @@ description: "No Build 2020, a Microsoft introdução o Microsoft Lists, uma apl
 pubDate: 2020-07-22
 updatedDate: 2020-08-05
 slug: "microsoft-comeca-o-lancamento-do-microsoft-lists"
-featureImage: "/images/wordpress/2020/07/logo-microsoft-lists.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/logo-microsoft-lists.png"
 tags:
   - "Office 365"
 draft: false
@@ -37,7 +37,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1080" height="718" src="/images/wordpress/2020/07/MSLists-GA_003.gif" alt="" class="wp-image-2495"/><figcaption>Fonte: <a href="https://techcommunity.microsoft.com/t5/microsoft-365-blog/microsoft-lists-begins-general-availability-roll-out-to/ba-p/1524768" target="_blank" aria-label="undefined (opens in a new tab)" rel="noreferrer noopener">Microsoft Tech Community</a></figcaption></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1080" height="718" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/MSLists-GA_003.gif" alt="" class="wp-image-2495"/><figcaption>Fonte: <a href="https://techcommunity.microsoft.com/t5/microsoft-365-blog/microsoft-lists-begins-general-availability-roll-out-to/ba-p/1524768" target="_blank" aria-label="undefined (opens in a new tab)" rel="noreferrer noopener">Microsoft Tech Community</a></figcaption></figure></div>
 
 
 
@@ -57,7 +57,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1080" height="657" src="/images/wordpress/2020/07/MSLists-GA_002.gif" alt="" class="wp-image-2494"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1080" height="657" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/07/MSLists-GA_002.gif" alt="" class="wp-image-2494"/></figure></div>
 
 
 

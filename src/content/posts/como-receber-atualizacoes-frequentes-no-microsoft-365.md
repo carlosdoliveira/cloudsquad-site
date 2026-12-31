@@ -4,7 +4,7 @@ description: "Atualizações no Microsoft 365 fazem parte da rotina da Microsoft
 pubDate: 2020-08-05
 updatedDate: 2020-08-27
 slug: "como-receber-atualizacoes-frequentes-no-microsoft-365"
-featureImage: "/images/wordpress/2020/06/logo-office365.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-office365.png"
 tags:
   - "Office 365"
 draft: false
@@ -79,7 +79,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/08/VC4YSleOMr-1.gif" alt="" class="wp-image-2622"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/VC4YSleOMr-1.gif" alt="" class="wp-image-2622"/></figure></div>
 
 
 
@@ -87,7 +87,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="/images/wordpress/2020/08/2TmCDBc98x-1.gif" alt="" class="wp-image-2623"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/2TmCDBc98x-1.gif" alt="" class="wp-image-2623"/></figure></div>
 
 
 
@@ -95,7 +95,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="644" height="667" src="/images/wordpress/2020/08/cp2wY6sIjD-1.gif" alt="" class="wp-image-2624"/><figcaption>Neste caso estou selecionando <strong>Targeted Release para alguns usuários apenas</strong>.</figcaption></figure></div>
+<div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="644" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/08/cp2wY6sIjD-1.gif" alt="" class="wp-image-2624"/><figcaption>Neste caso estou selecionando <strong>Targeted Release para alguns usuários apenas</strong>.</figcaption></figure></div>
 
 
 

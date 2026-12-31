@@ -4,7 +4,7 @@ description: "Fiquei bastante feliz ao obter a última certificação de Azure, 
 pubDate: 2018-10-09
 updatedDate: 2020-08-30
 slug: "guia-de-estudo-az-302-microsoft-azure-solutions-architect-certification-transition"
-featureImage: "/images/wordpress/2019/08/logo-cert-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2019/08/logo-cert-azure.png"
 tags:
   - "Azure"
 draft: false

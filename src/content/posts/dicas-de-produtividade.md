@@ -4,7 +4,7 @@ description: "Entrando no contexto do novo normal, encontrei uma oportunidade de
 pubDate: 2020-05-29
 updatedDate: 2020-07-28
 slug: "dicas-de-produtividade"
-featureImage: "/images/wordpress/2020/06/logo-dicas-de-produtividade.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-dicas-de-produtividade.png"
 tags:
   - "Microsoft Teams"
   - "Office 365"

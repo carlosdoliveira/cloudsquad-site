@@ -4,7 +4,7 @@ description: "Pessoal, boas novas da Microsoft. Recebi hoje uma notícia quentin
 pubDate: 2017-12-15
 updatedDate: 2018-06-20
 slug: "ativar-o-office-365-bookings-em-planos-enterprise"
-featureImage: "/images/wordpress/2017/12/logo-bookings.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-bookings.png"
 tags:
   - "Office 365"
   - "Office 365 Bookings"

@@ -4,7 +4,7 @@ description: "Quem usa o Sharepoint Online já está ciente de que os sites mode
 pubDate: 2018-04-03
 updatedDate: 2020-09-22
 slug: "compartilhamento-externo-em-sites-de-comunicacao"
-featureImage: "/images/wordpress/2018/04/logo-sharepoint.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/04/logo-sharepoint.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"

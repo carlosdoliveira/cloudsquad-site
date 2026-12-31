@@ -4,7 +4,7 @@ description: "Pessoal, uma necessidade que certos clientes podem ter é a de abr
 pubDate: 2018-12-07
 updatedDate: 2020-08-30
 slug: "abrir-caixa-de-correio-compartilhada-no-owa"
-featureImage: "/images/wordpress/2018/12/logo-outlook-web-app.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/12/logo-outlook-web-app.png"
 tags:
   - "Exchange Online"
   - "Office 365"

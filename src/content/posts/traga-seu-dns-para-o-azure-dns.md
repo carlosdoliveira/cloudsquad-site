@@ -4,7 +4,7 @@ description: "Fala pessoal, como estão? Neste post vou mostrar um dos serviços
 pubDate: 2018-06-27
 updatedDate: 2020-02-17
 slug: "traga-seu-dns-para-o-azure-dns"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Networking"

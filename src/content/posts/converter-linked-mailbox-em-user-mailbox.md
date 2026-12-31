@@ -4,7 +4,7 @@ description: "Um dos principais problemas ao sincronizar usuários para o Office
 pubDate: 2019-05-08
 updatedDate: 2020-06-08
 slug: "converter-linked-mailbox-em-user-mailbox"
-featureImage: "/images/wordpress/2017/12/logo-exchange.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-exchange.png"
 tags:
   - "Exchange Online"
   - "Office 365"

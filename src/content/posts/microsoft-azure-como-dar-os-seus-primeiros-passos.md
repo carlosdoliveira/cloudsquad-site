@@ -4,7 +4,7 @@ description: "Está dando os seus primeiros passos nessa plataforma gigantesca d
 pubDate: 2022-04-23
 updatedDate: 2022-05-09
 slug: "microsoft-azure-como-dar-os-seus-primeiros-passos"
-featureImage: "/images/2022/04/CAPA_FINAL.jpg"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/2022/04/CAPA_FINAL.jpg"
 tags:
   - "Azure"
 draft: false

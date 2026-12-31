@@ -4,7 +4,7 @@ description: "Hoje o post é pequeno no blog porque o foco está lá no instagra
 pubDate: 2020-09-16
 updatedDate: 2020-09-22
 slug: "dicas-de-produtividade-com-o-microsoft-365"
-featureImage: "/images/wordpress/2020/06/logo-dicas-de-produtividade.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-dicas-de-produtividade.png"
 tags:
   - "Office 365"
 draft: false

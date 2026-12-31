@@ -4,7 +4,7 @@ description: "Uma das maiores dores de cabeça que um administrador de Exchange 
 pubDate: 2019-10-30
 updatedDate: 2019-10-30
 slug: "tipos-de-caixa-de-correio"
-featureImage: "/images/wordpress/2017/12/logo-exchange.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-exchange.png"
 tags:
   - "Exchange Online"
   - "Office 365"

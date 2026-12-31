@@ -4,7 +4,7 @@ description: "Muita gente não sabe, mas oficialmente a Microsoft não dá supor
 pubDate: 2018-06-19
 updatedDate: 2019-01-04
 slug: "configurando-shared-mailboxes-em-mobile"
-featureImage: "/images/wordpress/2017/12/logo-exchange.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-exchange.png"
 tags:
   - "Exchange Online"
   - "Office 365"

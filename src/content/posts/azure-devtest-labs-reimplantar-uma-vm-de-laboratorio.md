@@ -4,7 +4,7 @@ description: "Agora, é possível reimplantar uma VM de laboratório para que vo
 pubDate: 2018-05-03
 updatedDate: 2018-12-10
 slug: "azure-devtest-labs-reimplantar-uma-vm-de-laboratorio"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Atualizações"
   - "Azure"

@@ -4,7 +4,7 @@ description: "Ter seu e-mail funcionando em um ambiente gerenciado traz muitas v
 pubDate: 2017-11-20
 updatedDate: 2018-08-17
 slug: "adicionando-um-dominio-ao-office-365"
-featureImage: "/images/wordpress/2017/11/office365-post.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/11/office365-post.png"
 tags:
   - "Exchange Online"
   - "Office 365"

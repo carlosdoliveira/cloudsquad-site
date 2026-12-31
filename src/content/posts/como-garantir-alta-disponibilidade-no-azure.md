@@ -4,7 +4,7 @@ description: "Você recebeu a missão de migrar suas aplicações para a nuvem e
 pubDate: 2020-01-08
 updatedDate: 2020-08-30
 slug: "como-garantir-alta-disponibilidade-no-azure"
-featureImage: "/images/wordpress/2020/01/logo-traffic-manager.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/01/logo-traffic-manager.png"
 tags:
   - "Azure"
 draft: false

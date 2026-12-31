@@ -4,7 +4,7 @@ description: "Você criou um grupo do Office 365 e agora descobriu que precisa m
 pubDate: 2019-09-06
 updatedDate: 2020-09-21
 slug: "mudar-smtp-de-um-grupo-do-office-365"
-featureImage: "/images/wordpress/2017/11/office365-post.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/11/office365-post.png"
 tags:
   - "Exchange Online"
   - "Office 365"

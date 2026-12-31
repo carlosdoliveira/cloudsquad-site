@@ -4,7 +4,7 @@ description: "O Microsoft Azure é uma plataforma de computação em nuvem que o
 pubDate: 2023-01-23
 updatedDate: 2023-01-23
 slug: "azure-para-ia-e-ml"
-featureImage: "/images/2023/01/Black-White-Simple-Photo-How-AI-Take-Over-the-World-YouTube-Thumbnail.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/2023/01/Black-White-Simple-Photo-How-AI-Take-Over-the-World-YouTube-Thumbnail.png"
 tags:
   - "AI"
   - "Azure"

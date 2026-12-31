@@ -4,7 +4,7 @@ description: "Na última semana ocorreu o Microsoft Ignite e com ele uma série 
 pubDate: 2020-09-28
 updatedDate: 2020-11-02
 slug: "o-que-ha-de-novo-no-teams"
-featureImage: "/images/wordpress/2020/06/logo-teams.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/06/logo-teams.png"
 tags:
   - "Microsoft Teams"
   - "Office 365"
@@ -44,7 +44,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="640" height="360" src="/images/wordpress/2020/09/MicrosoftTeams-NewTogethermodescenes.gif" alt="" class="wp-image-2915"/><figcaption>Fonte: Tech Community</figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="640" height="360" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/MicrosoftTeams-NewTogethermodescenes.gif" alt="" class="wp-image-2915"/><figcaption>Fonte: Tech Community</figcaption></figure>
 
 
 
@@ -56,7 +56,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/MicrosoftTeams-CustomLayouts-presenteratforefront.gif" alt="" class="wp-image-2917"/><figcaption>fonte: Tech Community</figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/MicrosoftTeams-CustomLayouts-presenteratforefront.gif" alt="" class="wp-image-2917"/><figcaption>fonte: Tech Community</figcaption></figure>
 
 
 
@@ -68,7 +68,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="999" height="562" src="/images/wordpress/2020/09/Microsoft-Teams-Breakout-Rooms-Manage.jpg" alt="" class="wp-image-2918" sizes="(max-width: 999px) 100vw, 999px" /><figcaption>Fonte: Tech Community</figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="999" height="562" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Microsoft-Teams-Breakout-Rooms-Manage.jpg" alt="" class="wp-image-2918" sizes="(max-width: 999px) 100vw, 999px" /><figcaption>Fonte: Tech Community</figcaption></figure>
 
 
 
@@ -80,7 +80,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="998" height="562" src="/images/wordpress/2020/09/meeting-recap.png" alt="" class="wp-image-2919" sizes="(max-width: 998px) 100vw, 998px" /><figcaption>Fonte: Tech Community</figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="998" height="562" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/meeting-recap.png" alt="" class="wp-image-2919" sizes="(max-width: 998px) 100vw, 998px" /><figcaption>Fonte: Tech Community</figcaption></figure>
 
 
 
@@ -92,7 +92,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="998" height="276" src="/images/wordpress/2020/09/webinarsupport.png" alt="" class="wp-image-2924" sizes="(max-width: 998px) 100vw, 998px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="998" height="276" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/webinarsupport.png" alt="" class="wp-image-2924" sizes="(max-width: 998px) 100vw, 998px" /></figure>
 
 
 
@@ -108,7 +108,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="800" height="450" src="/images/wordpress/2020/09/collabar-devcie-rotation-cords.gif" alt="" class="wp-image-3062"/><figcaption>Fonte: <a href="https://techcommunity.microsoft.com/t5/microsoft-teams-blog/the-first-collaboration-bar-for-microsoft-teams-is-now-available/ba-p/1231706" target="_blank" rel="noreferrer noopener">Tech Community</a></figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="800" height="450" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/collabar-devcie-rotation-cords.gif" alt="" class="wp-image-3062"/><figcaption>Fonte: <a href="https://techcommunity.microsoft.com/t5/microsoft-teams-blog/the-first-collaboration-bar-for-microsoft-teams-is-now-available/ba-p/1231706" target="_blank" rel="noreferrer noopener">Tech Community</a></figcaption></figure>
 
 
 
@@ -120,19 +120,19 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/Personal_Remote_App.gif" alt="" class="wp-image-3061"/><figcaption>Salas Remotas</figcaption></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Personal_Remote_App.gif" alt="" class="wp-image-3061"/><figcaption>Salas Remotas</figcaption></figure>
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/Proximity_Join.gif" alt="" class="wp-image-3059"/><figcaption>Proximity Join</figcaption></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Proximity_Join.gif" alt="" class="wp-image-3059"/><figcaption>Proximity Join</figcaption></figure>
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/Casting_3.gif" alt="" class="wp-image-3056"/><figcaption>Transmissão remota por Wi-fi</figcaption></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Casting_3.gif" alt="" class="wp-image-3056"/><figcaption>Transmissão remota por Wi-fi</figcaption></figure>
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/Voice_Commands.gif" alt="" class="wp-image-3058"/><figcaption>Assistência de voz usando cortana </figcaption></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Voice_Commands.gif" alt="" class="wp-image-3058"/><figcaption>Assistência de voz usando cortana </figcaption></figure>
 
 
 
@@ -144,7 +144,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="/images/wordpress/2020/09/Room_Capacity_Notifications.gif" alt="" class="wp-image-3060"/><figcaption>Notificação de Capacidade de Salas</figcaption></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="900" height="506" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Room_Capacity_Notifications.gif" alt="" class="wp-image-3060"/><figcaption>Notificação de Capacidade de Salas</figcaption></figure>
 
 
 
@@ -156,7 +156,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="999" height="329" src="/images/wordpress/2020/09/Teams-panels.png" alt="" class="wp-image-3053" sizes="(max-width: 999px) 100vw, 999px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="999" height="329" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Teams-panels.png" alt="" class="wp-image-3053" sizes="(max-width: 999px) 100vw, 999px" /></figure>
 
 
 

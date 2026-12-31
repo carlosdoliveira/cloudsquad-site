@@ -4,7 +4,7 @@ description: "Exatamente! Você, administrador do Office 365 recebeu a tarefa de
 pubDate: 2019-10-02
 updatedDate: 2022-01-27
 slug: "referencia-de-planos-do-office-365-para-powershell"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"

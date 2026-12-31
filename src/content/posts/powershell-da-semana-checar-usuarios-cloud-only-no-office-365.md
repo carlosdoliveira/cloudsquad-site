@@ -4,7 +4,7 @@ description: "Seu cenário é relativamente simples: obter informações rápida
 pubDate: 2019-03-28
 updatedDate: 2020-09-05
 slug: "powershell-da-semana-checar-usuarios-cloud-only-no-office-365"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"

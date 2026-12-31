@@ -4,7 +4,7 @@ description: "Introdução Você provavelmente precisou trabalhar em um ambiente
 pubDate: 2018-08-15
 updatedDate: 2018-09-23
 slug: "certificado-ssl-wildcard-de-graca"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Azure Web Apps"

@@ -4,7 +4,7 @@ description: "Um erro muito comum é achar que a partir do momento em que você 
 pubDate: 2020-02-18
 updatedDate: 2020-02-18
 slug: "fui-pro-azure-preciso-me-preocupar"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
 draft: false

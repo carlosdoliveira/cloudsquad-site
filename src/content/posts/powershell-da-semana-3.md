@@ -4,7 +4,7 @@ description: "O powershell da semana vai ajudar você administrador que precisa 
 pubDate: 2019-08-02
 updatedDate: 2020-09-10
 slug: "powershell-da-semana-3"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Office 365"
   - "Office 365 Powershell"

@@ -4,7 +4,7 @@ description: "Fala pessoal, como vocês estão? Neste post quero falar um pouco 
 pubDate: 2018-06-08
 updatedDate: 2018-06-08
 slug: "automatizar-publicacao-do-wordpress-org-usando-micrososoft-flow"
-featureImage: "/images/wordpress/2018/06/logo-flow.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/06/logo-flow.png"
 tags:
   - "Power Automate"
   - "Office 365"

@@ -4,7 +4,7 @@ description: "Visão Geral sobre o Azure Migrate Um dos principais desafios para
 pubDate: 2018-03-09
 updatedDate: 2018-06-20
 slug: "azure-migrate-agora-disponivel"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
   - "Máquinas Virtuais"

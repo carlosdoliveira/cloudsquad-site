@@ -4,7 +4,7 @@ description: "Pessoal, continuando a série de scripts da semana, este é o cen�
 pubDate: 2019-08-07
 updatedDate: 2020-05-27
 slug: "powershell-da-semana-4-gerenciar-resource-delegates"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Exchange Online"
   - "Office 365"

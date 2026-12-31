@@ -4,7 +4,7 @@ description: "Todas as empresas têm projetos. Sejam eles pequenos ou de missão
 pubDate: 2018-04-06
 updatedDate: 2018-06-08
 slug: "novidades-no-office-365-planner"
-featureImage: "/images/wordpress/2018/06/logo-planner.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/06/logo-planner.png"
 tags:
   - "Office 365"
   - "Planner"

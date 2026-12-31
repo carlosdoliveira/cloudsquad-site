@@ -4,7 +4,7 @@ description: "Fala pessoal tudo bem? Neste artigo quero te trazer alguns materia
 pubDate: 2020-06-08
 updatedDate: 2022-01-27
 slug: "gerenciar-listas-de-distribuicao"
-featureImage: "/images/wordpress/2017/12/logo-exchange.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/logo-exchange.png"
 tags:
   - "Exchange Online"
   - "Office 365"

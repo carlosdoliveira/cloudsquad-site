@@ -4,7 +4,7 @@ description: "Toda empresa tem desafios ao migrar para a nuvem, e um dos desafio
 pubDate: 2020-01-21
 updatedDate: 2020-09-08
 slug: "materiais-de-arquitetura-do-azure"
-featureImage: "/images/wordpress/2018/05/logo-azure.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/logo-azure.png"
 tags:
   - "Azure"
 draft: false
@@ -51,7 +51,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="508" src="/images/wordpress/2020/09/image-1024x508.png" alt="" class="wp-image-2794" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
+<figure class="wp-block-image size-large"><img loading="lazy" width="1024" height="508" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/image-1024x508.png" alt="" class="wp-image-2794" sizes="(max-width: 1024px) 100vw, 1024px" /></figure>
 
 
 
@@ -63,7 +63,7 @@ draft: false
 
 
 
-<figure class="wp-block-image size-full"><img loading="lazy" width="1366" height="635" src="/images/wordpress/2020/09/Cloudsquad-2020-09-08-08-07-36-328.gif" alt="" class="wp-image-2796"/></figure>
+<figure class="wp-block-image size-full"><img loading="lazy" width="1366" height="635" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/Cloudsquad-2020-09-08-08-07-36-328.gif" alt="" class="wp-image-2796"/></figure>
 
 
 

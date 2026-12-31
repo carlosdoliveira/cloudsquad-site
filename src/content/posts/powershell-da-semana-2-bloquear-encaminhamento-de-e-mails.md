@@ -4,7 +4,7 @@ description: "Continuando a série do Powershell da semana quero apresentar para
 pubDate: 2019-04-01
 updatedDate: 2019-04-02
 slug: "powershell-da-semana-2-bloquear-encaminhamento-de-e-mails"
-featureImage: "/images/wordpress/2016/01/logo-powershell.png"
+featureImage: "https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2016/01/logo-powershell.png"
 tags:
   - "Exchange Online"
   - "Office 365"
