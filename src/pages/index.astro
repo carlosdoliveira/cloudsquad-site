@@ -69,7 +69,10 @@ const fmtDate = (d: Date) =>
                 </a>
               )}
               <div class="card-body">
-                <div class="card-meta">{fmtDate(post.data.pubDate)}</div>
+                <div class="card-meta" style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                  <span>{fmtDate(post.data.pubDate)}</span>
+                  {post.data.accessTier !== 'public' && <span class="member-pill">Membros</span>}
+                </div>
                 <h3 class="card-title">
                   <a href={`/${slug}/`}>{post.data.title}</a>
                 </h3>

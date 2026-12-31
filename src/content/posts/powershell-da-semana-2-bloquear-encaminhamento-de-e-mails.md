@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Continuando a série do Powershell da semana quero apresentar para vocês uma nova tarefa administrativa que pode surgir por questões de compliance. </p>
 
 
@@ -31,24 +31,24 @@ draft: false
 <p>Entre com suas credenciais do Office 365</p>
 
 
-<pre class="lang:ps decode:true  ">$cred=Get-Credential</pre>
+<pre><code class="language-plaintext">$cred=Get-Credential</code></pre>
 
 
-<p class="warn"><strong>Importante</strong><br>Após ingressar em sua sessão certifique-se de que você saiu dela por meio do comando <pre>Remove-PSSession $session</pre></p>
+<p class="warn"><strong>Importante</strong><br>Após ingressar em sua sessão certifique-se de que você saiu dela por meio do comando <pre><code class="language-plaintext">Remove-PSSession $session</code></pre></p>
 
 
 
 <p>Conecte na sessão do Exchange Online</p>
 
 
-<pre class="lang:ps decode:true  ">$session = New-PSSession -ConfigurationName Microsoft.Exchange -ConnectionUri "https://outlook.office365.com/powershell-liveid" -Credential $cred -AllowRedirection -Authentication Basic
-Import-PSSession $session</pre>
+<pre><code class="language-plaintext">$session = New-PSSession -ConfigurationName Microsoft.Exchange -ConnectionUri "https://outlook.office365.com/powershell-liveid" -Credential $cred -AllowRedirection -Authentication Basic
+Import-PSSession $session</code></pre>
 
 
 <p>Agora basta seguir o script conforme as especificações abaixo. </p>
 
 
-<pre class="toolbar-overlay:false lang:ps decode:true    ">#Habilitando a customização do Exchange Online
+<pre><code class="language-plaintext">#Habilitando a customização do Exchange Online
 Enable-OrganizationCustomization
 #Criando uma nova regra a partir da atual "MyBaseOptions"
 New-ManagementRole -Parent MyBaseOptions -Name DenyForwarding
@@ -67,7 +67,7 @@ ForEach-Object {
     }
 #Atribuindo a política para um usuário específico
 $Identity = "&lt;Inserir UPN do usuário&gt;"
-Set-Mailbox –Identity $Identity -RoleAssignmentPolicy DenyForwardingRoleAssignmentPolicy</pre>
+Set-Mailbox –Identity $Identity -RoleAssignmentPolicy DenyForwardingRoleAssignmentPolicy</code></pre>
 
 
 <p>Lembre-se de não utilizar a última parte em todos os comandos, escolha qual dos cenários se aplica melhor, seja aplicar para toda organização ou só parte dela. </p>
@@ -79,4 +79,4 @@ Set-Mailbox –Identity $Identity -RoleAssignmentPolicy DenyForwardingRoleAssign
 
 
 <p>Espero que o conteúdo possa ajudá-los. Nos vemos na próxima!</p>
-<!--kg-card-end: html-->
+

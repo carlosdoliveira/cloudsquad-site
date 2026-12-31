@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Um erro muito comum é achar que a partir do momento em que você vai para a nuvem, todos os seus problemas são resolvidos instantaneamente.</p>
 
 
@@ -112,4 +112,4 @@ draft: false
 
 
 <p><strong>Me ouça no Spotify ou no Apple Podcasts falando sobre este assunto!</strong> <br>Spotify: <a rel="noreferrer noopener" aria-label=" (opens in a new tab)" href="https://csqd.tips/PeNaNuvem" target="_blank">https://csqd.tips/PeNaNuvem</a>. <br>Apple Podcasts: <a rel="noreferrer noopener" aria-label="https://csqd.tips/ApplePodcast (opens in a new tab)" href="https://csqd.tips/ApplePodcast" target="_blank">https://csqd.tips/ApplePodcast</a></p>
-<!--kg-card-end: html-->
+

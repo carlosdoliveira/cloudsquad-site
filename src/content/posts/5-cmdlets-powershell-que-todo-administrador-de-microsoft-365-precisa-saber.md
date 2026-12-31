@@ -11,12 +11,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>A vida de um administrador de Microsoft 365 não é fácil e disso todos nós sabemos. Porém, o que faz nossa vida ficar um pouco mais fácil de levar é saber que existem alguns comandos em Powershell que tornam nossa vida mais simples. Neste tópico, você vai conhecer quais são os 5 comandos Powershell que <strong>todos os administradores de Microsoft 365 </strong>precisam saber! </p>
 
 
 
-<!--more-->
+
 
 
 
@@ -48,8 +48,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | Where {$_.Licenses.AccountSkuId -like "*ENTERPRISEPREMIUM"}
-</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | Where {$_.Licenses.AccountSkuId -like "*ENTERPRISEPREMIUM"}</code></pre>
 
 
 
@@ -61,8 +60,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | Where {$_.LastName -Like "Bo*"}
-</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | Where {$_.LastName -Like "Bo*"}</code></pre>
 
 
 
@@ -86,7 +84,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | Where {$_.Licenses.AccountSkuId -like "*ENTERPRISEPREMIUM"} | Select DisplayName,Department</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | Where {$_.Licenses.AccountSkuId -like "*ENTERPRISEPREMIUM"} | Select DisplayName,Department</code></pre>
 
 
 
@@ -98,7 +96,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-Msoluser -All | Where {$_.isLicensed -eq $true} | Select DisplayName,Title</pre>
+<pre><code class="language-powershell">Get-Msoluser -All | Where {$_.isLicensed -eq $true} | Select DisplayName,Title</code></pre>
 
 
 
@@ -122,7 +120,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | where {$_.isLicensed -eq $false} | Select UserPrincipalName,DisplayName| Export-Csv -Path C:\temp\UsuariosSemLicenca.csv -NoTypeInformation</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | where {$_.isLicensed -eq $false} | Select UserPrincipalName,DisplayName| Export-Csv -Path C:\temp\UsuariosSemLicenca.csv -NoTypeInformation</code></pre>
 
 
 
@@ -154,11 +152,11 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$users=Import-csv C:\Temp\UsuariosSemLicenca.csv
+<pre><code class="language-powershell">$users=Import-csv C:\Temp\UsuariosSemLicenca.csv
 foreach ($user in $users) {
     Get-MsolUser -UserPrincipalName $user.UserPrincipalName | Set-MsolUser -UsageLocation BR
     Get-MsolUser -UserPrincipalName $user.UserPrincipalName | Set-MsolUserLicense -AddLicenses "M365x484652:Win10_VDA_E3"
-}</pre>
+}</code></pre>
 
 
 
@@ -175,4 +173,4 @@ foreach ($user in $users) {
 
 
 <p>Saber estes 5 comandos powershell são primordiais para agilizar ao máximo a sua eficiência de administração no Microsoft 365. Você já usa este comando no seu dia-a-dia? Me deixe um comentário aqui embaixo! Como sempre, te vejo em breve na próxima atualização! </p>
-<!--kg-card-end: html-->
+

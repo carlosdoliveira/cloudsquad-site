@@ -11,12 +11,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Hoje o trabalho remoto já se tornou uma realidade e uma das funcionalidades mais aguardadas do Microsoft Teams finalmente ficou disponível: usar uma tela de fundo nas suas videoconferências.</p>
 
 
 
-<!--more-->
+
 
 
 
@@ -67,4 +67,4 @@ draft: false
 
 <div id="disqus_thread"></div>
 
-<!--kg-card-end: html-->
+

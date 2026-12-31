@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Um dos principais problemas ao sincronizar usuários para o Office 365 é quando o usuário tem uma Linked Mailbox e isso pode te trazer um pouco de dor de cabeça já que o IdFix não consegue puxar este tipo de informação. </p>
 
 
@@ -72,7 +72,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-Mailbox -ResultSize Unlimited -RecipientTypeDetails LinkedMailbox | Select DisplayName,UserPrincipalName | Export-CSv -Path "C:\LinkedMailboxes.csv" -NoTypeInformation</pre>
+<pre><code class="language-powershell">Get-Mailbox -ResultSize Unlimited -RecipientTypeDetails LinkedMailbox | Select DisplayName,UserPrincipalName | Export-CSv -Path "C:\LinkedMailboxes.csv" -NoTypeInformation</code></pre>
 
 
 
@@ -88,12 +88,12 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$mailboxes=Import-Csv -Path "C:\LinkedMailboxes.csv" 
+<pre><code class="language-powershell">$mailboxes=Import-Csv -Path "C:\LinkedMailboxes.csv" 
 foreach ($mailbox in $mailboxes) {
     $m=$mailbox.UserPrincipalName 
     New-ManagementRoleAssignment -Role “Mailbox Import Export” -User $m 
     Set-User -Identity $m -LinkedMasterAccount $null 
-}</pre>
+}</code></pre>
 
 
 
@@ -105,7 +105,7 @@ foreach ($mailbox in $mailboxes) {
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$m="usuario@dominio.com.br" New-ManagementRoleAssignment -Role “Mailbox Import Export” -User $m Set-User -Identity $m -LinkedMasterAccount $null</pre>
+<pre><code class="language-powershell">$m="usuario@dominio.com.br" New-ManagementRoleAssignment -Role “Mailbox Import Export” -User $m Set-User -Identity $m -LinkedMasterAccount $null</code></pre>
 
 
 
@@ -117,11 +117,11 @@ foreach ($mailbox in $mailboxes) {
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$mailboxes=Import-Csv -Path "C:\LinkedMailboxes.csv" 
+<pre><code class="language-powershell">$mailboxes=Import-Csv -Path "C:\LinkedMailboxes.csv" 
 foreach ($mailbox in $mailboxes) {
     $m=$mailbox.UserPrincipalName 
     Get-Mailbox $m | Format-Table UserPrincipalName,RecipientType* -AutoSize 
-}</pre>
+}</code></pre>
 
 
 
@@ -134,4 +134,4 @@ foreach ($mailbox in $mailboxes) {
 
 
 <p>Até a próxima! </p>
-<!--kg-card-end: html-->
+

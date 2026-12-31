@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>O powershell da semana vai ajudar você administrador que precisa concluir o seguinte requisito: suas salas de reunião precisam ter aceite/recusa automáticos porém apenas determinados usuários </p>
 
 
@@ -44,7 +44,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">function Add-CalendarBookInPolicy {
+<pre><code class="language-powershell">function Add-CalendarBookInPolicy {
     Param(
         $RoomName
         , $User
@@ -53,7 +53,7 @@ draft: false
     $UserMbx = Get-mailbox $User
     $bookInPolicy += $UserMbx.LegacyExchangeDN
     Set-CalendarProcessing -Identity $RoomName -BookInPolicy $bookInPolicy -AllRequestInPolicy $false -AllBookInPolicy $false -AutomateProcessing AutoAccept
-}</pre>
+}</code></pre>
 
 
 
@@ -61,7 +61,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">function Remove-CalendarBookInPolicy {
+<pre><code class="language-powershell">function Remove-CalendarBookInPolicy {
     Param(
         $RoomName
         , $User
@@ -71,8 +71,7 @@ draft: false
     $UserIdentity = (Get-Mailbox $User).LegacyExchangeDN
     $bookInPolicy.Remove($UserIdentity)
     Set-CalendarProcessing -Identity $RoomName -BookInPolicy $bookInPolicy -AllRequestInPolicy $false -AllBookInPolicy $false -AutomateProcessing AutoAccept
-}
-</pre>
+}</code></pre>
 
 
 
@@ -84,13 +83,13 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group=""># Para adicionar um membro no BookInPolicy
-Add-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</pre>
+<pre><code class="language-powershell"># Para adicionar um membro no BookInPolicy
+Add-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</code></pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group=""># Para remover um membro do BookInPolicy
-Remove-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</pre>
+<pre><code class="language-powershell"># Para remover um membro do BookInPolicy
+Remove-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</code></pre>
 
 
 
@@ -102,11 +101,11 @@ Remove-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Add-CalendarBookInPolicy -RoomName "sala@dominio.com" -User usuario@dominio.com.br</pre>
+<pre><code class="language-powershell">Add-CalendarBookInPolicy -RoomName "sala@dominio.com" -User usuario@dominio.com.br</code></pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Remove-CalendarBookInPolicy -RoomName "sala@dominio.com.br" -user "usuario@dominio.com.br"</pre>
+<pre><code class="language-powershell">Remove-CalendarBookInPolicy -RoomName "sala@dominio.com.br" -user "usuario@dominio.com.br"</code></pre>
 
 
 
@@ -138,14 +137,13 @@ Remove-CalendarBookInPolicy -RoomName RoomMailbox -User UserMailbox</pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$path = "C:\caminho_para_o_csv\Users.csv"
+<pre><code class="language-powershell">$path = "C:\caminho_para_o_csv\Users.csv"
 $users = Import-Csv -Path $path
 $roomName = "RoomMailbox"
 foreach ($user in $users){
     Write-Host "Adicionando" $user.EmailAddress "na lista de BookInPolicy"
     Add-CalendarBookInPolicy -RoomName $roomName -User $User.EmailAddress 
-}
-</pre>
+}</code></pre>
 
 
 
@@ -166,4 +164,4 @@ foreach ($user in $users){
 
 
 <p>Neste comando facilitamos uma regra que, no Exchange Online, seria bem complexa de se atingir: permitir que apenas um grupo específico de usuários possa enviar solicitações de agendamento para uma sala de reunião e garantir que pessoas que não estão dentro deste grupo recebam uma recusa automática. Obrigado e até a próxima!</p>
-<!--kg-card-end: html-->
+

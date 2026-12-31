@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><h1>Introdução</h1>
+<h1>Introdução</h1>
 Você provavelmente precisou trabalhar em um ambiente de testes para configurações de ADFS ou uma aplicação web e se deparou com o fato de ser necessário utilizar um certificado SSL. Ao pesquisar preços encontrou certificados com um valor bastante proibitivo, certo? Nesse post quero apresentar como utilizar certificados wildcard (sim, para qualquer host) sem gastar um único centavo e em um método bem simples.
 <h1>Requisitos</h1>
 Para realizar este passo a passo, você precisará dos seguintes componentes:
@@ -73,7 +73,7 @@ O primeiro ponto é, os web apps do Azure aceitam apenas arquivos .pfx e será n
  	<li>Acesse a pasta e você encontrará 3 arquivos: certificate.crt, private.key e ca_bundle.crt;</li>
  	<li>Abra o bash e insira este comando:</li>
 </ul>
-<pre class="toolbar:1 lang:default decode:true" title="Converter um certificado CER para PFX">openssl pkcs12 -export -out webappssl.pfx -inkey private.key -in certificate.crt -certfile ca_bundle.crt</pre>
+<pre><code class="language-plaintext">openssl pkcs12 -export -out webappssl.pfx -inkey private.key -in certificate.crt -certfile ca_bundle.crt</code></pre>
 <img loading="lazy" class="aligncenter size-full wp-image-1268" src="https://cloudsquad.blob.core.windows.net/content/2018/08/ssl-7.png" alt="" width="830" height="39" sizes="(max-width: 830px) 100vw, 830px" />
 <ul>
  	<li>Defina uma senha para o seu certificado;</li>
@@ -115,4 +115,4 @@ Para saber se deu certo, basta acessar a URL de seu webapp. Aparecendo a notific
 <h1>Conclusão</h1>
 Neste post vocês tiveram a oportunidade de criar gratuitamente um certificado SSL e publicá-lo em uma aplicação web hospedada no Azure. Claro que, por ser um certificado SSL Wildcard, você poderá utilizá-lo com várias outras situações e quis deixar esta como uma das formas.
 
-Por hoje é só!<!--kg-card-end: html-->
+Por hoje é só!

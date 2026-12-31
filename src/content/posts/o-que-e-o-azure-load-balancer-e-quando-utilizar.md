@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>O Azure Load Balancer é responsavel pelo balanceamento de carga, e requisições de camada 4 (<a href="https://pt.wikipedia.org/wiki/Modelo_OSI">modelo OSI</a>), que transportam pacotes de um ponto ao outro.</p>
 
 
@@ -73,4 +73,4 @@ draft: false
 
 
 <p>Até mais!</p>
-<!--kg-card-end: html-->
+

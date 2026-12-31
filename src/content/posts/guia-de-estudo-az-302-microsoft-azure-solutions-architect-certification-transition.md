@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p class="has-regular-font-size">Fiquei bastante feliz ao obter a última certificação de Azure, 70-535 Architecting Microsoft Azure Solutions, até a Microsoft lançar seu anúncio em setembro, informando que a certificação seria descontinuada e daria espaço aos os exames AZ-30X.</p>
 
 
@@ -23,7 +23,7 @@ draft: false
 
 
 
-<!--more-->
+
 
 
 
@@ -84,4 +84,4 @@ draft: false
 
 
 <p>Nos vemos em breve!</p>
-<!--kg-card-end: html-->
+

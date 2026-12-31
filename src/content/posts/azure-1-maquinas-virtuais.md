@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Olá pessoal, hoje vamos falar um pouco sobre máquinas virtuais no Azure. O conceito é bem extenso porque vamos falar de um dos recursos mais utilizados na plataforma de nuvem da Microsoft e é difícil encontrar uma nuvem que não disponha deste tipo de recurso. Ainda assim, não vamos nos aprofundar tanto, até porque, uma coisa confunde demais no momento de dimensionar o seu ambiente é saber <strong>qual o tamanho correto para uma máquina virtual?</strong>
+Olá pessoal, hoje vamos falar um pouco sobre máquinas virtuais no Azure. O conceito é bem extenso porque vamos falar de um dos recursos mais utilizados na plataforma de nuvem da Microsoft e é difícil encontrar uma nuvem que não disponha deste tipo de recurso. Ainda assim, não vamos nos aprofundar tanto, até porque, uma coisa confunde demais no momento de dimensionar o seu ambiente é saber <strong>qual o tamanho correto para uma máquina virtual?</strong>
 
 <div style="width: 680px" class="wp-caption aligncenter"><img loading="lazy" class="" src="https://docs.microsoft.com/pt-br/azure/architecture/reference-architectures/virtual-machines-windows/images/single-vm-diagram.png" alt="Arquitetura de VM única no Microsoft Azure" width="670" height="422" /><p class="wp-caption-text">Arquitetura de VM única no Microsoft Azure</p></div>
 
@@ -106,4 +106,4 @@ A série F é baseada no processador 2.4 GHz Intel Xeon® E5-2673 v3 (Haswell), 
 <h2>No próximo tópico</h2>
 Iremos falar sobre os demais tipos de VMs no próximo tópico bem como exemplos de aplicação em cenários reais.
 
-Nos vemos em breve!<!--kg-card-end: html-->
+Nos vemos em breve!

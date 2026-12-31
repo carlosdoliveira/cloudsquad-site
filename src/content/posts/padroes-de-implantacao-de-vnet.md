@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <h2>Visão geral</h2>
 
 
@@ -190,4 +190,4 @@ ou privada), implemente um <strong>NVA</strong>;</li></ul>
 <figure class="wp-block-embed-spotify wp-block-embed is-type-rich is-provider-spotify wp-embed-aspect-21-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 <iframe loading="lazy" title="Spotify Embed: Pé Na Nuvem #1 - Padrão de Redes Virtuais" style="border-radius: 12px" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/episode/1dgPi2kUkKnjKPluASgLCH?si=30LHo3b6SwqDpfWefoQ8KQ&#038;utm_source=oembed"></iframe>
 </div></figure>
-<!--kg-card-end: html-->
+

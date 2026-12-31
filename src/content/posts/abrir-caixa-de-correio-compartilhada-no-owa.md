@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Pessoal, uma necessidade que certos clientes podem ter é a de abrir caixas de correio compartilhadas direto do Outlook Web App.&nbsp;</p>
 
 
@@ -73,4 +73,4 @@ draft: false
 
 
 <p>Neste tópico, você aprendeu a habilitar a visualização de caixa de correio compartilhada diretamente de sua caixa de correio principal usando o Outlook Web App. Dúvidas, só deixar uma mensagem! Nos vemos em breve!</p>
-<!--kg-card-end: html-->
+

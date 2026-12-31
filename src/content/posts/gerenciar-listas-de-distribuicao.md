@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Fala pessoal tudo bem? Neste artigo quero te trazer alguns materiais e dicas que uso para gerenciar listas de distribuição usando <strong>PowerShell</strong>.</p>
 
 
@@ -105,10 +105,10 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="generic" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Paracada ($item na $coleção)
+<pre><code class="language-plaintext">Paracada ($item na $coleção)
 {
 Realize-Ações -Item $item
-}</pre>
+}</code></pre>
 
 
 
@@ -132,7 +132,7 @@ Realize-Ações -Item $item
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">PS C:\> foreach ($lista in $listas)
+<pre><code class="language-powershell">PS C:\> foreach ($lista in $listas)
 >> {
 >>     Get-DistributionGroup -Identity $lista.Nome
 >> }                                                                                                                                                                                            
@@ -146,7 +146,7 @@ Comercial  Comercial   Universal comercial@M365x484652.OnMicrosoft.com
 Infraes... Infraest... Universal infraestrutura@M365x484652.OnMicros...
 Suporte    Suporte     Universal suporte@M365x484652.OnMicrosoft.com
 Redes      Redes       Universal redes@M365x484652.OnMicrosoft.com
-TI         TI          Universal ti@M365x484652.OnMicrosoft.com</pre>
+TI         TI          Universal ti@M365x484652.OnMicrosoft.com</code></pre>
 
 
 
@@ -214,7 +214,7 @@ TI         TI          Universal ti@M365x484652.OnMicrosoft.com</pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">PS C:\WINDOWS\system32> Get-DistributionGroupMember -Identity Contabilidade
+<pre><code class="language-powershell">PS C:\WINDOWS\system32> Get-DistributionGroupMember -Identity Contabilidade
 
 Name                     RecipientType
 ----                     -------------
@@ -226,7 +226,7 @@ GerhartM                 User
 BiancaP                  User
 GradyA                   UserMailbox
 MiriamG                  UserMailbox
-Brian Johnson (TAILSPIN) UserMailbox</pre>
+Brian Johnson (TAILSPIN) UserMailbox</code></pre>
 
 
 
@@ -342,7 +342,7 @@ Brian Johnson (TAILSPIN) UserMailbox</pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">PS C:\> $Objects | ForEach-Object {
+<pre><code class="language-powershell">PS C:\> $Objects | ForEach-Object {
 >>     $Lista= $_.Lista
 >>     $Membros = $_.Membros -split ";"
 >>     IF ($Membros) {
@@ -375,7 +375,7 @@ What if: Adicionando membro do grupo de distribuição "AutomateB@M365x484652.On
 What if: Adicionando membro do grupo de distribuição "RaulR@M365x484652.OnMicrosoft.com" ao grupo de distribuição "Comercial".
 What if: Adicionando membro do grupo de distribuição "Hood@M365x484652.OnMicrosoft.com" ao grupo de distribuição "Infraestrutura".
 What if: Adicionando membro do grupo de distribuição "JohannaL@M365x484652.OnMicrosoft.com" ao grupo de distribuição "Infraestrutura".
-What if: Adicionando membro do grupo de distribuição "ChristieC@M365x484652.OnMicrosoft.com" ao grupo de distribuição "Infraestrutura".</pre>
+What if: Adicionando membro do grupo de distribuição "ChristieC@M365x484652.OnMicrosoft.com" ao grupo de distribuição "Infraestrutura".</code></pre>
 
 
 
@@ -384,4 +384,4 @@ What if: Adicionando membro do grupo de distribuição "ChristieC@M365x484652.On
 
 
 <p>Obrigado por ter lido até aqui e nos vemos em breve!</p>
-<!--kg-card-end: html-->
+

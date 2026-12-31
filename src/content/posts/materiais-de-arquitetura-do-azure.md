@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Toda empresa tem desafios ao migrar para a nuvem, e um dos desafios que mais dão dores de cabeça para consultores e arquitetos é: Como saber conectar estes serviços e como manter-se atualizado sobre as novidades da plataforma? </p>
 
 
@@ -80,4 +80,4 @@ draft: false
 
 
 <p>Vejo vocês no próximo post!</p>
-<!--kg-card-end: html-->
+

@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Neste post vou apresentar uma dica super rápida sobre o mais recente produto da Microsoft, o Microsoft Lists. Hoje, vou mostrar como criar listas do Microsoft Lists no Microsoft Teams. Esta dica funciona tanto na Web quanto pelo aplicativo Desktop.</p>
 
 
@@ -120,4 +120,4 @@ draft: false
 
 
 <div class="wp-block-image"><figure class="aligncenter size-full"><img loading="lazy" width="1366" height="667" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2020/09/rGGX9ZdXVm-1.gif" alt="" class="wp-image-2814"/></figure></div>
-<!--kg-card-end: html-->
+

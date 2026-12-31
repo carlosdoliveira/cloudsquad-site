@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Hoje o post é pequeno no blog porque o foco está lá no instagram! Veja algumas dicas de produtividade para você que está trabalhando com o Microsoft 365!</p>
 
 
@@ -26,4 +26,4 @@ draft: false
 <figure class="wp-block-embed-instagram aligncenter wp-block-embed is-type-rich is-provider-instagram"><div class="wp-block-embed__wrapper">
 https://www.instagram.com/p/CFMv1JnpS2k/
 </div></figure>
-<!--kg-card-end: html-->
+

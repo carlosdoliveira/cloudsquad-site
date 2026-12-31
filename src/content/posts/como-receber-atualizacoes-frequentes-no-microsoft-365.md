@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Atualizações no Microsoft 365 fazem parte da rotina da Microsoft e mais do que nunca features que nos ajudam a nos manter cada vez mais produtivos estão em lançamento. O que muita gente não sabe é que é possível receber estes tipos de atualização de uma maneira mais &#8220;rápida&#8221;. Então, acompanha comigo como receber updates mais rápidamente no <a href="/microsoft-365" target="_blank" rel="noreferrer noopener">Microsoft 365</a>.</p>
 
 
@@ -104,4 +104,4 @@ draft: false
 
 
 <p>Como você pôde ver é muito simples para preparar seu Microsoft 365 a receber atualizações mais rápido. Espero que o conteúdo tenha sido importante para você e te vejo em breve na próxima!</p>
-<!--kg-card-end: html-->
+

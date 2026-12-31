@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Quem usa o Sharepoint Online já está ciente de que os sites modernos têm trazido muito mais facilidade de uso no dia-a-dia. Além de ter o mesmo poder que o sharepoint já tem hoje, ele traz uma interface muito mais <em>user-friendly</em> que as versões clássicas.</p>
 
 
@@ -25,7 +25,7 @@ draft: false
 
 
 
-<!--more-->
+
 
 
 
@@ -73,7 +73,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="generic" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-SPOSite -Identity https://$orgName.sharepoint.com/sites/$siteName | Select-Object Title,Owner,SharingCapability</pre>
+<pre><code class="language-plaintext">Get-SPOSite -Identity https://$orgName.sharepoint.com/sites/$siteName | Select-Object Title,Owner,SharingCapability</code></pre>
 
 
 
@@ -102,4 +102,4 @@ draft: false
 
 
 <p>Vejo vocês nos próximos posts!</p>
-<!--kg-card-end: html-->
+

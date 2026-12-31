@@ -11,11 +11,11 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Muita gente não sabe, mas oficialmente a Microsoft não dá suporte à configuração de caixas de correio compartilhadas e isso pode complicar muitos projetos em que a estratégia é <em>Mobile First</em>.
+Muita gente não sabe, mas oficialmente a Microsoft não dá suporte à configuração de caixas de correio compartilhadas e isso pode complicar muitos projetos em que a estratégia é <em>Mobile First</em>.
 
 Depois de muito procurar finalmente encontrei uma forma de criar uma conexão estável com caixas de correio compartilhada, mas exige uma certa criatividade para funcionar. Vamos aprender neste tópico como realizar as configurações necessárias para conectar sua caixa de correio compartilhada em seu celular/tablet.
 
-<!--more-->
+
 
 A primeira coisa a se levar em consideração é que esta configuração é feita via IMAP. Ou seja, depois de configurado <strong>apenas os e-mails estarão disponíveis para acesso no celular</strong>. Informações como Contatos ou Calendário <strong>não serão sincronizadas</strong>.
 
@@ -67,4 +67,4 @@ Por último, mas não menos importante, certifique-se de que o usuário primári
 <h2>Conclusão</h2>
 Neste post você aprendeu a configurar uma caixa de correio compartilhada em dispositivos móveis.
 
-Até logo e nos vemos em breve!<!--kg-card-end: html-->
+Até logo e nos vemos em breve!

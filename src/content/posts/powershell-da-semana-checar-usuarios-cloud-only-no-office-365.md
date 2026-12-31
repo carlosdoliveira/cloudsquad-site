@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Seu cenário é relativamente simples: obter informações rápidas de usuários que foram criados diretamente no Office 365 ao invés de usuários do seu Active Directory local e sincronizados posteriormente. Então, como fazer isso funcionar?</p>
 
 
@@ -24,7 +24,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | ? {$_.ImmutableId -eq $null}</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | ? {$_.ImmutableId -eq $null}</code></pre>
 
 
 
@@ -36,7 +36,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-MsolUser -All | ? {$_.ImmutableId -eq $null} | select userPrincipalName,DisplayName,isLicensed | sort UserPrincipalName | Export-Csv -Path 'C:\Temp\export.csv' -NoTypeInformation</pre>
+<pre><code class="language-powershell">Get-MsolUser -All | ? {$_.ImmutableId -eq $null} | select userPrincipalName,DisplayName,isLicensed | sort UserPrincipalName | Export-Csv -Path 'C:\Temp\export.csv' -NoTypeInformation</code></pre>
 
 
 
@@ -45,4 +45,4 @@ draft: false
 
 
 <p>Por hoje é isso, vejo vocês na próxima!</p>
-<!--kg-card-end: html-->
+

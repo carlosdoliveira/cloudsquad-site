@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Estava fazendo alguns laboratórios recentemente e me deparei com um Problema para desativar o <a href="/o365" target="_blank" rel="noreferrer noopener">Azure AD Connect</a> muito curioso. De cara, este não é um problema tão comum, mas vi que faz sentido compartilhei a qual conclusão eu cheguei. Acompanha comigo!</p>
 
 
@@ -24,7 +24,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group=""> Set-MsolDirSyncEnabled -EnableDirSync $false -Force</pre>
+<pre><code class="language-powershell"> Set-MsolDirSyncEnabled -EnableDirSync $false -Force</code></pre>
 
 
 
@@ -61,4 +61,4 @@ draft: false
 
 
 <p>Já se deparou com este problema para desativar o Azure AD Connect? Compartilhe sua experiência e sugestões comigo aqui nos comentários! Não deixe também de acompanhar as últimas postagens do blog. Te vejo em breve!</p>
-<!--kg-card-end: html-->
+

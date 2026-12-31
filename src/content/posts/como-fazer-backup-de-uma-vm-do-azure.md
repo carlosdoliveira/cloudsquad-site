@@ -11,9 +11,9 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><p>Os backups do Azure podem ser criados por meio do portal do Azure. Esse método fornece uma interface de usuário baseada em navegador para criar e configurar os backups do Azure e todos os recursos relacionados. Você pode proteger seus dados fazendo backups em intervalos regulares. O Backup do Azure cria pontos de recuperação que são armazenados em cofres de recuperação com redundância geográfica. Este artigo fornece detalhes sobre como fazer backup de uma máquina virtual (VM) com o portal do Azure.</p>
+<p>Os backups do Azure podem ser criados por meio do portal do Azure. Esse método fornece uma interface de usuário baseada em navegador para criar e configurar os backups do Azure e todos os recursos relacionados. Você pode proteger seus dados fazendo backups em intervalos regulares. O Backup do Azure cria pontos de recuperação que são armazenados em cofres de recuperação com redundância geográfica. Este artigo fornece detalhes sobre como fazer backup de uma máquina virtual (VM) com o portal do Azure.</p>
 <p>Este início rápido habilita o backup em uma VM do Azure existente. Se você precisar criar uma máquina virtual, poderá <a href="https://docs.microsoft.com/pt-br/azure/virtual-machines/windows/quick-create-portal" data-linktype="relative-path">criar uma máquina virtual com o portal do Azure</a>.</p>
-<p><!--more--></p>
+<p></p>
 <h2 id="log-in-to-azure">Fazer logon no Azure</h2>
 <p>Faça logon no Portal do Azure em <a href="http://portal.azure.com/" data-linktype="external">http://portal.azure.com</a>.</p>
 <h2 id="select-a-vm-to-back-up">Selecionar uma máquina virtual para fazer backup</h2>
@@ -53,4 +53,4 @@ draft: false
 <h2 id="next-steps">Próximas etapas</h2>
 <p>Neste início rápido, você criou um cofre dos Serviços de Recuperação, habilitou a proteção em uma máquina virtual e criou o ponto de recuperação inicial. Para saber mais sobre os Serviços de Recuperação e o Backup do Azure, prossiga para os tutoriais.</p>
 <p>Fonte: https://docs.microsoft.com/pt-br/azure/backup/quick-backup-vm-portal</p>
-<!--kg-card-end: html-->
+

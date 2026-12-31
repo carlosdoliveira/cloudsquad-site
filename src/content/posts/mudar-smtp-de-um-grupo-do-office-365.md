@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Você criou um grupo do Office 365 e agora descobriu que precisa mudar o SMTP principal do seu grupo, seja porque o domínio será descontinuado, ou porque exigiram usar o mesmo e-mail criado automaticamente pelo seu grupo.</p>
 
 
@@ -50,4 +50,4 @@ draft: false
 
 
 <p>Por hoje é só pessoal! Até a próxima!</p>
-<!--kg-card-end: html-->
+

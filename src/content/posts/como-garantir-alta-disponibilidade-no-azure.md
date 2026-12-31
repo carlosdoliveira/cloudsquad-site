@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Você recebeu a missão de migrar suas aplicações para a nuvem e lá vem diversas tarefas que precisam ser feitas: Replicar camada de aplicação, realizar export/import do banco de dados, ou replicar de alguma outra forma para a nuvem, e o principal, atualizar o DNS. </p>
 
 
@@ -152,4 +152,4 @@ draft: false
 
 
 <p class="has-very-dark-gray-color has-text-color has-background" style="background-color:#fff8f1">Gostou do conteúdo? Te convido a dar uma olhada <strong>na live </strong>que vai acontecer <strong>dia 23/01/2020</strong> às <strong>20:00</strong>. Lá você vai ver comigo esse conteúdo na prática e ter a chance de tirar dúvidas ao vivo comigo!<br><br><a rel="noreferrer noopener" aria-label="Veja mais informações aqui (opens in a new tab)" href="https://techcommunity.microsoft.com/t5/community-events-list/alta-disponibilidade-com-o-azure-traffic-manager/td-p/1094134" target="_blank">Veja mais informações aqui</a><br><br> Te espero lá! </p>
-<!--kg-card-end: html-->
+

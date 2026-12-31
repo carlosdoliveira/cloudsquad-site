@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Pessoal, continuando a série de scripts da semana, este é o cenário que atendi recentemente em um projeto: </p>
 
 
@@ -44,7 +44,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">function Add-CalendarResourceDelegate {
+<pre><code class="language-powershell">function Add-CalendarResourceDelegate {
         &lt;#
     .SYNOPSIS
         This command adds Resource Delegates to Room Mailboxes without changing it's default behavior.
@@ -86,8 +86,7 @@ draft: false
         Write-Debug "Applied ResourceDelegate list $resourceDelegates"
     }
     end {}
-}
-</pre>
+}</code></pre>
 
 
 
@@ -95,7 +94,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">function Remove-CalendarResourceDelegate {
+<pre><code class="language-powershell">function Remove-CalendarResourceDelegate {
     &lt;#
     .SYNOPSIS
         This command removes Resource Delegates to Room Mailboxes without changing it's default behavior.
@@ -138,8 +137,7 @@ draft: false
         Write-Warning -Message "'$DelegateIdentity' removed successfully" 
     }
     end {}
-}
-</pre>
+}</code></pre>
 
 
 
@@ -147,11 +145,11 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-Help Add-CalendarResourceDelegate -Full</pre>
+<pre><code class="language-powershell">Get-Help Add-CalendarResourceDelegate -Full</code></pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Get-Help Remove-CalendarResourceDelegate -Full</pre>
+<pre><code class="language-powershell">Get-Help Remove-CalendarResourceDelegate -Full</code></pre>
 
 
 
@@ -183,13 +181,12 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$path = "C:\caminho_para_o_csv\Users.csv"
+<pre><code class="language-powershell">$path = "C:\caminho_para_o_csv\Users.csv"
 $users = Import-Csv -Path $path
 $roomName = "RoomMailbox"
 foreach ($user in $users){
     Add-CalendarResourceDelegate -RoomName $roomName -User $User.EmailAddress 
-}
-</pre>
+}</code></pre>
 
 
 
@@ -197,13 +194,12 @@ foreach ($user in $users){
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">$path = "C:\caminho_para_o_csv\Users.csv"
+<pre><code class="language-powershell">$path = "C:\caminho_para_o_csv\Users.csv"
 $users = Import-Csv -Path $path
 $roomName = "RoomMailbox"
 foreach ($user in $users){
     Remove-CalendarResourceDelegate -RoomName $roomName -User $User.EmailAddress 
-}
-</pre>
+}</code></pre>
 
 
 
@@ -232,4 +228,4 @@ foreach ($user in $users){
 
 
 <p>Vejo vocês na próxima dica. Até a próxima!</p>
-<!--kg-card-end: html-->
+

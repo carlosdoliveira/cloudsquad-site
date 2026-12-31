@@ -10,12 +10,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>No Build 2020, a Microsoft introdução o Microsoft Lists, uma aplicação voltada para controle de informações no Microsoft 365.  Recentemente, a Microsoft anunciou que o Microsoft Lists será disponibilidade para clientes de Microsoft 365, inicialmente trazendo o App do Lists para o Microsoft 365 e posteriormente trazendo para o Microsoft Teams. </p>
 
 
 
-<!--more-->
+
 
 
 
@@ -100,4 +100,4 @@ draft: false
 
 
 <p>Como sempre, vejo vocês em breve!</p>
-<!--kg-card-end: html-->
+

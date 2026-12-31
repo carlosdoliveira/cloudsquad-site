@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Fala pessoal, como estão?
+Fala pessoal, como estão?
 
 Neste post vou mostrar um dos serviços mais bacanas no Azure que é o gerenciamento de DNS. Sim, usar o próprio Azure para resolver seus hosts. Vamos lá!
 <h2>O que você precisa saber</h2>
@@ -80,4 +80,4 @@ Tem dúvida se o registro terminou de propagar? Minha dica é usar a página <a 
 <h2 data-line="1">Conclusão</h2>
 Neste post você aprendeu a criar sua zona de DNS no Azure, além de trazer seu domínio e criar registros, tudo de forma simples através de linha de comando. Obrigado e nos vemos em breve!
 
-&nbsp;<!--kg-card-end: html-->
+&nbsp;

@@ -11,8 +11,8 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><p>Iniciando a série “Conhecendo o funcionamento do Azure Backup”, saiba como lidar com este cenário, muito comum em pequenas e médias empresas.</p>
-<p><!--more--></p>
+<p>Iniciando a série “Conhecendo o funcionamento do Azure Backup”, saiba como lidar com este cenário, muito comum em pequenas e médias empresas.</p>
+<p></p>
 <p>A série será dividida em três cenários que podem ser utilizados separadamente ou em conjunto:</p>
 <ul>
 <li>Azure Backup Agent;</li>
@@ -74,4 +74,4 @@ O cálculo é feito desta forma:</p>
 <p><strong>Porque o armazenamento está menor?</strong></p>
 <p><strong> </strong>Na hora de fazer seu backup, os arquivos são comprimidos <strong>antes</strong> da migração para a nuvem.</p>
 <p>Ou seja: ainda que você proteja 1TB, esse processo de conversão reduz entre 30 e 40% o tamanho dos seus arquivos no Azure. Dessa forma, dos seus 1TB enviados, o armazenamento é cobrado entre <strong>600GB-700GB</strong>!</p>
-<!--kg-card-end: html-->
+

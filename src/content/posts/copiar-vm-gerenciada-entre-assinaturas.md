@@ -11,11 +11,11 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Quando nos envolvemos em projetos de migração os cenários são os mais variados possíveis. Um deles envolve a movimentação de <strong>recursos entre assinaturas</strong>. A Microsoft aborda com bastante clareza este tópico e assim como ela é bem clara no que pode ser movido, ainda mais claro é <strong>o que não pode ser movido</strong>.
+Quando nos envolvemos em projetos de migração os cenários são os mais variados possíveis. Um deles envolve a movimentação de <strong>recursos entre assinaturas</strong>. A Microsoft aborda com bastante clareza este tópico e assim como ela é bem clara no que pode ser movido, ainda mais claro é <strong>o que não pode ser movido</strong>.
 
 Neste post quero deixar uma correção do documento oficial mostrando um workaround voltado para VMs que usam <strong>disco gerenciado</strong>. Onde nós vamos migrar uma VM com disco gerenciado entre assinaturas.
 
-<!--more-->
+
 
 O script é bem claro. Basta trocar os parâmetros que vou deixar nesta lista e você não terá problemas em executar passo a passo.
 <ul>
@@ -30,7 +30,7 @@ O script é bem claro. Basta trocar os parâmetros que vou deixar nesta lista e 
  	<li><strong>$virtualMachineName</strong>: nome da <strong>nova Máquina Virtual</strong></li>
  	<li><strong>$virtualMachineSize</strong>: tamanho da nova Máquina virtual</li>
 </ul>
-<pre class="show-lang:1 lang:ps decode:true line-numbers " title="Migrar uma VM com disco Gerenciado">&lt;#
+<pre><code class="language-plaintext">&lt;#
 # Script: Migrar uma VM com disco Gerenciado
 # Versão: 1.0.0
 # Autor: Carlos Oliveira
@@ -121,7 +121,7 @@ $nic = New-AzureRmNetworkInterface -Name ($VirtualMachineName.ToLower()+'_nic') 
 $VirtualMachine = Add-AzureRmVMNetworkInterface -VM $VirtualMachine -Id $nic.Id
 
 #Criar a VM com o disco gerenciado
-New-AzureRmVM -VM $VirtualMachine -ResourceGroupName $resourceGroupName -Location $location -Debug</pre>
+New-AzureRmVM -VM $VirtualMachine -ResourceGroupName $resourceGroupName -Location $location -Debug</code></pre>
 Por hoje é isso pessoal, espero que vocês tenham aproveitado e não deixem de comentar se tiverem alguma sugestão.
 
-Um abraço!<!--kg-card-end: html-->
+Um abraço!

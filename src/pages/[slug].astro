@@ -1,26 +1,34 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import theme from '../data/theme.json';
+import { highlightArticleHtml } from '../lib/highlight';
 
 export async function getStaticPaths() {
   const now = new Date();
-  const posts = await getCollection('posts', ({ data }) => !data.draft && data.pubDate <= now);
-  return posts.map((post) => ({
+  const posts = (await getCollection('posts', ({ data }) => !data.draft && data.pubDate <= now))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+  return posts.map((post, idx) => ({
     params: { slug: post.data.slug ?? post.id },
-    props: { post },
+    props: {
+      post,
+      prevPost: posts[idx + 1] ?? null,
+      nextPost: posts[idx - 1] ?? null,
+    },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, prevPost, nextPost } = Astro.props;
+const isGated = post.data.accessTier !== 'public';
+
+const highlightedBody = isGated ? '' : highlightArticleHtml(post.body ?? '');
 
 const now = new Date();
 const allPosts = await getCollection('posts', ({ data }) => !data.draft && data.pubDate <= now);
 const currentSlug = post.data.slug ?? post.id;
 const postTagsLower = new Set(post.data.tags.map((t) => t.toLowerCase()));
 
-// Artigos relacionados por tags em comum (fallback: mais recentes)
 const relatedPosts = allPosts
   .filter((p) => (p.data.slug ?? p.id) !== currentSlug)
   .map((p) => {
@@ -31,7 +39,6 @@ const relatedPosts = allPosts
   .slice(0, 3)
   .map((x) => x.post);
 
-// Estimativa de tempo de leitura
 const rawText = (post.body ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const wordCount = rawText ? rawText.split(' ').length : 0;
 const readingMinutes = Math.max(1, Math.round(wordCount / 220));
@@ -47,8 +54,15 @@ const encodedTitle = encodeURIComponent(post.data.title);
 <BaseLayout title={`${post.data.title} — ${theme.siteName}`} description={post.data.description}>
   <article class="container-narrow">
     <header class="article-header">
-      <div style="font-size:0.88rem;color:#7f7f7f;">
-        <a href="/artigos/">← Voltar para artigos</a> • {fmtDate(post.data.pubDate)} • {readingMinutes} min de leitura • por <strong>Carlos Oliveira</strong>
+      <div style="font-size:0.88rem;color:#7f7f7f;display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+        <a href="/artigos/">← Voltar para artigos</a>
+        <span>•</span>
+        <span>{fmtDate(post.data.pubDate)}</span>
+        <span>•</span>
+        <span>{readingMinutes} min de leitura</span>
+        <span>•</span>
+        <span>por <strong>Carlos Oliveira</strong></span>
+        {isGated && <span class="member-pill">Exclusivo para Membros</span>}
       </div>
       <h1>{post.data.title}</h1>
       {post.data.description && (
@@ -66,45 +80,76 @@ const encodedTitle = encodeURIComponent(post.data.title);
       )}
     </header>
 
-    <details id="article-toc" class="article-toc" open style="display:none;">
-      <summary>Neste artigo</summary>
-      <ul id="article-toc-list"></ul>
-    </details>
+    {isGated ? (
+      <section class="hero-card" style="margin:1.5rem 0 2.5rem;padding:2rem;text-align:center;">
+        <span class="member-pill" style="margin-bottom:0.85rem;">Conteúdo exclusivo para membros</span>
+        <h2 style="font-size:1.45rem;margin-bottom:0.6rem;">Este artigo é reservado para membros do CloudSquad</h2>
+        <p style="color:#595959;max-width:54ch;margin:0 auto 1.35rem;">
+          O texto completo está protegido fora da área pública. Faça login gratuito com sua conta do GitHub para desbloquear a leitura imediatamente.
+        </p>
+        <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+          <a href={`/membros/artigo/${currentSlug}/`} class="btn btn-primary">
+            Entrar com GitHub para ler
+          </a>
+          <a href="/comunidade/" class="btn btn-outline">Conhecer os planos</a>
+        </div>
+      </section>
+    ) : (
+      <>
+        <details id="article-toc" class="article-toc" open style="display:none;">
+          <summary>Neste artigo</summary>
+          <ul id="article-toc-list"></ul>
+        </details>
 
-    <div class="prose" id="article-body">
-      <Content />
-    </div>
+        <div class="prose" id="article-body" set:html={highlightedBody} />
 
-    <div class="share-bar">
-      <strong style="font-size:0.9rem;color:#3f3f3f;margin-right:0.25rem;">Curtiu? Compartilhe:</strong>
-      <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-outline"
-        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
-      >
-        LinkedIn
-      </a>
-      <a
-        href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-outline"
-        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
-      >
-        X / Twitter
-      </a>
-      <button
-        id="copy-article-link"
-        type="button"
-        class="btn btn-outline"
-        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
-        data-url={shareUrl}
-      >
-        Copiar link
-      </button>
-    </div>
+        <div class="share-bar">
+          <strong style="font-size:0.9rem;color:#3f3f3f;margin-right:0.25rem;">Curtiu? Compartilhe:</strong>
+          <a
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+            style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+          >
+            X / Twitter
+          </a>
+          <button
+            id="copy-article-link"
+            type="button"
+            class="btn btn-outline"
+            style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+            data-url={shareUrl}
+          >
+            Copiar link
+          </button>
+        </div>
+      </>
+    )}
+
+    <nav class="article-nav" aria-label="Navegação entre artigos">
+      {prevPost ? (
+        <a href={`/${prevPost.data.slug ?? prevPost.id}/`}>
+          <small>← Artigo anterior</small>
+          <strong>{prevPost.data.title}</strong>
+        </a>
+      ) : <div />}
+      {nextPost ? (
+        <a href={`/${nextPost.data.slug ?? nextPost.id}/`} style="text-align:right;">
+          <small>Próximo artigo →</small>
+          <strong>{nextPost.data.title}</strong>
+        </a>
+      ) : <div />}
+    </nav>
 
     <div class="hero-card" style="margin:1.75rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;">
       <div style="max-width:52ch;">
@@ -132,7 +177,10 @@ const encodedTitle = encodeURIComponent(post.data.title);
                   </a>
                 )}
                 <div class="card-body">
-                  <div class="card-meta">{fmtDate(rp.data.pubDate)}</div>
+                  <div class="card-meta" style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                    <span>{fmtDate(rp.data.pubDate)}</span>
+                    {rp.data.accessTier !== 'public' && <span class="member-pill">Membros</span>}
+                  </div>
                   <h3 class="card-title"><a href={`/${slug}/`}>{rp.data.title}</a></h3>
                   <p class="card-desc">{rp.data.description}</p>
                 </div>
@@ -144,10 +192,24 @@ const encodedTitle = encodeURIComponent(post.data.title);
     </section>
   )}
 
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="Voltar ao topo">↑ Topo</button>
+
   <script>
     const body = document.getElementById('article-body');
 
-    // 1. Ativar Ghost Toggle Cards (accordion)
+    // 1. Botão Copiar em todos os blocos de código
+    body?.querySelectorAll('.code-block').forEach((block) => {
+      const btn = block.querySelector<HTMLButtonElement>('.code-copy-btn');
+      const code = block.querySelector('code');
+      btn?.addEventListener('click', async () => {
+        if (!code) return;
+        await navigator.clipboard.writeText(code.textContent || '');
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1800);
+      });
+    });
+
+    // 2. Ativar Ghost Toggle Cards (accordion)
     body?.querySelectorAll<HTMLElement>('.kg-toggle-card').forEach((card) => {
       if (!card.getAttribute('data-kg-toggle-state')) {
         card.setAttribute('data-kg-toggle-state', 'close');
@@ -159,7 +221,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
       });
     });
 
-    // 2. Wrapper responsivo para tabelas
+    // 3. Wrapper responsivo para tabelas
     body?.querySelectorAll('table').forEach((tbl) => {
       if (tbl.parentElement?.classList.contains('table-scroll')) return;
       const wrap = document.createElement('div');
@@ -168,7 +230,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
       wrap.appendChild(tbl);
     });
 
-    // 3. Wrapper responsivo 16:9 para vídeos YouTube
+    // 4. Wrapper responsivo 16:9 para vídeos YouTube
     body?.querySelectorAll<HTMLIFrameElement>('iframe[src*="youtube.com"]').forEach((iframe) => {
       if (iframe.parentElement?.classList.contains('embed-responsive')) return;
       const wrap = document.createElement('div');
@@ -177,7 +239,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
       wrap.appendChild(iframe);
     });
 
-    // 4. Sumário automático (TOC) para artigos com 3+ H2
+    // 5. Sumário automático (TOC) para artigos com 3+ H2
     const headings = body?.querySelectorAll<HTMLHeadingElement>('h2') ?? [];
     const toc = document.getElementById('article-toc');
     const tocList = document.getElementById('article-toc-list');
@@ -199,7 +261,7 @@ const encodedTitle = encodeURIComponent(post.data.title);
       toc.style.display = 'block';
     }
 
-    // 5. Copiar link do artigo
+    // 6. Copiar link do artigo
     const copyBtn = document.getElementById('copy-article-link');
     copyBtn?.addEventListener('click', async () => {
       const url = copyBtn.getAttribute('data-url') || window.location.href;
@@ -207,5 +269,12 @@ const encodedTitle = encodeURIComponent(post.data.title);
       copyBtn.textContent = 'Link copiado!';
       setTimeout(() => { copyBtn.textContent = 'Copiar link'; }, 2000);
     });
+
+    // 7. Botão voltar ao topo
+    const topBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (topBtn) topBtn.style.display = window.scrollY > 450 ? 'block' : 'none';
+    }, { passive: true });
+    topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
 </BaseLayout>

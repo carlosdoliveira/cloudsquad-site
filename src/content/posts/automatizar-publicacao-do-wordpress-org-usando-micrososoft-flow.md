@@ -11,9 +11,9 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Fala pessoal, como vocês estão?
+Fala pessoal, como vocês estão?
 Neste post quero falar um pouco sobre como automatizar algumas tarefas, usando como gatilho publicações de blog para quem tem páginas wordpress.org usando o Microsoft Flow.
-<!--more-->
+
 Como vocês sabem o Microsoft Flow é uma ferramenta voltada para criação de processos lógicos, integrando plataformas Microsoft e não-Microsoft em um único ambiente. O bacana da ferramenta é você ter a possibilidade de automatizar processos de negócios que muitas vezes são feitos manualmente, mas usando uma plataforma de nível empresarial.
 
 Quando falamos de conectores do WordPress encontramos nosso primeiro problema. <strong>Não existe um conector nativo para Blogs WordPress.org ainda! </strong>Isso me deixou realmente intrigado e agora quero trazer para vocês um workaround que consegui desenhar que faz o seguinte processo:
@@ -40,4 +40,4 @@ Um abraço e nos vemos em breve!
 
 <img loading="lazy" class="aligncenter size-full wp-image-1084" src="/wp-content/uploads/2018/06/vis%C3%A3o-geral.png" alt="" width="1196" height="520" />
 
-<img loading="lazy" class="aligncenter size-large wp-image-1084" src="/wp-content/uploads/2018/06/vis%C3%A3o-geral-1024x445.png" alt="" width="800" height="348" /><!--kg-card-end: html-->
+<img loading="lazy" class="aligncenter size-large wp-image-1084" src="/wp-content/uploads/2018/06/vis%C3%A3o-geral-1024x445.png" alt="" width="800" height="348" />

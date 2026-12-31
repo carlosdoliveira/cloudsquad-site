@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><h2>Visão Geral sobre o Azure Migrate</h2>
+<h2>Visão Geral sobre o Azure Migrate</h2>
 Um dos principais desafios para o IT Pro é planejar, desenhar e propor uma migração de ambiente para a nuvem. Isto normalmente acontece porque as empresas <b>não sabem</b> qual o tamanho de sua infraestrutura. Consequentemente, temos de fazer dois trabalhos
 <ul>
  	<li>O nosso: preparando para as migrações, mitigando riscos garantindo a conformidade; e</li>
@@ -40,4 +40,4 @@ Estamos passando por uma grande transformação a respeito dos métodos de migra
 
 E você, já usou o serviço do Azure Migrate? Deixe um comentário sobre a sua experiência
 
-Isso é tudo por enquanto! Nos vemos em breve!<!--kg-card-end: html-->
+Isso é tudo por enquanto! Nos vemos em breve!

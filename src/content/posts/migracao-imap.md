@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Migrar uma plataforma de e-mail é sempre um desafio para a TI e temos que concordar que toda mudança é recebida com muita resistência por parte dos usuários.
+Migrar uma plataforma de e-mail é sempre um desafio para a TI e temos que concordar que toda mudança é recebida com muita resistência por parte dos usuários.
 
 Pensando neste cenário, quero falar com um pouco sobre migração IMAP de <strong>qualquer</strong> plataforma de e-mail e como garantir que o impacto para seus usuários seja o menor possível.
 <div class="warning"><strong>Atenção:</strong>
@@ -120,4 +120,4 @@ Traga uma experiência personalizada para seus usuários do Office 365 e envie u
 <h3>Conclusão</h3>
 Neste tópico você viu como planejar uma migração para o Office 365 usando a estratégia de migração IMAP. Meça os prós e contras e, se esta for a melhor estratégia, siga estas dicas para o sucesso de sua implantação!
 
-Gostou? Então deixe um comentário com duas dúvidas e sugestões!<!--kg-card-end: html-->
+Gostou? Então deixe um comentário com duas dúvidas e sugestões!

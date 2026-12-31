@@ -11,10 +11,10 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><h1>Visão Geral</h1>
+<h1>Visão Geral</h1>
 Webapps, integrante do Azure App Service é uma plataforma de computação totalmente gerenciada que é otimizada para hospedagem de sites e aplicativos web. Esta oferta traz como principal benefício permitir que você se concentre na lógica do aplicativo enquanto o Azure cuida da Infraestrutura necessária para executar e dimensionar seus apps.
 
-<!--more-->
+
 <img class="aligncenter size-full wp-image-558" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/12/web-apps-1.png" alt="" width="70%" sizes="(max-width: 936px) 100vw, 936px" />
 Um webapp consiste nos recursos de computação que o Azure fornece para hospedar um site ou aplicativo web. Dependendo da camada de preço a infraestrutura pode ser compartilhada ou dedicada.
 <h2>Por que usar Azure web apps?</h2>
@@ -71,4 +71,4 @@ Executando tarefas assíncronas e trabalhos em lotes: Execute código em um proc
 <h1>Conclusão</h1>
 Neste tópico você entendeu como criar sua primeira aplicação no Microsoft Azure de forma rápida e prática, por que usar o serviço de aplicativos do Azure e quais benefícios isso traz para sua organização.
 
-Gostou? Gostaria de mais conteúdo deste tipo? Deixe suas dúvidas e comentários abaixo!<!--kg-card-end: html-->
+Gostou? Gostaria de mais conteúdo deste tipo? Deixe suas dúvidas e comentários abaixo!

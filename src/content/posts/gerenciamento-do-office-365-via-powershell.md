@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Muitos administradores têm receio de usar a ferramenta, no entanto o Powershell acaba sendo um mal necessário para toda e qualquer tarefa administrativa que demande resultados em massa.</p>
 
 
@@ -24,7 +24,7 @@ draft: false
 
 
 
-<!--more-->
+
 
 
 
@@ -56,7 +56,7 @@ draft: false
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="powershell" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">#######################################################################################
+<pre><code class="language-powershell">#######################################################################################
 # Instalando e configurando o módulo de gerenciamento do Azure Active Directory
 # 
 # Autor:                    Carlos Oliveira
@@ -71,7 +71,7 @@ Install-Module MSOnline
 #Terminada a instalação, armazene sua credencial do Office 365
 $Credential=Get-Credential
 #Connecte-se ao serviço do Office 365
-Connect-MsolService -Credential $Credential</pre>
+Connect-MsolService -Credential $Credential</code></pre>
 
 
 
@@ -139,11 +139,11 @@ Connect-MsolService -Credential $Credential</pre>
 
 
 
-<pre class="EnlighterJSRAW" data-enlighter-language="generic" data-enlighter-theme="" data-enlighter-highlight="" data-enlighter-linenumbers="" data-enlighter-lineoffset="" data-enlighter-title="" data-enlighter-group="">Import-Csv -Path &lt;InputCSVFile> | 
+<pre><code class="language-plaintext">Import-Csv -Path &lt;InputCSVFile> | 
 foreach { 
     New-MsolUser -DisplayName $_.DisplayName -FirstName $_.FirstName -LastName $_.LastName -UserPrincipalName $_.UserPrincipalName -UsageLocation $_.UsageLocation [-Password $_.Password] 
 } | 
-Export-Csv -Path &lt;OutputCSVFile></pre>
+Export-Csv -Path &lt;OutputCSVFile></code></pre>
 
 
 
@@ -180,4 +180,4 @@ Export-Csv -Path &lt;OutputCSVFile></pre>
 
 
 <p>Não deixe de comentar sobre outras dicas relacionadas ao gerenciamento do Office 365 por Powershell, além de dar o feedback a respeito deste tópico.</p>
-<!--kg-card-end: html-->
+

@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Trazendo mais novidades para o blog, seguem as últimas notícias da Microsoft (notícias oficiais em inglês):</p>
 
 
@@ -20,4 +20,4 @@ draft: false
 
 
 <p>Estejam atentos pois mais noticias seguirão para vocês. Até a próxima!</p>
-<!--kg-card-end: html-->
+

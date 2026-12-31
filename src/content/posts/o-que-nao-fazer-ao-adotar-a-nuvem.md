@@ -9,6 +9,7 @@ tags:
   - "Azure"
   - "Cloud Adoption Framework"
 draft: false
+accessTier: "free"
 ---
 
 <p>A necessidade urge, o tempo é pouco e você recebeu a missão de adotar a nuvem para a sua empresa. Pior ainda, você precisa de ajuda porque existem tantas coisas para se avaliar e você não sabe por onde começar.</p><p>Neste post eu vou trazer algumas das valiosas lições que aprendi sobre cloud Adoption: o que NÃO fazer. Inclusive existe um termo técnico para este tipo de prática que chamamos de <strong>anti-padrão</strong>.</p><blockquote>Anti-padrão: Scott W. Ambler (1998) define antipadrões são práticas comuns para resolver problemas recorrentes que se provaram ineficientes.</blockquote><p>Vamos conhecer um pouco mais sobre alguns dos principais anti-padrões que geralmente encontramos quando lidamos com Cloud Adoption Framework.</p><div class="kg-card kg-header-card kg-v2 kg-width-full kg-content-wide kg-style-accent" style=";" data-background-color="accent">

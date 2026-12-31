@@ -11,10 +11,10 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Ter seu e-mail funcionando em um ambiente gerenciado traz muitas vantagens e, no Office 365 não é muito diferente. Pensando nisso, é extremamente importante que seu sistema de e-mails funcione enquanto estiver usando um domínio personalizado.
+Ter seu e-mail funcionando em um ambiente gerenciado traz muitas vantagens e, no Office 365 não é muito diferente. Pensando nisso, é extremamente importante que seu sistema de e-mails funcione enquanto estiver usando um domínio personalizado.
 
 Esteja você usando o Office 365 pela primeira vez ou queira você migrar de um provedor existente para a Microsoft recomendo muito ler o conteúdo abaixo.
-<h1><!--more-->Requisitos</h1>
+<h1>Requisitos</h1>
 Antes de mais nada é extremamente importante que você tenha uma assinatura ativa do Office 365. Se você não tem uma conta, fique tranquilo, a Microsoft oferece um período de 30 dias gratuitamente para você ter acesso a uma assinatura de teste. Você pode ganhar uma assinatura <a href="https://go.microsoft.com/fwlink/p/?LinkID=510938&amp;culture=en-US&amp;country=US">aqui</a>.
 
 Bom, vamos ao que interessa.
@@ -201,4 +201,4 @@ Para saber se o serviço de e-mail já está operacional, entre na página, digi
 Neste tópico você aprendeu a configurar seu domínio no Office 365. Este é um passo crucial para começar a usar a ferramenta na nuvem uma vez que você tem mais liberdade para poder gerenciar seus usuários, suas ativações, e garantir que sua organização seja mais produtiva com esta excelente plataforma.
 Nos próximos tópicos vamos abordar outras features bem interessantes da ferramenta e em breve ensinaremos <b>como migrar seus e-mails para o Office 365</b>.
 
-Nos vemos em breve!<!--kg-card-end: html-->
+Nos vemos em breve!

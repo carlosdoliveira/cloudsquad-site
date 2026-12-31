@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <h1>Sobre este trabalho</h1>
 
 
@@ -369,4 +369,4 @@ draft: false
 
 
 <p>Fonte:&nbsp;https://blogs.technet.microsoft.com/netgeeks/2017/07/11/creating-a-site-to-site-vpn-ipsec-ikev2-with-azure-and-mikrotik-routeros/</p>
-<!--kg-card-end: html-->
+

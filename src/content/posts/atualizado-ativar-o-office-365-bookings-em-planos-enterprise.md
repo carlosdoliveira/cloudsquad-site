@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Pessoal, boas novas da Microsoft.
+Pessoal, boas novas da Microsoft.
 
 &nbsp;
 
@@ -20,7 +20,7 @@ Recebi hoje uma notícia quentinha do forno a respeito do Microsoft Bookings est
 Dentre os aplicativos de negócio já lançados pela Microsoft, <strong>somente o Microsoft Bookings</strong> está disponível para assinantes do Office 365 Enterprise e E3. De acordo com a Microsoft, conforme mais aplicativos de negócios forem liberados os assinantes terão acesso à nova funcionalidade.</div>
 &nbsp;
 
-<!--more-->
+
 <div class="info"><strong>Dica</strong>:
 Parceiros Microsoft, vocês recebem licenças de E3 e E5, vocês podem usar suas licenças de uso interno para ter acesso a este benefício! Será uma ótima chance de trazer esta funcionalidade para sua realidade para ter mais argumentação na hora de oferecer para seu cliente.</div>
 &nbsp;
@@ -59,4 +59,4 @@ Neste tópico vocês aprenderam qual a forma oficial de realizar a ativação do
 <a href="https://support.office.com/pt-br/article/Obter-acesso-aos-aplicativos-do-Office-365-Business-para-assinaturas-5382dc07-aaa5-45c9-8767-502333b214ce?ui=pt-BR&amp;rs=pt-BR&amp;ad=BR">Obter Acesso aos aplicativos de negócios para assinaturas do Office 365 Enterprise E3 e E5</a>
 <a href="https://products.office.com/pt-BR/business/office-365-roadmap?filters=%26freeformsearch=Bookings#abc">Roadmap do Office 365</a>
 
-Um abraço e até breve!<!--kg-card-end: html-->
+Um abraço e até breve!

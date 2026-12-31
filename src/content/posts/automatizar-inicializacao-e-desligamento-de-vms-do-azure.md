@@ -12,11 +12,11 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->&nbsp;
+&nbsp;
 
 Uma das coisas que mais pode tornar uma infraestrutura financeiramente inviável na nuvem é manter Máquinas Virtuais ligadas sem necessidade
 
-<!--more-->
+
 
 <strong>Suponhamos que você tenha um servidor de arquivos na nuvem, mas o acesso só acontece durante entre 8:00 e 18:00.</strong>
 
@@ -95,4 +95,4 @@ Neste post estou mostrando o processo apenas para ligar automaticamente. Você p
 <h2>Conclusão</h2>
 Pessoal, neste post vocês aprenderam a criar de forma realmente simples uma automação de como inicializar ou desligar VMs no Azure. Dentre as vantagens trazidas em criar estas automações podemos falar sobre a grande redução de custos que isto pode trazer no fim do mês, já que as VMs são cobradas apenas quando ligadas.
 
-Muito obrigado e nos vemos em breve!<!--kg-card-end: html-->
+Muito obrigado e nos vemos em breve!

@@ -11,12 +11,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Fala pessoal! Tudo bem? Vou fugir um pouco do assunto de M365 para passar uma experiência que tive em uma migração para o Microsoft Azure. Para você que está migrando da Citrix On-premises para o Azure, este artigo é para você!</p>
 
 
 
-<!--more-->
+
 
 
 
@@ -163,4 +163,4 @@ draft: false
 
 
 <p>Com isso termino este artigo. Muito obrigado por ter lido até aqui e até a próxima!</p>
-<!--kg-card-end: html-->
+

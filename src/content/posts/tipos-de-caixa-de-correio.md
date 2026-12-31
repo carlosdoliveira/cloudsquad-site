@@ -12,7 +12,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Uma das maiores dores de cabeça que um administrador de Exchange pode ter é o gerenciamento de caixas de correio no Exchange Online. Isso acontece porque se você está trabalhando com versões antigas de Exchange, ou se você quer ter informações através do Active Directory.</p>
 
 
@@ -90,4 +90,4 @@ TotalMilliseconds : 1646.0848</code></pre>
 
 
 <p>Hoje o tópico foi mais objetivo e a intenção é de realmente trazer algo intuitivo e rápido para o uso no dia-a-dia. Nos vemos na próxima!</p>
-<!--kg-card-end: html-->
+

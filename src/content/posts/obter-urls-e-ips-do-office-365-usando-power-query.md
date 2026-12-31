@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Recentemente tive uma solicitação bastante curiosa de um cliente. Obter todos os Ips e URLs que o Office 365 usa <strong>em uma planilha excel</strong>. </p>
 
 
@@ -237,4 +237,4 @@ draft: false
 
 
 <p>Vejo vocês em breve!</p>
-<!--kg-card-end: html-->
+

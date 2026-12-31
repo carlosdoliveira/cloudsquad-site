@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Exatamente! Você, administrador do Office 365 recebeu a tarefa de licenciar todo os seus usuários e descobriu que precisa fazer isto em massa, e precisa fazer isso rápido rápido.</p>
 
 
@@ -109,4 +109,4 @@ draft: false
 
 
 <p>Por hoje é só! Nos vemos na próxima!</p>
-<!--kg-card-end: html-->
+

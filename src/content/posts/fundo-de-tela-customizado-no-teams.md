@@ -11,12 +11,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Agora ficou muito mais fácil de adicionar um efeito de tela customizado no Microsoft Teams. Vou mostrar neste rápido artigo como funciona a recente atualização da Microsoft sobre o tema.</p>
 
 
 
-<!--more-->
+
 
 
 
@@ -66,4 +66,4 @@ draft: false
 
 <div id="disqus_thread"></div>
 
-<!--kg-card-end: html-->
+

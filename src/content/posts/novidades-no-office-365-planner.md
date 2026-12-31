@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->Todas as empresas têm projetos. Sejam eles pequenos ou de missão-crítica, os envolvidos se deparam em organizar cronogramas, times, documentos e nem sempre é possível ter completo controle de tudo o que está acontecendo.
+Todas as empresas têm projetos. Sejam eles pequenos ou de missão-crítica, os envolvidos se deparam em organizar cronogramas, times, documentos e nem sempre é possível ter completo controle de tudo o que está acontecendo.
 
 Até um bom gerente de projetos pode passar por momentos bem delicados quando confrontado com situações complexas e um deadline apertado. O Microsoft Planner entra nesse cenário como uma ferramenta poderosíssima de gestão de pessoas e tarefas e nosso post é sobre as principais novidades disponibilizadas.
 <h1>O que há de novo no Office 365 Planner?</h1>
@@ -25,4 +25,4 @@ Agora além dessa visualização nova, temos a funcionalidade de filtragem basea
 <h1>O que esperar destas atualizações?</h1>
 Se você estiver comparando soluções como Trello com Office 365 Planner, estas atualizações podem fazer você ter sua decisão tomada de forma mais clara.
 
-As soluções trazidas facilitam muito na colaboração e visibilidade dos projetos. Assim, fica claro que a cada dia temos um produto mais robusto e que poderá trazer muitos benefícios. Por enquanto é isso, pessoal. Obrigado e até a próxima!<!--kg-card-end: html-->
+As soluções trazidas facilitam muito na colaboração e visibilidade dos projetos. Assim, fica claro que a cada dia temos um produto mais robusto e que poderá trazer muitos benefícios. Por enquanto é isso, pessoal. Obrigado e até a próxima!

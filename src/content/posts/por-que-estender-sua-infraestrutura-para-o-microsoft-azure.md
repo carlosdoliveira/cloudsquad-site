@@ -11,11 +11,11 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html--><h2>Visão geral</h2>
+<h2>Visão geral</h2>
 <p>Uma das principais vantagens que a nuvem traz para os seus clientes é a possibilidade de expansão de infraestrutura.</p>
 <p>Isto significa que as suas cargas de trabalho serão executadas parte em sua infraestrutura interna e parte em uma infraestrutura na nuvem, o que possibilita uma alocação melhor dos recursos, além de um aproveitamento físico de espaço.</p>
 <p>Com uma experiência de cobrança simplificada, onde se paga por hora, a nuvem aumenta as possibilidades de implementação, desde a criação de um ambiente de testes para poucos dias, até a migração completa de toda uma infraestrutura de aplicação.</p>
-<p><!--more--></p>
+<p></p>
 <p>Quando falamos em expandir um ambiente local, já pensamos nas principais complicações:</p>
 <ul>
 <li>Tipo de VPN que será implantada;</li>
@@ -62,4 +62,4 @@ draft: false
 <p><img class="aligncenter size-full wp-image-548" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/DFS-WS.jpg" alt="" width="100%" sizes="(max-width: 802px) 100vw, 802px" /></p>
 <h2><strong>Conclusão</strong></h2>
 <p>Os cenários que mostramos nestes exemplos são apenas duas de diversas formas de expandir sua infraestrutura para a nuvem, o que a torna o melhor investimento para o crescimento de seu negócio. Recomendamos cenários como estes para implementação de nova infraestrutura ou extensão para um novo site físico, onde não há budget para arcar com os altos custos de infraestrutura. Estas soluções ajudam a mitigar consideravelmente estas limitações.</p>
-<!--kg-card-end: html-->
+

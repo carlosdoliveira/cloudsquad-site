@@ -11,7 +11,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Entrando no contexto do novo normal, encontrei uma oportunidade de poder compartilhar com vocês algumas práticas que tenho feito nestes últimos tempos com a suíte do <a rel="noreferrer noopener" href="/o365" target="_blank">Microsoft 365</a>. </p>
 
 
@@ -57,4 +57,4 @@ draft: false
 
 
 <p>Espero que tenham gostado da dica que apresentei e espero você na próxima dica de produtividade!</p>
-<!--kg-card-end: html-->
+

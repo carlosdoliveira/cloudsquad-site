@@ -10,7 +10,7 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Pessoal neste post quero complementar para vocês como eu me prepararei para o exame AZ-103: Microsoft Azure Administrator.</p>
 
 
@@ -144,4 +144,4 @@ draft: false
 
 
 <p style="background-color:#fff8f5" class="has-background">Em breve, episódio disponível.</p>
-<!--kg-card-end: html-->
+

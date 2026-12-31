@@ -11,12 +11,12 @@ tags:
 draft: false
 ---
 
-<!--kg-card-begin: html-->
+
 <p>Na última semana ocorreu o Microsoft Ignite e com ele uma série de novidades foram anunciadas para o público. Este artigo está resumindo algumas das funcionalidades anunciadas sobre o que há de novo no Microsoft Teams. </p>
 
 
 
-<!--more-->
+
 
 
 
@@ -555,4 +555,4 @@ draft: false
 
 
 <p>Espero que este conteúdo de alguma forma tenha ajudado você a se atualizar. Agora diga pra mim, o que <strong>você mais gostou</strong> das atualizações do Teams? Deixe um comentário aqui em baixo!</p>
-<!--kg-card-end: html-->
+
