@@ -9,12 +9,6 @@
       "allowedRoles": ["admin"]
     },
     {
-      "route": "/images/*",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
       "route": "/.auth/login/aad",
       "statusCode": 404
     }
@@ -30,8 +24,14 @@
     }
   },
   "globalHeaders": {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://gist.github.com https://static.cloudflareinsights.com https://www.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://github.githubassets.com; img-src 'self' data: https://cloudsquad.blob.core.windows.net https:; font-src 'self' data:; frame-src 'self' https://open.spotify.com https://www.youtube.com https://www.youtube-nocookie.com https://forms.office.com https://onedrive.live.com; connect-src 'self' https://static.cloudflareinsights.com https://www.clarity.ms https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "strict-origin-when-cross-origin"
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "X-Permitted-Cross-Domain-Policies": "none"
   }
 }
