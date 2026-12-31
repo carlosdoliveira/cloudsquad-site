@@ -1052,72 +1052,89 @@ a:visited {
 
 
 /* =====================================================================
- * Syntax Highlighting (highlight.js GitHub Dark) + Code Block Header
+ * Syntax Highlighting — CloudSquad Dark Slate + Coral Theme
  * ===================================================================== */
 .prose .code-block {
   margin: 1.5rem 0;
-  border-radius: 10px;
+  border-radius: 11px;
   overflow: hidden;
-  border: 1px solid #2d333b;
-  background: #0d1117;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid #263042;
+  background: #0f141e;
+  box-shadow: 0 10px 28px rgba(10, 14, 22, 0.22);
 }
 
 .prose .code-block-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.45rem 0.9rem;
-  background: #161b22;
-  border-bottom: 1px solid #2d333b;
-  font-size: 0.78rem;
+  padding: 0.48rem 0.9rem;
+  background: #161d2b;
+  border-bottom: 1px solid #263042;
+  font-size: 0.76rem;
 }
 
 .prose .code-lang {
-  color: #ffa852;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 600;
   letter-spacing: 0.03em;
+  color: #cbd5e1;
+}
+
+.prose .code-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--cs-orange, #FF7D44);
+  box-shadow: 0 0 0 3px rgba(255, 125, 68, 0.18);
 }
 
 .prose .code-copy-btn {
-  background: transparent;
-  color: #c9d1d9;
-  border: 1px solid #30363d;
+  background: #1e2636;
+  color: #e2e8f0;
+  border: 1px solid #313e56;
   border-radius: 6px;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.75rem;
+  padding: 0.2rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .prose .code-copy-btn:hover {
-  background: var(--cs-orange);
-  border-color: var(--cs-orange);
+  background: var(--cs-orange, #FF7D44);
+  border-color: var(--cs-orange, #FF7D44);
   color: #ffffff;
 }
 
 .prose .code-block pre {
   margin: 0 !important;
+  border: none !important;
   border-radius: 0 !important;
-  background: #0d1117 !important;
-  padding: 1rem 1.15rem !important;
+  background: #0f141e !important;
+  padding: 1.05rem 1.2rem !important;
   overflow-x: auto;
+  font-size: 0.87rem;
+  line-height: 1.65;
 }
 
-.hljs { color: #c9d1d9; background: #0d1117; }
-.hljs-doctag, .hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_ { color: #ff7b72; }
-.hljs-title, .hljs-title.class_, .hljs-title.class_.inherited__, .hljs-title.function_ { color: #d2a8ff; }
-.hljs-attr, .hljs-attribute, .hljs-literal, .hljs-meta, .hljs-number, .hljs-operator, .hljs-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id { color: #79c0ff; }
-.hljs-regexp, .hljs-string, .hljs-meta .hljs-string { color: #a5d6ff; }
-.hljs-built_in, .hljs-symbol { color: #ffa657; }
-.hljs-comment, .hljs-code, .hljs-formula { color: #8b949e; }
-.hljs-name, .hljs-quote, .hljs-selector-tag, .hljs-selector-pseudo { color: #7ee787; }
-.hljs-subst { color: #c9d1d9; }
-.hljs-section { color: #1f6feb; font-weight: bold; }
-.hljs-bullet { color: #f2cc60; }
+.hljs { color: #e2e8f0; background: #0f141e; }
+.hljs-doctag, .hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-variable.language_ { color: #ff8f5c; font-weight: 600; }
+.hljs-title, .hljs-title.class_, .hljs-title.class_.inherited__, .hljs-title.function_ { color: #c4b5fd; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id { color: #93c5fd; }
+.hljs-literal, .hljs-number, .hljs-operator, .hljs-meta { color: #fbbf24; }
+.hljs-regexp, .hljs-string, .hljs-meta .hljs-string { color: #86efac; }
+.hljs-built_in, .hljs-symbol { color: #67e8f9; }
+.hljs-comment, .hljs-code, .hljs-formula { color: #64748b; font-style: italic; }
+.hljs-name, .hljs-quote, .hljs-selector-tag, .hljs-selector-pseudo { color: #fda4af; }
+.hljs-subst { color: #e2e8f0; }
+.hljs-section { color: #ff8f5c; font-weight: 700; }
+.hljs-bullet { color: #fbbf24; }
 .hljs-emphasis { font-style: italic; }
-.hljs-strong { font-weight: bold; }
+.hljs-strong { font-weight: 700; }
 
 /* Badge para artigos exclusivos de membros */
 .member-pill {
