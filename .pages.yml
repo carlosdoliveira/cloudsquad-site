@@ -1,0 +1,250 @@
+# Pages CMS (https://pagescms.org) — Interface administrativa gratuita via GitHub
+media:
+  - name: images
+    label: Imagens de Artigos e Posts
+    input: public/images
+    output: /images
+  - name: brand
+    label: Marca e Logos
+    input: public/brand
+    output: /brand
+
+content:
+  - name: podcast
+    label: Podcast (Episódios)
+    type: collection
+    path: src/content/podcast
+    view:
+      fields: [episodeNumber, title, pubDate, draft, accessTier]
+    fields:
+      - name: episodeNumber
+        label: Número do Episódio
+        type: number
+        required: true
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descrição / Resumo
+        type: text
+        required: true
+      - name: pubDate
+        label: Data de Publicação (Agendamento)
+        type: date
+        required: true
+      - name: duration
+        label: Duração (ex. 18:30)
+        type: string
+      - name: spotifyEmbedUrl
+        label: URL Embed do Spotify
+        type: string
+      - name: githubUrl
+        label: Link do Lab no GitHub
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: accessTier
+        label: Camada de Acesso
+        type: select
+        default: public
+        options:
+          values:
+            - { value: public, label: Público }
+            - { value: free, label: Membro Gratuito }
+            - { value: insider, label: Insider }
+            - { value: pro, label: Squad Pro }
+      - name: draft
+        label: Rascunho (não publicar ainda)
+        type: boolean
+        default: false
+      - name: body
+        label: Notas do Episódio
+        type: rich-text
+
+  - name: posts
+    label: Artigos
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [title, pubDate, draft, accessTier]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: slug
+        label: Slug (URL)
+        type: string
+      - name: description
+        label: Descrição SEO
+        type: text
+      - name: pubDate
+        label: Data de Publicação (Agendamento)
+        type: date
+        required: true
+      - name: updatedDate
+        label: Última Atualização
+        type: date
+      - name: featureImage
+        label: Imagem de Capa
+        type: image
+        options:
+          media: images
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: accessTier
+        label: Camada de Acesso
+        type: select
+        default: public
+        options:
+          values:
+            - { value: public, label: Público }
+            - { value: free, label: Membro Gratuito }
+            - { value: insider, label: Insider }
+            - { value: pro, label: Squad Pro }
+      - name: draft
+        label: Rascunho (não publicar ainda)
+        type: boolean
+        default: false
+      - name: body
+        label: Conteúdo
+        type: rich-text
+
+  - name: newsletters
+    label: Newsletters
+    type: collection
+    path: src/content/newsletters
+    view:
+      fields: [issueNumber, title, sendDate, status, audience]
+    fields:
+      - name: issueNumber
+        label: Edição #
+        type: number
+        required: true
+      - name: title
+        label: Título interno
+        type: string
+        required: true
+      - name: subject
+        label: Assunto do E-mail
+        type: string
+        required: true
+      - name: preheader
+        label: Preheader
+        type: string
+      - name: sendDate
+        label: Data Programada de Envio
+        type: date
+        required: true
+      - name: status
+        label: Status
+        type: select
+        default: draft
+        options:
+          values:
+            - { value: draft, label: Rascunho }
+            - { value: scheduled, label: Agendada }
+            - { value: ready, label: Pronta para enviar }
+            - { value: sent, label: Enviada }
+      - name: audience
+        label: Audiência
+        type: select
+        default: all
+        options:
+          values:
+            - { value: all, label: Todos }
+            - { value: free, label: Gratuito }
+            - { value: insider, label: Insider }
+            - { value: pro, label: Squad Pro }
+      - name: body
+        label: Corpo da Newsletter
+        type: rich-text
+
+  - name: tiers
+    label: Camadas e Preços (Membros)
+    type: file
+    path: src/data/tiers.json
+    fields:
+      - name: currency
+        label: Moeda
+        type: string
+      - name: provider
+        label: Provedor de Cobrança/Auth
+        type: string
+      - name: updatedAt
+        label: Atualizado em
+        type: date
+      - name: tiers
+        label: Planos
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID, type: string, required: true }
+          - { name: name, label: Nome do Plano, type: string, required: true }
+          - { name: priceMonthly, label: Preço Mensal (R$), type: number, required: true }
+          - { name: badge, label: Selo, type: string }
+          - { name: summary, label: Resumo, type: text }
+          - { name: ctaLabel, label: Texto do Botão, type: string }
+          - { name: ctaUrl, label: Link de Checkout / Nas.io, type: string }
+          - { name: features, label: Benefícios, type: string, list: true }
+
+  - name: theme
+    label: Editor de Tema
+    type: file
+    path: src/data/theme.json
+    fields:
+      - name: siteName
+        label: Nome do Site
+        type: string
+      - name: tagline
+        label: Slogan
+        type: string
+      - name: description
+        label: Meta Descrição Global
+        type: text
+      - name: colors
+        label: Paleta de Cores
+        type: object
+        fields:
+          - { name: primary, label: Cor Principal (Hex), type: string }
+          - { name: primaryLight, label: Cor Clara / Gradiente (Hex), type: string }
+          - { name: primaryDark, label: Cor Escura / Hover (Hex), type: string }
+          - { name: text, label: Texto Principal (Hex), type: string }
+          - { name: textSecondary, label: Texto Secundário (Hex), type: string }
+          - { name: textMuted, label: Texto Muted (Hex), type: string }
+      - name: links
+        label: Links Principais
+        type: object
+        fields:
+          - { name: communityUrl, label: Link da Comunidade (Nas.io), type: string }
+          - { name: communityLabel, label: Texto do Botão CTA, type: string }
+          - { name: githubUrl, label: GitHub, type: string }
+          - { name: linkedinUrl, label: LinkedIn, type: string }
+          - { name: spotifyShowUrl, label: Spotify for Creators, type: string }
+          - { name: newsletterProviderUrl, label: Provedor de Newsletter, type: string }
+      - name: hero
+        label: Textos da Home (Hero)
+        type: object
+        fields:
+          - { name: eyebrow, label: Tag superior, type: string }
+          - { name: title, label: Título principal, type: string }
+          - { name: subtitle, label: Subtítulo, type: text }
+      - name: analytics
+        label: Analytics Externo (Opcional)
+        type: object
+        fields:
+          - { name: clarityProjectId, label: Microsoft Clarity Project ID, type: string }
+          - { name: ga4MeasurementId, label: Google Analytics 4 ID (G-...), type: string }
+          - { name: cloudflareBeaconToken, label: Cloudflare Web Analytics Token, type: string }
+      - name: features
+        label: Módulos Visíveis na Home
+        type: object
+        fields:
+          - { name: showPodcastOnHome, label: Exibir último episódio na Home, type: boolean }
+          - { name: showCommunityCta, label: Exibir banner Comunidade/Freemium, type: boolean }
+          - { name: showArchiveCount, label: Exibir contador do acervo, type: boolean }

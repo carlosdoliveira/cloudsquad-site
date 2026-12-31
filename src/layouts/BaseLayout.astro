@@ -1,18 +1,32 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import theme from '../data/theme.json';
 
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 const {
   title,
-  description = 'CloudSquad — Azure, Terraform, DevOps, podcast prático e laboratórios mão na massa por Carlos Oliveira.',
+  description = theme.description,
+  noIndex = false,
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+
+const themeVars = `
+  :root {
+    --cs-orange: ${theme.colors.primary};
+    --cs-orange-light: ${theme.colors.primaryLight};
+    --cs-orange-dark: ${theme.colors.primaryDark};
+    --cs-text: ${theme.colors.text};
+    --cs-text-secondary: ${theme.colors.textSecondary};
+    --cs-text-muted: ${theme.colors.textMuted};
+  }
+`;
 ---
 
 <!doctype html>
@@ -22,22 +36,57 @@ const pathname = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ff7d44" />
+    <meta name="theme-color" content={theme.colors.primary} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta property="og:image" content="/brand/cloudsquad-cover.png" />
+    <style set:html={themeVars}></style>
+
+    {theme.analytics.cloudflareBeaconToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: theme.analytics.cloudflareBeaconToken })}
+      ></script>
+    )}
+    {theme.analytics.clarityProjectId && (
+      <script
+        set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${theme.analytics.clarityProjectId}");`}
+      ></script>
+    )}
+    {theme.analytics.ga4MeasurementId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${theme.analytics.ga4MeasurementId}`}></script>
+        <script
+          set:html={`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${theme.analytics.ga4MeasurementId}');`}
+        ></script>
+      </>
+    )}
   </head>
   <body>
+    <div id="impersonation-banner" style="display:none;background:#3f3f3f;color:#fff;font-size:0.84rem;padding:0.4rem 1rem;text-align:center;">
+      <span id="impersonation-label"></span>
+      <button
+        id="impersonation-exit"
+        type="button"
+        style="margin-left:0.75rem;padding:0.15rem 0.6rem;border-radius:4px;border:1px solid #ffa852;background:transparent;color:#ffa852;cursor:pointer;font-size:0.8rem;"
+      >
+        Sair da simulação
+      </button>
+    </div>
+
     <header class="site-header">
       <div class="container header-inner">
         <Logo />
         <nav class="site-nav" aria-label="Navegação principal">
           <a href="/" class={pathname === '/' ? 'active' : ''}>Início</a>
           <a href="/podcast/" class={pathname.startsWith('/podcast') ? 'active' : ''}>Podcast</a>
-          <a href="/artigos/" class={pathname.startsWith('/artigos') ? 'active' : ''}>Artigos & Acervo</a>
+          <a href="/artigos/" class={pathname.startsWith('/artigos') ? 'active' : ''}>Artigos</a>
+          <a href="/comunidade/" class={pathname.startsWith('/comunidade') ? 'active' : ''}>Planos</a>
           <a href="/sobre/" class={pathname.startsWith('/sobre') ? 'active' : ''}>Sobre</a>
-          <a href="https://nas.io" target="_blank" rel="noopener noreferrer" class="nav-cta">
-            Comunidade
+          <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="nav-cta">
+            {theme.links.communityLabel}
           </a>
         </nav>
       </div>
@@ -50,16 +99,48 @@ const pathname = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
-          <strong style="color:#3f3f3f;">Cloud</strong><strong style="color:#ff8409;">Squad</strong>
-          — Azure, Terraform & DevOps por Carlos Oliveira.
+          <strong style="color:#3f3f3f;">Cloud</strong><strong style={`color:${theme.colors.primary};`}>Squad</strong>
+          — {theme.tagline} • Azure, Terraform & DevOps por Carlos Oliveira.
         </div>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-          <a href="https://github.com/carlosdoliveira" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://linkedin.com/in/carlosdoliveira" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={theme.links.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={theme.links.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="/podcast/">Podcast</a>
-          <a href="/artigos/">Acervo</a>
+          <a href="/comunidade/">Planos</a>
+          <a href="/admin/" style="color:#7f7f7f;">Admin</a>
         </div>
       </div>
     </footer>
+
+    <script>
+      const TIER_LABELS: Record<string, string> = {
+        public: 'Visitante (Público)',
+        free: 'Membro Gratuito',
+        insider: 'Membro Insider (R$ 29/mês)',
+        pro: 'Membro Squad Pro (R$ 69/mês)',
+      };
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('as');
+      if (fromUrl && TIER_LABELS[fromUrl]) {
+        localStorage.setItem('cs_impersonate_tier', fromUrl);
+      }
+      const current = localStorage.getItem('cs_impersonate_tier');
+      const banner = document.getElementById('impersonation-banner');
+      const label = document.getElementById('impersonation-label');
+      const exitBtn = document.getElementById('impersonation-exit');
+      if (current && TIER_LABELS[current] && banner && label) {
+        banner.style.display = 'block';
+        label.textContent = `Modo simulação (preview visual): visualizando como ${TIER_LABELS[current]}`;
+        document.documentElement.dataset.previewTier = current;
+      }
+      exitBtn?.addEventListener('click', () => {
+        localStorage.removeItem('cs_impersonate_tier');
+        if (window.location.search.includes('as=')) {
+          window.location.href = window.location.pathname;
+        } else {
+          window.location.reload();
+        }
+      });
+    </script>
   </body>
 </html>

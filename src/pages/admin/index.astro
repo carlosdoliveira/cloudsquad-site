@@ -1,0 +1,337 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import theme from '../../data/theme.json';
+import tiersData from '../../data/tiers.json';
+
+const now = new Date();
+
+const allPosts = await getCollection('posts');
+const publishedPosts = allPosts.filter((p) => !p.data.draft && p.data.pubDate <= now);
+const scheduledPosts = allPosts.filter((p) => !p.data.draft && p.data.pubDate > now);
+const draftPosts = allPosts.filter((p) => p.data.draft);
+
+const postsWithImage = publishedPosts.filter((p) => Boolean(p.data.featureImage)).length;
+const postsWithDesc = publishedPosts.filter((p) => (p.data.description ?? '').trim().length >= 30).length;
+const missingImagePosts = publishedPosts.filter((p) => !p.data.featureImage).slice(0, 8);
+
+// Publicações por ano
+const yearMap = new Map<number, number>();
+for (const p of publishedPosts) {
+  const y = p.data.pubDate.getUTCFullYear();
+  yearMap.set(y, (yearMap.get(y) ?? 0) + 1);
+}
+const yearStats = [...yearMap.entries()].sort((a, b) => a[0] - b[0]);
+const maxYearCount = Math.max(1, ...yearStats.map(([, c]) => c));
+
+// Top tags
+const tagMap = new Map<string, number>();
+for (const p of publishedPosts) {
+  for (const t of p.data.tags) {
+    tagMap.set(t, (tagMap.get(t) ?? 0) + 1);
+  }
+}
+const topTags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+// Podcast
+const allEpisodes = (await getCollection('podcast')).sort((a, b) => b.data.episodeNumber - a.data.episodeNumber);
+const publishedEpisodes = allEpisodes.filter((e) => !e.data.draft && e.data.pubDate <= now);
+const scheduledEpisodes = allEpisodes.filter((e) => !e.data.draft && e.data.pubDate > now);
+const draftEpisodes = allEpisodes.filter((e) => e.data.draft);
+const episodesWithSpotify = allEpisodes.filter((e) => Boolean(e.data.spotifyEmbedUrl)).length;
+const episodesWithGithub = allEpisodes.filter((e) => Boolean(e.data.githubUrl)).length;
+
+// Newsletters
+const allNewsletters = (await getCollection('newsletters')).sort((a, b) => b.data.issueNumber - a.data.issueNumber);
+
+// Camadas
+const totalTiers = tiersData.tiers.length;
+const paidTiers = tiersData.tiers.filter((t) => t.priceMonthly > 0).length;
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+
+const analyticsConfigured = Boolean(
+  theme.analytics.clarityProjectId || theme.analytics.ga4MeasurementId || theme.analytics.cloudflareBeaconToken
+);
+---
+
+<BaseLayout title="Painel Admin — CloudSquad" noIndex={true}>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <h1 class="section-title" style="margin-bottom:0.35rem;">Painel Administrativo CloudSquad</h1>
+          <p style="margin:0;color:#595959;">
+            Central de operação estática (sem banco de dados). Gerado no último build em {fmtDate(now)}.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir Pages CMS
+          </a>
+          <a href="https://github.com/carlosdoliveira/cloudsquad-site/actions" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            GitHub Actions
+          </a>
+          <a href={theme.links.spotifyShowUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Spotify Creators
+          </a>
+          <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Nas.io
+          </a>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;">
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Artigos publicados</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">{publishedPosts.length}</div>
+          <div style="font-size:0.78rem;color:#595959;">{scheduledPosts.length} agendados • {draftPosts.length} rascunhos</div>
+        </div>
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Cobertura SEO (Descrição)</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">
+            {publishedPosts.length ? Math.round((postsWithDesc / publishedPosts.length) * 100) : 0}%
+          </div>
+          <div style="font-size:0.78rem;color:#595959;">{postsWithDesc}/{publishedPosts.length} artigos</div>
+        </div>
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Cobertura de Imagem</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">
+            {publishedPosts.length ? Math.round((postsWithImage / publishedPosts.length) * 100) : 0}%
+          </div>
+          <div style="font-size:0.78rem;color:#595959;">{postsWithImage}/{publishedPosts.length} artigos</div>
+        </div>
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Episódios de Podcast</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">{publishedEpisodes.length}</div>
+          <div style="font-size:0.78rem;color:#595959;">{episodesWithSpotify} com Spotify • {episodesWithGithub} com GitHub</div>
+        </div>
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Camadas de Membros</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">{totalTiers}</div>
+          <div style="font-size:0.78rem;color:#595959;">{paidTiers} pagas via {tiersData.provider}</div>
+        </div>
+        <div class="hero-card" style="padding:1.1rem 1.2rem;">
+          <div style="font-size:0.8rem;color:#7f7f7f;">Newsletters</div>
+          <div style="font-size:1.9rem;font-weight:600;color:#3f3f3f;">{allNewsletters.length}</div>
+          <div style="font-size:0.78rem;color:#595959;">Analytics web: {analyticsConfigured ? 'Ativo' : 'Pendente ID'}</div>
+        </div>
+      </div>
+
+      <!-- Métricas de Conteúdo -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem;">
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:1rem;">Publicações por ano (Acervo real)</h2>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;">
+            {yearStats.map(([year, count]) => (
+              <div style="display:grid;grid-template-columns:46px 1fr 34px;align-items:center;gap:0.6rem;font-size:0.88rem;">
+                <span style="color:#595959;font-weight:600;">{year}</span>
+                <div style="background:#f3ede7;border-radius:6px;height:18px;overflow:hidden;">
+                  <div
+                    style={`height:100%;width:${Math.round((count / maxYearCount) * 100)}%;background:linear-gradient(90deg,var(--cs-orange-light),var(--cs-orange));border-radius:6px;`}
+                  />
+                </div>
+                <span style="text-align:right;color:#3f3f3f;font-weight:600;">{count}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:1rem;">Top 10 Tags mais usadas</h2>
+          <div class="tags" style="gap:0.5rem;">
+            {topTags.map(([tag, count]) => (
+              <span class="tag" style="font-size:0.85rem;padding:0.3rem 0.7rem;">
+                {tag} • {count}
+              </span>
+            ))}
+          </div>
+          {missingImagePosts.length > 0 && (
+            <div style="margin-top:1.25rem;border-top:1px solid #e8e2dc;padding-top:0.9rem;">
+              <div style="font-size:0.86rem;font-weight:600;color:#595959;margin-bottom:0.4rem;">
+                Exemplos de artigos sem imagem de capa:
+              </div>
+              <ul style="margin:0;padding-left:1.15rem;font-size:0.84rem;color:#595959;">
+                {missingImagePosts.map((p) => (
+                  <li><a href={`/${p.data.slug ?? p.id}/`}>{p.data.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Podcast & Agendador -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem;">
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.65rem;">Métricas de Catálogo — Podcast</h2>
+          <p style="font-size:0.88rem;color:#595959;margin-top:0;">
+            Publicados: <strong>{publishedEpisodes.length}</strong> • Agendados: <strong>{scheduledEpisodes.length}</strong> • Rascunhos: <strong>{draftEpisodes.length}</strong>
+          </p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem;">
+            {allEpisodes.map((ep) => (
+              <div style="padding:0.6rem 0.75rem;border:1px solid #e8e2dc;border-radius:8px;font-size:0.86rem;">
+                <strong>EP #{String(ep.data.episodeNumber).padStart(2, '0')}</strong> — {ep.data.title}
+                <div style="color:#7f7f7f;font-size:0.78rem;margin-top:0.2rem;">
+                  Data: {fmtDate(ep.data.pubDate)} • Spotify: {ep.data.spotifyEmbedUrl ? 'OK' : 'Pendente'} • GitHub: {ep.data.githubUrl ? 'OK' : 'Pendente'} • Camada: {ep.data.accessTier}
+                </div>
+              </div>
+            ))}
+          </div>
+          <a href={theme.links.spotifyShowUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Ver plays e retenção no Spotify
+          </a>
+        </div>
+
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.65rem;">Agendador de Conteúdo</h2>
+          <p style="font-size:0.88rem;color:#595959;margin-top:0;">
+            Workflow ativo em <code>.github/workflows/scheduled-publish.yml</code>: executa todo dia às <strong>08:00 BRT</strong>
+            (<code>11:00 UTC</code>) e publica automaticamente tudo com <code>draft: false</code> e <code>pubDate &lt;= hoje</code>.
+          </p>
+          <div style="font-size:0.86rem;">
+            {scheduledPosts.length === 0 && scheduledEpisodes.length === 0 ? (
+              <div style="padding:0.7rem;background:#faf8f6;border-radius:8px;color:#595959;">
+                Nenhum item agendado para datas futuras neste momento. Crie um post/episódio com data futura no Pages CMS.
+              </div>
+            ) : (
+              <ul style="margin:0;padding-left:1.15rem;">
+                {[...scheduledPosts, ...scheduledEpisodes].map((item) => (
+                  <li>{fmtDate(item.data.pubDate)} — {item.data.title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Personificar Acesso & Editor de Tema -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem;">
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">Personificar Acesso de Membro</h2>
+          <p style="font-size:0.86rem;color:#595959;margin-top:0;">
+            Ativa um modo de <strong>simulação visual</strong> no seu navegador para checar como cada camada navega no site.
+          </p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/?as=public" class="btn btn-outline">Visitante</a>
+            <a href="/?as=free" class="btn btn-outline">Gratuito</a>
+            <a href="/?as=insider" class="btn btn-outline">Insider</a>
+            <a href="/?as=pro" class="btn btn-primary">Squad Pro</a>
+          </div>
+          <p style="font-size:0.78rem;color:#7f7f7f;margin-top:0.85rem;margin-bottom:0;">
+            Nota: controle criptográfico real de acesso pago é feito fora do estático (via Nas.io).
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">Editor de Tema (Preview ao Vivo)</h2>
+          <p style="font-size:0.86rem;color:#595959;margin-top:0;">
+            Teste cores em tempo real e copie o JSON para salvar em <code>src/data/theme.json</code> (ou edite direto no Pages CMS).
+          </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;font-size:0.85rem;">
+            <label>Principal <input id="color-primary" type="color" value={theme.colors.primary} /></label>
+            <label>Clara <input id="color-light" type="color" value={theme.colors.primaryLight} /></label>
+            <label>Escura <input id="color-dark" type="color" value={theme.colors.primaryDark} /></label>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="copy-theme-json" type="button" class="btn btn-primary">Copiar JSON do tema</button>
+            <button id="reset-theme-preview" type="button" class="btn btn-outline">Resetar</button>
+          </div>
+          <div id="copy-feedback" style="font-size:0.8rem;color:#595959;margin-top:0.45rem;"></div>
+        </div>
+      </div>
+
+      <!-- Newsletter & Mídia & Camadas -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:2rem;">
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">Gerenciamento de Newsletters</h2>
+          <p style="font-size:0.86rem;color:#595959;margin-top:0;">
+            Edições salvas em <code>src/content/newsletters/</code> (editáveis no Pages CMS).
+          </p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.9rem;">
+            {allNewsletters.map((nl) => (
+              <div style="padding:0.6rem 0.75rem;border:1px solid #e8e2dc;border-radius:8px;font-size:0.85rem;">
+                <strong>Edição #{String(nl.data.issueNumber).padStart(2, '0')}</strong> — {nl.data.subject}
+                <div style="font-size:0.78rem;color:#7f7f7f;">
+                  Status: {nl.data.status} • Audiência: {nl.data.audience} • Envio: {fmtDate(nl.data.sendDate)}
+                </div>
+              </div>
+            ))}
+          </div>
+          <a href={theme.links.newsletterProviderUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Abrir provedor de disparo
+          </a>
+        </div>
+
+        <div class="hero-card">
+          <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">Mídia, Imagens & Camadas</h2>
+          <p style="font-size:0.86rem;color:#595959;margin-top:0;">
+            O gerenciador de mídia do <strong>Pages CMS</strong> está mapeado para <code>public/images</code> (artigos) e <code>public/brand</code> (logos/capas).
+          </p>
+          <ul style="font-size:0.85rem;color:#595959;padding-left:1.15rem;margin:0 0 1rem;">
+            {tiersData.tiers.map((t) => (
+              <li><strong>{t.name}</strong>: {t.priceMonthly === 0 ? 'Grátis' : `R$ ${t.priceMonthly}/mês`} ({t.features.length} benefícios)</li>
+            ))}
+          </ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="/comunidade/" class="btn btn-outline">Ver página de planos</a>
+            <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Gerenciar mídia no Pages CMS
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparência -->
+      <div style="padding:1rem 1.25rem;background:#fff6ed;border:1px solid #ffa852;border-radius:10px;font-size:0.86rem;color:#3f3f3f;">
+        <strong>Transparência da stack gratuita (Astro + GitHub Free + Azure SWA Free):</strong>
+        <ul style="margin:0.45rem 0 0;padding-left:1.2rem;color:#595959;">
+          <li><strong>100% nativo aqui:</strong> edição visual via Pages CMS, gerenciador de mídia/imagens, agendador diário via GitHub Actions, editor de tema (<code>theme.json</code>), métricas editoriais do acervo e preview/simulação de camadas.</li>
+          <li><strong>Requer serviço externo (sem servidor próprio):</strong> tráfego/cliques reais (Microsoft Clarity, GA4 ou Cloudflare Web Analytics em <code>theme.json</code>), plays/retenção de áudio (Spotify for Creators), cobrança/login real de membros (Nas.io) e disparo de e-mail em massa (Nas.io/Brevo/Buttondown).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ initialTheme: theme }}>
+    const p = document.getElementById('color-primary');
+    const l = document.getElementById('color-light');
+    const d = document.getElementById('color-dark');
+    const btnCopy = document.getElementById('copy-theme-json');
+    const btnReset = document.getElementById('reset-theme-preview');
+    const fb = document.getElementById('copy-feedback');
+
+    function applyColors() {
+      document.documentElement.style.setProperty('--cs-orange', p.value);
+      document.documentElement.style.setProperty('--cs-orange-light', l.value);
+      document.documentElement.style.setProperty('--cs-orange-dark', d.value);
+    }
+
+    p?.addEventListener('input', applyColors);
+    l?.addEventListener('input', applyColors);
+    d?.addEventListener('input', applyColors);
+
+    btnReset?.addEventListener('click', () => {
+      p.value = initialTheme.colors.primary;
+      l.value = initialTheme.colors.primaryLight;
+      d.value = initialTheme.colors.primaryDark;
+      applyColors();
+      if (fb) fb.textContent = 'Cores restauradas.';
+    });
+
+    btnCopy?.addEventListener('click', async () => {
+      const next = structuredClone(initialTheme);
+      next.colors.primary = p.value;
+      next.colors.primaryLight = l.value;
+      next.colors.primaryDark = d.value;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(next, null, 2));
+        if (fb) fb.textContent = 'theme.json copiado! Cole no GitHub ou edite direto no Pages CMS.';
+      } catch {
+        if (fb) fb.textContent = 'Não foi possível copiar automaticamente.';
+      }
+    });
+  </script>
+</BaseLayout>

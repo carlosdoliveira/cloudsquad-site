@@ -2,7 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const episodes = (await getCollection('podcast'))
+const now = new Date();
+const episodes = (await getCollection('podcast', ({ data }) => !data.draft && data.pubDate <= now))
   .sort((a, b) => b.data.episodeNumber - a.data.episodeNumber);
 
 const rendered = await Promise.all(

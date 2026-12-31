@@ -5,7 +5,11 @@ export default defineConfig({
   site: 'https://www.cloudsquad.com.br',
   trailingSlash: 'always',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/admin/'),
+    }),
+  ],
   markdown: {
     shikiConfig: {
       theme: 'github-dark',
