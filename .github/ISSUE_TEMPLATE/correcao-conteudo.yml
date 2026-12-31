@@ -1,0 +1,18 @@
+name: Correção de Conteúdo / Link Quebrado
+description: Reporte erro de digitação, comando desatualizado ou link/imagem quebrada
+labels: ["correcao"]
+body:
+  - type: input
+    id: page_url
+    attributes:
+      label: URL ou arquivo afetado
+      placeholder: "Ex.: https://www.cloudsquad.com.br/..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: O que precisa ser corrigido?
+      placeholder: Descreva o erro encontrado e, se souber, a correção recomendada.
+    validations:
+      required: true

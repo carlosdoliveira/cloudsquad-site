@@ -1,0 +1,14 @@
+# Dono obrigatório de todo o repositório (exige revisão para merge em main)
+*                           @carlosdoliveira
+
+# Conteúdo editorial e podcast
+/src/content/               @carlosdoliveira
+/public/brand/              @carlosdoliveira
+/public/images/             @carlosdoliveira
+
+# Infraestrutura, CI/CD e segurança
+/.github/                   @carlosdoliveira
+/astro.config.mjs           @carlosdoliveira
+/package.json               @carlosdoliveira
+/package-lock.json          @carlosdoliveira
+/public/staticwebapp.config.json @carlosdoliveira

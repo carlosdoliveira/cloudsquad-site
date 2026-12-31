@@ -1,0 +1,28 @@
+name: Sugestão de Tema (Podcast / Lab)
+description: Sugira um assunto de Azure, Terraform, DevOps ou FinOps para o CloudSquad
+labels: ["sugestao"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Tema sugerido
+      placeholder: "Ex.: Como estruturar Landing Zones no Azure com Terraform"
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Formato ideal
+      options:
+        - Podcast (áudio)
+        - Laboratório / código no GitHub
+        - Os dois (episódio + lab)
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Qual problema real isso resolve?
+      placeholder: Conte o contexto, dúvida ou cenário de produção que motivou a sugestão.
+    validations:
+      required: true
