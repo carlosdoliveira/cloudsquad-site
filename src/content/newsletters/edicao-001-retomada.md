@@ -1,11 +1,11 @@
 ---
 issueNumber: 1
-title: "Edição #01 — O novo CloudSquad: menos blog, mais áudio e código"
-subject: "O CloudSquad voltou (e num formato bem diferente)"
-status: "draft"
-sendDate: 2027-01-05
-audience: "all"
-preheader: "Podcast em áudio + laboratórios de Azure/Terraform + acervo completo migrado."
+title: 'Edição #01 — O novo CloudSquad: menos blog, mais áudio e código'
+subject: O CloudSquad voltou (e num formato bem diferente)
+preheader: Podcast em áudio + laboratórios de Azure/Terraform + acervo completo migrado.
+sendDate: '2027-01-20'
+status: draft
+audience: all
 ---
 
 Fala, pessoal!
