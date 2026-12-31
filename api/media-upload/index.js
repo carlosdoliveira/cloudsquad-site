@@ -6,11 +6,20 @@ const ALLOWED_TYPES = new Set([
   "image/jpeg",
   "image/webp",
   "image/gif",
-  "image/svg+xml",
   "image/avif",
   "application/pdf",
   "audio/mpeg",
 ]);
+
+const MIME_TO_EXTS = {
+  "image/png": [".png"],
+  "image/jpeg": [".jpg", ".jpeg"],
+  "image/webp": [".webp"],
+  "image/gif": [".gif"],
+  "image/avif": [".avif"],
+  "application/pdf": [".pdf"],
+  "audio/mpeg": [".mp3"],
+};
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
 
@@ -74,6 +83,12 @@ module.exports = async function (context, req) {
   const yyyy = now.getUTCFullYear();
   const mm = String(now.getUTCMonth() + 1).padStart(2, "0");
   const { base, ext } = sanitizeBaseName(filename);
+
+  const allowedExts = MIME_TO_EXTS[contentType] || [];
+  if (!allowedExts.includes(ext)) {
+    context.res = { status: 400, body: { error: `Extensão (${ext || "vazia"}) incompatível com ${contentType}.` } };
+    return;
+  }
 
   const safeFolder = folder === "brand" ? "brand" : `images/${yyyy}/${mm}`;
   const blobName = `${safeFolder}/${base}-${Date.now()}${ext}`;
