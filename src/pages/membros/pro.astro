@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Squad Pro — CloudSquad" noIndex={true}>
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <span class="hero-eyebrow">Exclusivo • role: pro / admin</span>
+          <h1 class="section-title" style="margin-bottom:0.35rem;">Biblioteca Squad Pro</h1>
+          <p style="margin:0;color:#595959;">
+            Área protegida no gateway do Azure Static Web Apps — acessível apenas para contas convidadas na role <code>pro</code> (ou <code>admin</code>).
+          </p>
+        </div>
+        <a href="/membros/" class="btn btn-outline">← Voltar para Área de Membros</a>
+      </div>
+
+      <div class="cards-grid">
+        <article class="hero-card">
+          <h3>Módulo Terraform #01</h3>
+          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Bootstrap Seguro para Azure SWA + Blob Media</h2>
+          <p style="color:#595959;font-size:0.93rem;">
+            Estrutura de referência pronta para reproduzir um portal estático com headers A+, CI/CD protegido e Storage Account dedicada para mídia.
+          </p>
+        </article>
+        <article class="hero-card">
+          <h3>Playbook FinOps</h3>
+          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Checklist de Redução de Custos em Azure</h2>
+          <p style="color:#595959;font-size:0.93rem;">
+            Guia prático para identificar recursos órfãos, ajustar SKUs, aplicar auto-shutdown em labs e planejar reservas/Savings Plans.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

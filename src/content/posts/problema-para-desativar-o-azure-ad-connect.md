@@ -1,6 +1,6 @@
 ---
 title: "Problema para desativar o Azure AD Connect"
-description: "Estava fazendo alguns laboratórios recentemente e me deparei com um Problema para desativar o Azure AD Connect [__GHOST_URL__/o365] muito curioso. De cara, este não é um problema tão comum, mas vi que faz sentido..."
+description: "Estava fazendo alguns laboratórios recentemente e me deparei com um Problema para desativar o Azure AD Connect /artigos/ muito curioso. De cara, este não é um problema tão comum, mas vi que faz sentido..."
 pubDate: 2020-06-20
 updatedDate: 2020-06-19
 slug: "problema-para-desativar-o-azure-ad-connect"

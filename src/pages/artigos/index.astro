@@ -111,5 +111,23 @@ const fmtDate = (d: Date) =>
         applyFilter();
       });
     });
+
+    // Pré-filtrar via query string (?tag=Azure)
+    const initialTag = new URLSearchParams(window.location.search).get('tag');
+    if (initialTag) {
+      const target = initialTag.toLowerCase();
+      activeTag = target;
+      let matched = false;
+      buttons.forEach((b) => {
+        const isMatch = (b.dataset.tag ?? '').toLowerCase() === target;
+        b.classList.toggle('active', isMatch);
+        if (isMatch) matched = true;
+      });
+      if (!matched && searchInput) {
+        activeTag = 'all';
+        searchInput.value = initialTag;
+      }
+      applyFilter();
+    }
   </script>
 </BaseLayout>

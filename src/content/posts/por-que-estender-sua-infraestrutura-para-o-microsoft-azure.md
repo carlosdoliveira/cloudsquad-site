@@ -24,7 +24,7 @@ draft: false
 <li>Desempenho de conexão;</li>
 </ul>
 <p>A nuvem consegue nos ajudar escolher o melhor cenário, baseado em nossa necessidade.</p>
-<p><img class="aligncenter wp-image-544 size-full" src="/wp-content/uploads/2017/06/VirtualNetwork.png" alt="" width="100%" sizes="(max-width: 581px) 100vw, 581px" /></p>
+<p><img class="aligncenter wp-image-544 size-full" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/VirtualNetwork.png" alt="" width="100%" sizes="(max-width: 581px) 100vw, 581px" /></p>
 <h3><strong>Tipos de VPN</strong></h3>
 <p>O Azure permite-nos realizar três tipos de conexão:</p>
 <ul>
@@ -33,10 +33,10 @@ draft: false
 <li>Rota expressa (falaremos mais desta função em outro post);</li>
 </ul>
 <h4><strong>Site-to-site</strong></h4>
-<p><img class="aligncenter size-full wp-image-545" src="/wp-content/uploads/2017/06/site-to-site-diagram.png" alt="" width="100%" sizes="(max-width: 750px) 100vw, 750px" /></p>
+<p><img class="aligncenter size-full wp-image-545" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/site-to-site-diagram.png" alt="" width="100%" sizes="(max-width: 750px) 100vw, 750px" /></p>
 <p>Arquitetura clássica onde o ambiente on-premises é conectado ao ambiente cloud via VPN IPSec. Ou seja, a conexão entre os dois ambientes será realizada por um appliance (firewall de borda ou RRAS do Windows Server) e este será responsável por fechar o túnel com segurança com a nuvem.</p>
 <h4><strong>Point-to-site</strong></h4>
-<p><img class="aligncenter size-full wp-image-546" src="/wp-content/uploads/2017/06/point-to-site-connection-diagram.png" alt="" width="100%" sizes="(max-width: 680px) 100vw, 680px" /></p>
+<p><img class="aligncenter size-full wp-image-546" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/point-to-site-connection-diagram.png" alt="" width="100%" sizes="(max-width: 680px) 100vw, 680px" /></p>
 <p>Este cenário se aplica quando falamos de usuários remotos que precisam de acesso a uma rede interna. Neste caso, cliente/servidor deve ter instalado uma aplicação de VPN, que será responsável por fechar o túnel com a nuvem.</p>
 <h3><strong>Cenários aplicáveis</strong></h3>
 <p>Vamos falar agora de algumas situações em que manter um ambiente conectado pode ser o ideal para sua infraestrutura:</p>
@@ -46,7 +46,7 @@ draft: false
 </ul>
 <h4><strong>Active Directory</strong></h4>
 <p>Nesta arquitetura, temos um ambiente híbrido, o qual existe o serviço de ADDS servindo como autenticador para uma aplicação em três camadas. Ainda que o AD esteja em nuvem (ADDS Subnet &#8211; 10.0.4.0/27), no caso de indisponibilidade de internet do site físico, existe uma implantação local do ADDS na rede (On-premises Network 192.168.0.0/16), para garantir a integridade dos recursos.</p>
-<p><img class="aligncenter size-full wp-image-547" src="/wp-content/uploads/2017/06/extend-adds.png" alt="" width="100%" sizes="(max-width: 2424px) 100vw, 2424px" /></p>
+<p><img class="aligncenter size-full wp-image-547" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/extend-adds.png" alt="" width="100%" sizes="(max-width: 2424px) 100vw, 2424px" /></p>
 <p>Ainda que se trate de uma aplicação web, neste exemplo, note que todo o processo de autenticação passa pelo ambiente Active Directory, identificado pela seta laranja. Desta forma, ainda que o ambiente local ficasse fora do ar, a autenticação pela aplicação web seria realizada pelo Active Directory na nuvem.</p>
 <p>Este exemplo de alta disponibilidade reforça como a nuvem pode trazer segurança para os negócios, mesmo em situações não favoráveis.</p>
 <h4><strong>File Server</strong></h4>
@@ -59,7 +59,7 @@ draft: false
 <li><strong>DFS Replication</strong>: permite manter o conteúdo de uma pasta em diferentes servidores em sincronia usando um mecanismo eficiente de replicação (Compressão Diferencial Remota).</li>
 </ul>
 <p>Combinando estas duas tecnologias, podemos então implementar uma arquitetura altamente disponível de compartilhamento de arquivos no Microsoft Azure.</p>
-<p><img class="aligncenter size-full wp-image-548" src="/wp-content/uploads/2017/06/DFS-WS.jpg" alt="" width="100%" sizes="(max-width: 802px) 100vw, 802px" /></p>
+<p><img class="aligncenter size-full wp-image-548" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2017/06/DFS-WS.jpg" alt="" width="100%" sizes="(max-width: 802px) 100vw, 802px" /></p>
 <h2><strong>Conclusão</strong></h2>
 <p>Os cenários que mostramos nestes exemplos são apenas duas de diversas formas de expandir sua infraestrutura para a nuvem, o que a torna o melhor investimento para o crescimento de seu negócio. Recomendamos cenários como estes para implementação de nova infraestrutura ou extensão para um novo site físico, onde não há budget para arcar com os altos custos de infraestrutura. Estas soluções ajudam a mitigar consideravelmente estas limitações.</p>
 <!--kg-card-end: html-->

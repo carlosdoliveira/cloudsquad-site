@@ -26,7 +26,7 @@ Quando falamos de conectores do WordPress encontramos nosso primeiro problema. 
 </ul>
 Como fica no Flow?
 
-<img loading="lazy" class="aligncenter size-large wp-image-1095" src="/wp-content/uploads/2018/06/wordpress-flow-1024x392.png" alt="" width="800" height="306" sizes="(max-width: 800px) 100vw, 800px" />
+<img loading="lazy" class="aligncenter size-large wp-image-1095" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/06/wordpress-flow-1024x392.png" alt="" width="800" height="306" sizes="(max-width: 800px) 100vw, 800px" />
 
 &nbsp;
 

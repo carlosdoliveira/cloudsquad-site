@@ -15,13 +15,13 @@ draft: false
 
 Até um bom gerente de projetos pode passar por momentos bem delicados quando confrontado com situações complexas e um deadline apertado. O Microsoft Planner entra nesse cenário como uma ferramenta poderosíssima de gestão de pessoas e tarefas e nosso post é sobre as principais novidades disponibilizadas.
 <h1>O que há de novo no Office 365 Planner?</h1>
-Em novembro de 2017 tivemos algumas melhorias no serviço como, por exemplo, experiência de <em>drag and drop</em> para organizar o calendário de tarefas, além de uma experiência cada vez mais simples de gerenciamento. <img loading="lazy" class="aligncenter size-full wp-image-740" src="/wp-content/uploads/2018/03/unnamed.gif" alt="" width="556" height="264" />
+Em novembro de 2017 tivemos algumas melhorias no serviço como, por exemplo, experiência de <em>drag and drop</em> para organizar o calendário de tarefas, além de uma experiência cada vez mais simples de gerenciamento. <img loading="lazy" class="aligncenter size-full wp-image-740" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/03/unnamed.gif" alt="" width="556" height="264" />
 
-<img loading="lazy" class="aligncenter size-full wp-image-742" src="/wp-content/uploads/2018/03/schedule-date.gif" alt="" width="1352" height="570" />
+<img loading="lazy" class="aligncenter size-full wp-image-742" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/03/schedule-date.gif" alt="" width="1352" height="570" />
 
 Agora além dessa visualização nova, temos a funcionalidade de filtragem baseada na data de entrega das tarefas. Isso traz diversos benefícios para gerentes de projetos, agora que eles têm uma visibilidade melhorada de quais tarefas devem ser priorizadas em seus projetos.
 
-<img loading="lazy" class="aligncenter size-full wp-image-741" src="/wp-content/uploads/2018/03/more-planner-filters.gif" alt="" width="1152" height="576" />
+<img loading="lazy" class="aligncenter size-full wp-image-741" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/03/more-planner-filters.gif" alt="" width="1152" height="576" />
 <h1>O que esperar destas atualizações?</h1>
 Se você estiver comparando soluções como Trello com Office 365 Planner, estas atualizações podem fazer você ter sua decisão tomada de forma mais clara.
 

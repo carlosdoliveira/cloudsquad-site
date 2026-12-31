@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import theme from '../data/theme.json';
 
 export async function getStaticPaths() {
   const now = new Date();
@@ -14,20 +15,50 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
+const now = new Date();
+const allPosts = await getCollection('posts', ({ data }) => !data.draft && data.pubDate <= now);
+const currentSlug = post.data.slug ?? post.id;
+const postTagsLower = new Set(post.data.tags.map((t) => t.toLowerCase()));
+
+// Artigos relacionados por tags em comum (fallback: mais recentes)
+const relatedPosts = allPosts
+  .filter((p) => (p.data.slug ?? p.id) !== currentSlug)
+  .map((p) => {
+    const score = p.data.tags.reduce((acc, t) => acc + (postTagsLower.has(t.toLowerCase()) ? 1 : 0), 0);
+    return { post: p, score };
+  })
+  .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((x) => x.post);
+
+// Estimativa de tempo de leitura
+const rawText = (post.body ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const wordCount = rawText ? rawText.split(' ').length : 0;
+const readingMinutes = Math.max(1, Math.round(wordCount / 220));
+
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const shareUrl = `https://cloudsquad.com.br/${currentSlug}/`;
+const encodedUrl = encodeURIComponent(shareUrl);
+const encodedTitle = encodeURIComponent(post.data.title);
 ---
 
-<BaseLayout title={`${post.data.title} — CloudSquad`} description={post.data.description}>
+<BaseLayout title={`${post.data.title} — ${theme.siteName}`} description={post.data.description}>
   <article class="container-narrow">
     <header class="article-header">
       <div style="font-size:0.88rem;color:#7f7f7f;">
-        <a href="/artigos/">← Voltar para artigos</a> • Publicado em {fmtDate(post.data.pubDate)}
+        <a href="/artigos/">← Voltar para artigos</a> • {fmtDate(post.data.pubDate)} • {readingMinutes} min de leitura • por <strong>Carlos Oliveira</strong>
       </div>
       <h1>{post.data.title}</h1>
+      {post.data.description && (
+        <p style="font-size:1.05rem;color:#595959;margin:0.5rem 0 0.75rem;">{post.data.description}</p>
+      )}
       <div class="tags" style="margin-top:0.5rem;">
         {post.data.tags.map((tag) => (
-          <span class="tag">{tag}</span>
+          <a href={`/artigos/?tag=${encodeURIComponent(tag)}`} class="tag" style="text-decoration:none !important;">
+            {tag}
+          </a>
         ))}
       </div>
       {post.data.featureImage && (
@@ -35,14 +66,146 @@ const fmtDate = (d: Date) =>
       )}
     </header>
 
-    <div class="prose">
+    <details id="article-toc" class="article-toc" open style="display:none;">
+      <summary>Neste artigo</summary>
+      <ul id="article-toc-list"></ul>
+    </details>
+
+    <div class="prose" id="article-body">
       <Content />
     </div>
 
-    <hr style="border:none;border-top:1px solid #e8e2dc;margin:3rem 0 1.5rem;" />
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-      <a href="/artigos/" class="btn btn-outline">← Ver mais artigos</a>
-      <a href="/podcast/" class="btn btn-primary">Ouvir o Podcast CloudSquad</a>
+    <div class="share-bar">
+      <strong style="font-size:0.9rem;color:#3f3f3f;margin-right:0.25rem;">Curtiu? Compartilhe:</strong>
+      <a
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+      >
+        X / Twitter
+      </a>
+      <button
+        id="copy-article-link"
+        type="button"
+        class="btn btn-outline"
+        style="padding:0.4rem 0.85rem;font-size:0.85rem;"
+        data-url={shareUrl}
+      >
+        Copiar link
+      </button>
+    </div>
+
+    <div class="hero-card" style="margin:1.75rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+      <div style="max-width:52ch;">
+        <h3 style="margin-bottom:0.35rem;">Quer ir além com laboratórios e bastidores?</h3>
+        <p style="margin:0;color:#595959;font-size:0.93rem;">
+          Acesse a <strong>Área de Membros</strong> do CloudSquad para checklists, notas técnicas exclusivas e módulos Terraform.
+        </p>
+      </div>
+      <a href="/membros/" class="btn btn-primary">Área de Membros</a>
     </div>
   </article>
+
+  {relatedPosts.length > 0 && (
+    <section class="section section-alt" style="margin-top:2rem;">
+      <div class="container">
+        <h2 class="section-title">Artigos relacionados</h2>
+        <div class="cards-grid">
+          {relatedPosts.map((rp) => {
+            const slug = rp.data.slug ?? rp.id;
+            return (
+              <article class="card">
+                {rp.data.featureImage && (
+                  <a href={`/${slug}/`}>
+                    <img class="card-thumb" src={rp.data.featureImage} alt={rp.data.title} loading="lazy" />
+                  </a>
+                )}
+                <div class="card-body">
+                  <div class="card-meta">{fmtDate(rp.data.pubDate)}</div>
+                  <h3 class="card-title"><a href={`/${slug}/`}>{rp.data.title}</a></h3>
+                  <p class="card-desc">{rp.data.description}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <script>
+    const body = document.getElementById('article-body');
+
+    // 1. Ativar Ghost Toggle Cards (accordion)
+    body?.querySelectorAll<HTMLElement>('.kg-toggle-card').forEach((card) => {
+      if (!card.getAttribute('data-kg-toggle-state')) {
+        card.setAttribute('data-kg-toggle-state', 'close');
+      }
+      const heading = card.querySelector('.kg-toggle-heading');
+      heading?.addEventListener('click', () => {
+        const isOpen = card.getAttribute('data-kg-toggle-state') === 'open';
+        card.setAttribute('data-kg-toggle-state', isOpen ? 'close' : 'open');
+      });
+    });
+
+    // 2. Wrapper responsivo para tabelas
+    body?.querySelectorAll('table').forEach((tbl) => {
+      if (tbl.parentElement?.classList.contains('table-scroll')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      tbl.parentNode?.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+
+    // 3. Wrapper responsivo 16:9 para vídeos YouTube
+    body?.querySelectorAll<HTMLIFrameElement>('iframe[src*="youtube.com"]').forEach((iframe) => {
+      if (iframe.parentElement?.classList.contains('embed-responsive')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'embed-responsive';
+      iframe.parentNode?.insertBefore(wrap, iframe);
+      wrap.appendChild(iframe);
+    });
+
+    // 4. Sumário automático (TOC) para artigos com 3+ H2
+    const headings = body?.querySelectorAll<HTMLHeadingElement>('h2') ?? [];
+    const toc = document.getElementById('article-toc');
+    const tocList = document.getElementById('article-toc-list');
+    if (headings.length >= 3 && toc && tocList) {
+      headings.forEach((h, i) => {
+        if (!h.id) {
+          const slug = (h.textContent || `secao-${i + 1}`)
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          h.id = slug || `secao-${i + 1}`;
+        }
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent || '';
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+      toc.style.display = 'block';
+    }
+
+    // 5. Copiar link do artigo
+    const copyBtn = document.getElementById('copy-article-link');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.getAttribute('data-url') || window.location.href;
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = 'Link copiado!';
+      setTimeout(() => { copyBtn.textContent = 'Copiar link'; }, 2000);
+    });
+  </script>
 </BaseLayout>

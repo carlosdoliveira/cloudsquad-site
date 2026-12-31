@@ -17,7 +17,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter"><img loading="lazy" width="1000" height="625" src="/wp-content/uploads/2018/04/SharePoint-comm-sites-1.gif" alt="" class="wp-image-799"/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter"><img loading="lazy" width="1000" height="625" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/04/SharePoint-comm-sites-1.gif" alt="" class="wp-image-799"/></figure></div>
 
 
 
@@ -81,7 +81,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter"><img src="/wp-content/uploads/2018/04/Capturar.png" alt=""/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter"><img src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/04/Capturar.png" alt=""/></figure></div>
 
 
 
@@ -89,7 +89,7 @@ draft: false
 
 
 
-<div class="wp-block-image"><figure class="aligncenter"><img src="/wp-content/uploads/2018/04/Capturar-1.png" alt=""/></figure></div>
+<div class="wp-block-image"><figure class="aligncenter"><img src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/04/Capturar-1.png" alt=""/></figure></div>
 
 
 

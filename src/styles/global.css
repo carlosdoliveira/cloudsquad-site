@@ -530,3 +530,364 @@ a:visited {
     padding: 0.75rem 0;
   }
 }
+
+
+/* =====================================================================
+ * Ghost Koenig Cards & Dinamismo Editorial (compatibilidade completa)
+ * ===================================================================== */
+.prose .kg-card {
+  margin: 1.75rem 0;
+}
+
+.prose .kg-image-card {
+  text-align: center;
+}
+
+.prose .kg-image-card img,
+.prose .kg-image {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--cs-border);
+  box-shadow: 0 4px 18px rgba(63, 63, 63, 0.06);
+}
+
+.prose .kg-width-wide img,
+.prose .kg-width-full img {
+  width: 100%;
+}
+
+/* Bookmark card (horizontal moderno) */
+.prose .kg-bookmark-card {
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+}
+
+.prose .kg-bookmark-card:hover {
+  border-color: var(--cs-orange-light);
+  box-shadow: 0 8px 22px rgba(142, 74, 5, 0.08);
+}
+
+.prose .kg-bookmark-container {
+  display: flex;
+  flex-direction: row;
+  text-decoration: none !important;
+  color: inherit !important;
+  min-height: 128px;
+}
+
+.prose .kg-bookmark-content {
+  flex: 1 1 auto;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.prose .kg-bookmark-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--cs-text);
+  margin-bottom: 0.35rem;
+}
+
+.prose .kg-bookmark-description {
+  font-size: 0.88rem;
+  color: var(--cs-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.prose .kg-bookmark-metadata {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--cs-text-muted);
+}
+
+.prose .kg-bookmark-icon {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 3px !important;
+}
+
+.prose .kg-bookmark-thumbnail {
+  flex: 0 0 210px;
+  max-width: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prose .kg-bookmark-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Callout card */
+.prose .kg-callout-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.05rem 1.25rem;
+  background: var(--cs-surface-tint);
+  border: 1px solid rgba(255, 168, 82, 0.45);
+  border-left: 4px solid var(--cs-orange);
+  border-radius: 0 10px 10px 0;
+}
+
+.prose .kg-callout-emoji {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.prose .kg-callout-text {
+  font-size: 0.96rem;
+  color: var(--cs-text);
+}
+
+/* Toggle card (accordion interativo) */
+.prose .kg-toggle-card {
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 0;
+}
+
+.prose .kg-toggle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--cs-surface);
+  cursor: pointer;
+}
+
+.prose .kg-toggle-heading-text {
+  font-size: 1.02rem !important;
+  font-weight: 600;
+  margin: 0 !important;
+  color: var(--cs-text);
+}
+
+.prose .kg-toggle-card-icon {
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+  color: var(--cs-orange-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.prose .kg-toggle-card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.prose .kg-toggle-card[data-kg-toggle-state="open"] .kg-toggle-card-icon {
+  transform: rotate(180deg);
+}
+
+.prose .kg-toggle-content {
+  display: none;
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--cs-border);
+  font-size: 0.96rem;
+}
+
+.prose .kg-toggle-card[data-kg-toggle-state="open"] .kg-toggle-content {
+  display: block;
+}
+
+/* Header card v2 */
+.prose .kg-header-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.25rem 1.75rem;
+  background: linear-gradient(135deg, #2d2d2d, #3f3f3f);
+  color: #ffffff;
+}
+
+.prose .kg-header-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.prose .kg-header-card-content {
+  position: relative;
+  z-index: 1;
+  max-width: 60ch;
+}
+
+.prose .kg-header-card-heading {
+  color: #ffffff !important;
+  margin: 0 0 0.5rem !important;
+  font-size: 1.75rem !important;
+}
+
+.prose .kg-header-card-subheading {
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  font-weight: 400 !important;
+}
+
+/* Video & Embed cards responsivos */
+.prose .kg-video-card video {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 10px;
+  background: #111;
+  display: block;
+}
+
+.prose .kg-video-hide {
+  display: none !important;
+}
+
+.prose .kg-embed-card {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.prose .kg-embed-card iframe {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--cs-border);
+}
+
+.prose .embed-responsive {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.prose .embed-responsive iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tabelas responsivas */
+.prose .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--cs-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose thead th,
+.prose tr:first-child th {
+  background: var(--cs-surface);
+  font-weight: 600;
+  color: var(--cs-text);
+}
+
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
+/* TOC e Share bar */
+.article-toc {
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-left: 4px solid var(--cs-orange);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
+  margin: 0 0 2rem;
+  font-size: 0.92rem;
+}
+
+.article-toc summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--cs-text);
+}
+
+.article-toc ul {
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.article-toc li {
+  margin-bottom: 0.28rem;
+}
+
+.share-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: 10px;
+}
+
+@media (max-width: 680px) {
+  .prose .kg-bookmark-container {
+    flex-direction: column-reverse;
+  }
+  .prose .kg-bookmark-thumbnail {
+    flex: none;
+    max-width: 100%;
+    height: 160px;
+  }
+}

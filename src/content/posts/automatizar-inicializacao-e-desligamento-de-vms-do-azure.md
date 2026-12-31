@@ -35,7 +35,7 @@ Vamos iniciar agora a criação da nossa automação!
  	<li>Digite&nbsp;<strong>Automation</strong> e clique em&nbsp;<strong>Automação</strong>;</li>
  	<li>Na área de descrição, clique em&nbsp;<strong>Criar</strong>.</li>
 </ol>
-<img loading="lazy" class="aligncenter wp-image-868 size-full" src="/wp-content/uploads/2018/05/automation-01.gif" alt="" width="800" height="389">
+<img loading="lazy" class="aligncenter wp-image-868 size-full" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/automation-01.gif" alt="" width="800" height="389">
 
 No formulário de criação preencha desta forma:
 <ul>
@@ -44,7 +44,7 @@ No formulário de criação preencha desta forma:
  	<li><strong>Grupo de Recursos</strong>: Neste caso estou criando um novo e chamando de &#8220;automation-rg&#8221;</li>
  	<li><strong>Localização</strong>: Escolha &#8220;Sul do Brasil&#8221;</li>
 </ul>
-<img loading="lazy" class="aligncenter wp-image-871 size-full" src="/wp-content/uploads/2018/05/automation-02.gif" alt="" width="800" height="389">
+<img loading="lazy" class="aligncenter wp-image-871 size-full" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/automation-02.gif" alt="" width="800" height="389">
 <h3>2º Passo: Crie e publique um runbook</h3>
 Clique em <strong>Editar</strong>; você será direcionado para a página de confecção do script. Lá, será bem simples. Nós vamos colocar o script que vou deixar abaixo, que fará toda a automação da inicialização da sua VM.
 <pre class="line-numbers" data-line="18" data-start="1"><code class="language-powershell">Param(
@@ -67,7 +67,7 @@ IF ($VmAction -eq "Desligar") {
 }</code></pre>
 <strong>Salve</strong> as alterações e clique em&nbsp;<strong>Publicar</strong>.
 
-<img loading="lazy" class="aligncenter size-full wp-image-875" src="/wp-content/uploads/2018/05/automation-03.gif" alt="" width="800" height="389">
+<img loading="lazy" class="aligncenter size-full wp-image-875" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/automation-03.gif" alt="" width="800" height="389">
 <h3>3º Passo: Crie um agendamento recorrente</h3>
 Agora que nosso script foi publicado iniciaremos o processo de agendamento recorrente dele
 <ul>
@@ -84,11 +84,11 @@ Agora que nosso script foi publicado iniciaremos o processo de agendamento recor
 </li>
  	<li>Agora finalize e clique em&nbsp;<strong>OK</strong> novamente;</li>
 </ul>
-<img loading="lazy" class="aligncenter size-full wp-image-882" src="/wp-content/uploads/2018/05/automation-04.gif" alt="" width="800" height="389">
+<img loading="lazy" class="aligncenter size-full wp-image-882" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/automation-04.gif" alt="" width="800" height="389">
 
 Para conferir seus agendamentos, em sua conta de automação, clique em&nbsp;<strong>Agendas</strong> e você poderá ver todos os agendamentos criados.
 
-<img loading="lazy" class="aligncenter size-full wp-image-884" src="/wp-content/uploads/2018/05/agendas.png" alt="" width="1140" height="273" sizes="(max-width: 1140px) 100vw, 1140px" />
+<img loading="lazy" class="aligncenter size-full wp-image-884" src="https://cloudsquad.blob.core.windows.net/ghost-content/images/wordpress/2018/05/agendas.png" alt="" width="1140" height="273" sizes="(max-width: 1140px) 100vw, 1140px" />
 <div class="info"><b>Dica:</b>
 Neste post estou mostrando o processo apenas para ligar automaticamente. Você pode trocar para &#8220;Desligar&#8221;, se quiser utilizar o desligamento agendado.</div>
 &nbsp;

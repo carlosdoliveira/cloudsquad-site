@@ -1,6 +1,6 @@
 ---
 title: "[Série] Dicas de Produtividade"
-description: "Entrando no contexto do novo normal, encontrei uma oportunidade de poder compartilhar com vocês algumas práticas que tenho feito nestes últimos tempos com a suíte do Microsoft 365 [__GHOST_URL__/o365]. Começando este..."
+description: "Entrando no contexto do novo normal, encontrei uma oportunidade de poder compartilhar com vocês algumas práticas que tenho feito nestes últimos tempos com a suíte do Microsoft 365 /artigos/. Começando este..."
 pubDate: 2020-05-29
 updatedDate: 2020-07-28
 slug: "dicas-de-produtividade"
