@@ -66,7 +66,8 @@ const analyticsConfigured = Boolean(
             Central de operação estática (sem banco de dados). Gerado no último build em {fmtDate(now)}.
           </p>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+          <span id="auth-user-badge" style="font-size:0.82rem;color:#595959;padding:0.35rem 0.65rem;background:#faf8f6;border:1px solid #e8e2dc;border-radius:999px;"></span>
           <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Abrir Pages CMS
           </a>
@@ -78,6 +79,9 @@ const analyticsConfigured = Boolean(
           </a>
           <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             Nas.io
+          </a>
+          <a href="/.auth/logout?post_logout_redirect_uri=/" class="btn btn-outline">
+            Sair
           </a>
         </div>
       </div>
@@ -294,6 +298,19 @@ const analyticsConfigured = Boolean(
       </div>
     </div>
   </section>
+
+  <script>
+    fetch('/.auth/me')
+      .then((r) => r.json())
+      .then((data) => {
+        const p = data?.clientPrincipal;
+        const badge = document.getElementById('auth-user-badge');
+        if (badge && p?.userDetails) {
+          badge.textContent = `Logado como @${p.userDetails}`;
+        }
+      })
+      .catch(() => {});
+  </script>
 
   <script define:vars={{ initialTheme: theme }}>
     const p = document.getElementById('color-primary');
