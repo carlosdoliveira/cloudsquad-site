@@ -1240,30 +1240,25 @@ a:visited {
 .cs-ai-fab span:first-child { color: #FF7D44; font-size: 0.95rem; }
 .cs-ai-fab:hover { transform: translateY(-2px); background: #1c2434; border-color: #FF7D44; }
 
-.cs-ai-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  background: rgba(10, 14, 22, 0.58);
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-.cs-ai-backdrop[hidden] { display: none !important; }
+.cs-ai-fab[hidden] { display: none !important; }
 
-.cs-ai-modal {
-  width: min(520px, 100%);
-  max-height: min(640px, 90vh);
+/* Non-blocking persistent docked chat panel (does NOT blur or block blog navigation) */
+.cs-ai-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  width: min(410px, calc(100vw - 2rem));
+  height: min(560px, calc(100vh - 5.5rem));
   background: #ffffff;
-  border: 1px solid var(--cs-border, #e5e7eb);
+  border: 1px solid #cbd5e1;
   border-radius: 14px;
-  box-shadow: 0 24px 64px rgba(10, 14, 22, 0.32);
+  box-shadow: 0 20px 56px rgba(10, 14, 22, 0.24);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
+.cs-ai-panel[hidden] { display: none !important; }
 
 .cs-ai-head {
   display: flex;

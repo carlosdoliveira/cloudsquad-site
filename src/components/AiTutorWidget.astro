@@ -10,18 +10,20 @@
   <span>Perguntar à IA</span>
 </button>
 
-<div id="cs-ai-backdrop" class="cs-ai-backdrop" hidden>
-  <div class="cs-ai-modal" role="dialog" aria-modal="true" aria-label="Tutor IA do CloudSquad">
-    <div class="cs-ai-head">
-      <div class="cs-ai-head-left">
-        <span class="cs-ai-badge" aria-hidden="true">✦</span>
-        <div>
-          <strong>Tutor IA CloudSquad</strong>
-          <small id="cs-ai-subtitle">Dúvidas, Quiz &amp; Lab sobre os artigos</small>
-        </div>
+<div id="cs-ai-panel" class="cs-ai-panel" role="complementary" aria-label="Tutor IA do CloudSquad" hidden>
+  <div class="cs-ai-head">
+    <div class="cs-ai-head-left">
+      <span class="cs-ai-badge" aria-hidden="true">✦</span>
+      <div>
+        <strong>Tutor IA CloudSquad</strong>
+        <small id="cs-ai-subtitle">Dúvidas, Quiz &amp; Lab sobre os artigos</small>
       </div>
-      <button id="cs-ai-close" type="button" class="cs-ai-close" aria-label="Fechar (Esc)">✕</button>
     </div>
+    <div style="display:flex;align-items:center;gap:0.2rem;">
+      <button id="cs-ai-clear" type="button" class="cs-ai-close" title="Limpar conversa" aria-label="Limpar conversa" hidden>🗑</button>
+      <button id="cs-ai-close" type="button" class="cs-ai-close" aria-label="Minimizar (Esc)" title="Minimizar">−</button>
+    </div>
+  </div>
 
     <!-- State: Logged Out -->
     <div id="cs-ai-guest" class="cs-ai-body cs-ai-guest" hidden>
@@ -84,13 +86,13 @@
         <span id="cs-ai-char-count" style="font-variant-numeric:tabular-nums;">0/500</span>
       </div>
     </div>
-  </div>
 </div>
 
 <script>
   const fab = document.getElementById('cs-ai-fab');
-  const backdrop = document.getElementById('cs-ai-backdrop');
+  const panel = document.getElementById('cs-ai-panel');
   const closeBtn = document.getElementById('cs-ai-close');
+  const clearBtn = document.getElementById('cs-ai-clear');
   const guestBox = document.getElementById('cs-ai-guest');
   const authBox = document.getElementById('cs-ai-auth');
   const loginBtn = document.getElementById('cs-ai-login-btn') as HTMLAnchorElement | null;
@@ -101,6 +103,24 @@
   const charCount = document.getElementById('cs-ai-char-count');
   const sendBtn = document.getElementById('cs-ai-send') as HTMLButtonElement | null;
   const chipsBox = document.getElementById('cs-ai-chips');
+
+  const STORE_OPEN = 'cs_ai_panel_open';
+  const STORE_HIST = 'cs_ai_panel_history';
+  const STORE_QUOTA = 'cs_ai_panel_quota';
+
+  type HistEntry = { role: 'user' | 'bot' | 'error'; text?: string; quiz?: any };
+  let history: HistEntry[] = [];
+
+  const loadHistory = () => {
+    try {
+      const raw = sessionStorage.getItem(STORE_HIST);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.slice(-30) : [];
+    } catch { return []; }
+  };
+  const saveHistory = () => {
+    try { sessionStorage.setItem(STORE_HIST, JSON.stringify(history.slice(-30))); } catch { /* ignore */ }
+  };
 
   const updateCharCount = () => {
     if (!charCount || !input) return;
@@ -113,6 +133,7 @@
       const prompt = chip.dataset.prompt || '';
       if (!prompt || !input || !form) return;
       input.value = prompt;
+      updateCharCount();
       form.requestSubmit();
     });
   });
@@ -229,6 +250,31 @@
     if (!quotaPill || !q) return;
     quotaPill.textContent = `${String(q.tier).toUpperCase()}: ${q.used}/${q.limit} · ${q.remaining} restantes`;
     quotaPill.classList.toggle('is-empty', q.remaining <= 0);
+    try { sessionStorage.setItem(STORE_QUOTA, JSON.stringify(q)); } catch { /* ignore */ }
+  }
+
+  function restoreHistory() {
+    if (!msgs) return;
+    history = loadHistory();
+    if (!history.length) return;
+    for (const item of history) {
+      const b = document.createElement('div');
+      if (item.role === 'user') {
+        b.className = 'cs-ai-msg is-user';
+        b.textContent = item.text || '';
+      } else if (item.role === 'error') {
+        b.className = 'cs-ai-msg is-bot is-error';
+        b.textContent = item.text || '';
+      } else if (item.quiz && Array.isArray(item.quiz.questions) && item.quiz.questions.length > 0) {
+        b.className = 'cs-ai-msg is-bot is-quiz';
+        renderQuizCard(b, item.quiz);
+      } else {
+        b.className = 'cs-ai-msg is-bot';
+        b.innerHTML = miniMd(item.text || '');
+      }
+      msgs.appendChild(b);
+    }
+    msgs.scrollTop = msgs.scrollHeight;
   }
 
   async function initAuth() {
@@ -247,6 +293,12 @@
     if (isLoggedIn) {
       if (authBox) authBox.hidden = false;
       if (guestBox) guestBox.hidden = true;
+      if (clearBtn) clearBtn.hidden = false;
+      restoreHistory();
+      try {
+        const cachedQ = sessionStorage.getItem(STORE_QUOTA);
+        if (cachedQ) updateQuota(JSON.parse(cachedQ));
+      } catch { /* ignore */ }
       try {
         const qr = await fetch('/api/ai/chat', { cache: 'no-store' });
         if (qr.ok) {
@@ -257,26 +309,45 @@
     } else {
       if (guestBox) guestBox.hidden = false;
       if (authBox) authBox.hidden = true;
+      if (clearBtn) clearBtn.hidden = true;
     }
   }
 
-  function openModal() {
-    if (!backdrop) return;
-    backdrop.hidden = false;
+  function openPanel(focusInput = true) {
+    if (!panel) return;
+    panel.hidden = false;
+    if (fab) fab.hidden = true;
+    try { sessionStorage.setItem(STORE_OPEN, '1'); } catch { /* ignore */ }
     initAuth();
-    setTimeout(() => input?.focus(), 60);
+    if (focusInput) setTimeout(() => input?.focus(), 60);
   }
 
-  function closeModal() {
-    if (backdrop) backdrop.hidden = true;
+  function closePanel() {
+    if (panel) panel.hidden = true;
+    if (fab) fab.hidden = false;
+    try { sessionStorage.setItem(STORE_OPEN, '0'); } catch { /* ignore */ }
   }
 
-  fab?.addEventListener('click', openModal);
-  closeBtn?.addEventListener('click', closeModal);
-  backdrop?.addEventListener('mousedown', (e) => { if (e.target === backdrop) closeModal(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeModal();
+  clearBtn?.addEventListener('click', () => {
+    history = [];
+    saveHistory();
+    if (msgs) {
+      msgs.querySelectorAll('.cs-ai-msg:not(:first-child)').forEach((el) => el.remove());
+    }
   });
+
+  fab?.addEventListener('click', () => openPanel(true));
+  closeBtn?.addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel && !panel.hidden) closePanel();
+  });
+
+  // Restore open state seamlessly across blog navigation
+  try {
+    if (sessionStorage.getItem(STORE_OPEN) === '1') {
+      openPanel(false);
+    }
+  } catch { /* ignore */ }
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -314,20 +385,30 @@
       });
       const data = await resp.json();
       if (!resp.ok) {
+        const errMsg = data?.error || 'Não foi possível responder agora.';
         botBubble.classList.add('is-error');
-        botBubble.textContent = data?.error || 'Não foi possível responder agora.';
+        botBubble.textContent = errMsg;
+        history.push({ role: 'user', text: q }, { role: 'error', text: errMsg });
+        saveHistory();
         if (data?.quota) updateQuota(data.quota);
       } else if (data.quiz && Array.isArray(data.quiz.questions) && data.quiz.questions.length > 0) {
         botBubble.classList.add('is-quiz');
         renderQuizCard(botBubble, data.quiz);
+        history.push({ role: 'user', text: q }, { role: 'bot', quiz: data.quiz });
+        saveHistory();
         if (data.quota) updateQuota(data.quota);
       } else {
         botBubble.innerHTML = miniMd(data.answer || '');
+        history.push({ role: 'user', text: q }, { role: 'bot', text: data.answer || '' });
+        saveHistory();
         if (data.quota) updateQuota(data.quota);
       }
     } catch {
+      const errMsg = 'Erro de conexão com o Tutor IA.';
       botBubble.classList.add('is-error');
-      botBubble.textContent = 'Erro de conexão com o Tutor IA.';
+      botBubble.textContent = errMsg;
+      history.push({ role: 'user', text: q }, { role: 'error', text: errMsg });
+      saveHistory();
     } finally {
       sendBtn.disabled = false;
       msgs.scrollTop = msgs.scrollHeight;
