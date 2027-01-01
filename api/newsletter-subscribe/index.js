@@ -199,12 +199,40 @@ async function sendOtpEmailMailgun(toEmail, otpCode) {
   return { sent: true, provider: "mailgun" };
 }
 
+async function sendOtpEmailBrevo(toEmail, otpCode) {
+  const apiKey = (process.env.BREVO_API_KEY || "").trim();
+  const senderEmail = (process.env.BREVO_SENDER_EMAIL || "no-reply@cloudsquad.com.br").trim();
+  const senderName = (process.env.BREVO_SENDER_NAME || "CloudSquad").trim();
+  if (!apiKey) return { sent: false, reason: "brevo_not_configured" };
+
+  const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: { name: senderName, email: senderEmail },
+      to: [{ email: toEmail }],
+      subject: `Seu código de verificação CloudSquad: ${otpCode}`,
+      textContent: `Olá!\n\nSeu código de verificação para receber a newsletter do CloudSquad é:\n\n${otpCode}\n\nEste código expira em 10 minutos.\nSe você não solicitou isso, ignore este e-mail.`,
+    }),
+  });
+  if (!resp.ok) {
+    return { sent: false, reason: `brevo_http_${resp.status}` };
+  }
+  return { sent: true, provider: "brevo" };
+}
+
 async function sendOtpEmail(toEmail, otpCode) {
+  const brevoRes = await sendOtpEmailBrevo(toEmail, otpCode);
+  if (brevoRes.sent) return brevoRes;
   const acsRes = await sendOtpEmailAcs(toEmail, otpCode);
   if (acsRes.sent) return acsRes;
   const mgRes = await sendOtpEmailMailgun(toEmail, otpCode);
   if (mgRes.sent) return mgRes;
-  return { sent: false, reason: acsRes.reason || mgRes.reason || "provider_not_configured" };
+  return { sent: false, reason: brevoRes.reason || acsRes.reason || mgRes.reason || "provider_not_configured" };
 }
 
 module.exports = async function (context, req) {
