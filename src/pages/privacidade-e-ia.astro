@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import theme from '../data/theme.json';
+---
+
+<BaseLayout
+  title={`Privacidade e Uso Responsável de IA — ${theme.siteName}`}
+  description="Como funciona o Tutor IA do CloudSquad, limites diários por plano, proteção de dados e política de uso responsável."
+>
+  <section class="section">
+    <div class="container-narrow">
+      <h1 class="section-title">Privacidade e Uso Responsável de IA</h1>
+      <p style="color:#595959;margin-top:-0.5rem;margin-bottom:2rem;">
+        Última atualização: dezembro de 2026. Esta página explica de forma transparente como o
+        <strong>Tutor IA do CloudSquad</strong> funciona, o que é permitido e como protegemos seus dados.
+      </p>
+
+      <div class="prose">
+        <h2>1. Quem pode usar e limites diários</h2>
+        <p>O Tutor IA é exclusivo para membros autenticados via conta do GitHub no CloudSquad:</p>
+        <table>
+          <thead>
+            <tr><th>Camada</th><th>Perguntas por dia (UTC)</th><th>Recursos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Free</strong></td><td>10 perguntas/dia</td><td>Dúvidas sobre artigos, Quiz e Lab com gabarito em Markdown</td></tr>
+            <tr><td><strong>Insider</strong></td><td>30 perguntas/dia</td><td>Dúvidas sobre artigos, Quiz e Lab com gabarito em Markdown</td></tr>
+            <tr><td><strong>Squad Pro</strong></td><td>50 perguntas/dia</td><td>Dúvidas sobre artigos, Quiz e Lab com gabarito em Markdown</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. Escopo e uso responsável</h2>
+        <p>A IA foi configurada exclusivamente para apoiar seus estudos em:</p>
+        <ul>
+          <li>Conteúdo publicado no blog CloudSquad e no podcast <em>Pé na Nuvem</em>.</li>
+          <li>Microsoft Azure, Terraform, DevOps, CAF, FinOps, Microsoft 365, Redes, Segurança defensiva e certificações Microsoft.</li>
+          <li>Geração de <strong>quizzes</strong> e <strong>cenários práticos de laboratório</strong> com gabarito em Markdown.</li>
+        </ul>
+        <p><strong>Não é permitido (bloqueado automaticamente por guardrails):</strong></p>
+        <ul>
+          <li>Tentativas de <em>Prompt Injection</em>, <em>jailbreak</em> ou alteração das instruções do sistema.</li>
+          <li>Pedidos para explorar vulnerabilidades, invadir sistemas, gerar malware ou burlar controles de segurança.</li>
+          <li>Perguntas fora do tema central do blog ou uso abusivo/automatizado para contornar cotas.</li>
+        </ul>
+
+        <h2>3. Privacidade e dados processados</h2>
+        <ul>
+          <li><strong>Autenticação:</strong> realizada via GitHub pelo Azure Static Web Apps. Não armazenamos sua senha.</li>
+          <li><strong>Contador diário de cota:</strong> armazenamos apenas um <strong>hash SHA-256</strong> do identificador do usuário + contagem diária em um container privado no Azure Blob Storage (<code>ai-quotas</code>, sem acesso público).</li>
+          <li><strong>Processamento de IA:</strong> as perguntas são processadas via <strong>Azure AI Foundry</strong> (região <code>eastus2</code>) e <strong>não</strong> são usadas para treinar modelos públicos.</li>
+          <li><strong>Não envie dados sensíveis:</strong> nunca cole senhas, chaves de API, connection strings, dados pessoais de clientes ou informações confidenciais no chat.</li>
+        </ul>
+
+        <h2>4. Limitações e responsabilidade</h2>
+        <p>
+          Respostas geradas por IA podem conter imprecisões. Sempre valide comandos, preços,
+          políticas de segurança e arquiteturas na documentação oficial (como o <em>Microsoft Learn</em>
+          e a documentação do <em>Terraform</em>) antes de aplicar em produção.
+        </p>
+
+        <h2>5. Contato e remoção de dados</h2>
+        <p>
+          Para dúvidas sobre privacidade ou solicitação de remoção do seu registro de cota, entre
+          em contato pelos canais oficiais do <a href="/sobre/">CloudSquad</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

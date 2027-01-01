@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import AiTutorWidget from '../components/AiTutorWidget.astro';
 import theme from '../data/theme.json';
 
 interface Props {
@@ -108,10 +109,13 @@ const themeVars = `
           <a href={theme.links.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="/podcast/">Podcast</a>
           <a href="/comunidade/">Planos</a>
+          <a href="/privacidade-e-ia/">Privacidade &amp; IA</a>
           <a href="/admin/" style="color:#7f7f7f;">Admin</a>
         </div>
       </div>
     </footer>
+
+    <AiTutorWidget />
 
     <script>
       const TIER_LABELS: Record<string, string> = {

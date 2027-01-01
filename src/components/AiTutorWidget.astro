@@ -1,0 +1,218 @@
+<!-- Floating Blog AI Tutor Widget (Logged-in members only) -->
+<button
+  id="cs-ai-fab"
+  type="button"
+  class="cs-ai-fab"
+  aria-label="Perguntar à IA do CloudSquad"
+  title="Tutor IA do CloudSquad"
+>
+  <span aria-hidden="true">✦</span>
+  <span>Perguntar à IA</span>
+</button>
+
+<div id="cs-ai-backdrop" class="cs-ai-backdrop" hidden>
+  <div class="cs-ai-modal" role="dialog" aria-modal="true" aria-label="Tutor IA do CloudSquad">
+    <div class="cs-ai-head">
+      <div class="cs-ai-head-left">
+        <span class="cs-ai-badge" aria-hidden="true">✦</span>
+        <div>
+          <strong>Tutor IA CloudSquad</strong>
+          <small id="cs-ai-subtitle">Dúvidas, Quiz &amp; Lab sobre os artigos</small>
+        </div>
+      </div>
+      <button id="cs-ai-close" type="button" class="cs-ai-close" aria-label="Fechar (Esc)">✕</button>
+    </div>
+
+    <!-- State: Logged Out -->
+    <div id="cs-ai-guest" class="cs-ai-body cs-ai-guest" hidden>
+      <p class="cs-ai-guest-title">Entre para conversar com o blog</p>
+      <p class="cs-ai-guest-desc">
+        O Tutor IA responde dúvidas sobre os artigos com referências oficiais, gera
+        <strong>quizzes</strong> e <strong>cenários de laboratório</strong> com gabarito em Markdown.
+      </p>
+      <ul class="cs-ai-tier-list">
+        <li><span>Free</span><strong>10 perguntas/dia</strong></li>
+        <li><span>Insider</span><strong>30 perguntas/dia</strong></li>
+        <li><span>Squad Pro</span><strong>50 perguntas/dia</strong></li>
+      </ul>
+      <a id="cs-ai-login-btn" href="/.auth/login/github" class="btn btn-primary" style="width:100%;justify-content:center;">
+        Entrar com GitHub para começar
+      </a>
+      <p class="cs-ai-policy">
+        Ao usar, você concorda com nossa <a href="/privacidade-e-ia/">Política de Privacidade e Uso Responsável de IA</a>.
+      </p>
+    </div>
+
+    <!-- State: Logged In -->
+    <div id="cs-ai-auth" class="cs-ai-body" hidden>
+      <div class="cs-ai-top-row">
+        <select id="cs-ai-mode" class="cs-ai-select" aria-label="Modo do tutor">
+          <option value="qa">Dúvida + fontes</option>
+          <option value="quiz">Quiz + Gabarito</option>
+          <option value="lab">Lab + Gabarito</option>
+        </select>
+        <span id="cs-ai-quota-pill" class="cs-ai-quota">Carregando cota…</span>
+      </div>
+
+      <div id="cs-ai-messages" class="cs-ai-messages">
+        <div class="cs-ai-msg is-bot">
+          Olá! Pergunte qualquer coisa sobre <strong>este artigo</strong> ou sobre Azure, Terraform, DevOps, CAF e FinOps. Você também pode escolher <strong>Quiz</strong> ou <strong>Lab</strong> acima.
+        </div>
+      </div>
+
+      <form id="cs-ai-form" class="cs-ai-form">
+        <input
+          id="cs-ai-input"
+          type="text"
+          class="cs-ai-input"
+          maxlength="1000"
+          placeholder="Ex.: Explique o papel da Private DNS Zone…"
+          required
+        />
+        <button id="cs-ai-send" type="submit" class="btn btn-primary cs-ai-send">Enviar</button>
+      </form>
+
+      <div class="cs-ai-policy">
+        Não envie dados sensíveis. Uso exclusivo para Cloud/TI • <a href="/privacidade-e-ia/">Privacidade e IA</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fab = document.getElementById('cs-ai-fab');
+  const backdrop = document.getElementById('cs-ai-backdrop');
+  const closeBtn = document.getElementById('cs-ai-close');
+  const guestBox = document.getElementById('cs-ai-guest');
+  const authBox = document.getElementById('cs-ai-auth');
+  const loginBtn = document.getElementById('cs-ai-login-btn') as HTMLAnchorElement | null;
+  const quotaPill = document.getElementById('cs-ai-quota-pill');
+  const msgs = document.getElementById('cs-ai-messages');
+  const form = document.getElementById('cs-ai-form') as HTMLFormElement | null;
+  const input = document.getElementById('cs-ai-input') as HTMLInputElement | null;
+  const sendBtn = document.getElementById('cs-ai-send') as HTMLButtonElement | null;
+  const modeSel = document.getElementById('cs-ai-mode') as HTMLSelectElement | null;
+
+  let initialized = false;
+  let isLoggedIn = false;
+
+  const escHtml = (s: string) =>
+    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function miniMd(text: string): string {
+    const safe = escHtml(text);
+    return safe
+      .replace(/```[a-z0-9_-]*\n([\s\S]*?)```/gi, '<pre><code>$1</code></pre>')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/^###\s+(.+)$/gm, '<h4>$1</h4>')
+      .replace(/^##\s+(.+)$/gm, '<h4>$1</h4>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function updateQuota(q: any) {
+    if (!quotaPill || !q) return;
+    quotaPill.textContent = `${String(q.tier).toUpperCase()}: ${q.used}/${q.limit} · ${q.remaining} restantes`;
+    quotaPill.classList.toggle('is-empty', q.remaining <= 0);
+  }
+
+  async function initAuth() {
+    if (initialized) return;
+    initialized = true;
+    if (loginBtn) {
+      loginBtn.href = `/.auth/login/github?post_login_redirect_uri=${encodeURIComponent(window.location.pathname)}`;
+    }
+    try {
+      const r = await fetch('/.auth/me', { cache: 'no-store' });
+      const data = await r.json();
+      isLoggedIn = Boolean(data?.clientPrincipal?.userId);
+    } catch {
+      isLoggedIn = false;
+    }
+    if (isLoggedIn) {
+      if (authBox) authBox.hidden = false;
+      if (guestBox) guestBox.hidden = true;
+      try {
+        const qr = await fetch('/api/ai/chat', { cache: 'no-store' });
+        if (qr.ok) {
+          const qd = await qr.json();
+          updateQuota(qd.quota);
+        }
+      } catch { /* silent */ }
+    } else {
+      if (guestBox) guestBox.hidden = false;
+      if (authBox) authBox.hidden = true;
+    }
+  }
+
+  function openModal() {
+    if (!backdrop) return;
+    backdrop.hidden = false;
+    initAuth();
+    setTimeout(() => input?.focus(), 60);
+  }
+
+  function closeModal() {
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  fab?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('mousedown', (e) => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeModal();
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!input || !msgs || !sendBtn) return;
+    const q = input.value.trim();
+    if (!q) return;
+
+    const userBubble = document.createElement('div');
+    userBubble.className = 'cs-ai-msg is-user';
+    userBubble.textContent = q;
+    msgs.appendChild(userBubble);
+
+    const botBubble = document.createElement('div');
+    botBubble.className = 'cs-ai-msg is-bot';
+    botBubble.textContent = 'Pensando…';
+    msgs.appendChild(botBubble);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    input.value = '';
+    sendBtn.disabled = true;
+
+    const articleTitle = document.querySelector('article h1')?.textContent?.trim() || document.title;
+    const articleContext = document.getElementById('article-body')?.textContent?.slice(0, 3500) || '';
+
+    try {
+      const resp = await fetch('/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: modeSel?.value || 'qa',
+          articleTitle,
+          articleContext,
+          question: q,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        botBubble.classList.add('is-error');
+        botBubble.textContent = data?.error || 'Não foi possível responder agora.';
+        if (data?.quota) updateQuota(data.quota);
+      } else {
+        botBubble.innerHTML = miniMd(data.answer || '');
+        if (data.quota) updateQuota(data.quota);
+      }
+    } catch {
+      botBubble.classList.add('is-error');
+      botBubble.textContent = 'Erro de conexão com o Tutor IA.';
+    } finally {
+      sendBtn.disabled = false;
+      msgs.scrollTop = msgs.scrollHeight;
+      input.focus();
+    }
+  });
+</script>

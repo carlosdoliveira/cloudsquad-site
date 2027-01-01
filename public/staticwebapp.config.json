@@ -13,6 +13,10 @@
       "allowedRoles": ["admin"]
     },
     {
+      "route": "/api/ai/*",
+      "allowedRoles": ["authenticated"]
+    },
+    {
       "route": "/membros/pro",
       "allowedRoles": ["pro", "admin"]
     },
