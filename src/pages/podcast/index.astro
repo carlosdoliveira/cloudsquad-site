@@ -18,16 +18,43 @@ const fmtDate = (d: Date) =>
 ---
 
 <BaseLayout
-  title="Podcast — CloudSquad"
-  description="Episódios em áudio do CloudSquad: arquitetura Azure, Terraform, DevOps, FinOps e bastidores reais de produção."
+  title="Podcast Pé na Nuvem — CloudSquad"
+  description="Ouça o podcast Pé na Nuvem: arquitetura Azure, Terraform, DevOps, FinOps e bastidores reais de produção."
 >
   <section class="section">
     <div class="container-narrow">
-      <h1 class="section-title">Podcast CloudSquad</h1>
-      <p style="color:#595959;margin-top:-0.5rem;margin-bottom:2rem;">
+      <h1 class="section-title">Podcast Pé na Nuvem</h1>
+      <p style="color:#595959;margin-top:-0.5rem;margin-bottom:1.35rem;">
         Episódios curtos e diretos em áudio (base solo + convidados ocasionais), sempre acompanhados
         de referências práticas e código no GitHub.
       </p>
+
+      <div class="hero-card" style="margin-bottom:2rem;padding:1.25rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+          <div>
+            <strong style="font-size:1.05rem;">Pé na Nuvem no Spotify</strong>
+            <div style="font-size:0.84rem;color:#7f7f7f;">Ouça direto aqui ou siga o programa no Spotify</div>
+          </div>
+          <a
+            href="https://open.spotify.com/show/5VQyQXEuQuho8IbmUtk4nu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Ouvir no Spotify
+          </a>
+        </div>
+        <iframe
+          style="border-radius:12px;"
+          src="https://open.spotify.com/embed/show/5VQyQXEuQuho8IbmUtk4nu?utm_source=generator&theme=0"
+          width="100%"
+          height="352"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Podcast Pé na Nuvem no Spotify"
+        ></iframe>
+      </div>
 
       {rendered.map(({ ep, Content }) => (
         <article class="hero-card" style="margin-bottom:1.75rem;">
@@ -64,8 +91,8 @@ const fmtDate = (d: Date) =>
                 Código / Labs no GitHub
               </a>
             )}
-            <a href="https://nas.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Comunidade no Nas.io
+            <a href="/membros/" class="btn btn-primary">
+              Área de Membros
             </a>
           </div>
         </article>
