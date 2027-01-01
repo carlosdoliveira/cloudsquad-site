@@ -46,17 +46,24 @@
     <!-- State: Logged In -->
     <div id="cs-ai-auth" class="cs-ai-body" hidden>
       <div class="cs-ai-top-row">
-        <select id="cs-ai-mode" class="cs-ai-select" aria-label="Modo do tutor">
-          <option value="qa">Dúvida + fontes</option>
-          <option value="quiz">Quiz + Gabarito</option>
-          <option value="lab">Lab + Gabarito</option>
-        </select>
+        <span class="cs-ai-top-label">Pergunte livremente sobre o blog</span>
         <span id="cs-ai-quota-pill" class="cs-ai-quota">Carregando cota…</span>
       </div>
 
       <div id="cs-ai-messages" class="cs-ai-messages">
         <div class="cs-ai-msg is-bot">
-          Olá! Pergunte qualquer coisa sobre <strong>este artigo</strong> ou sobre Azure, Terraform, DevOps, CAF e FinOps. Você também pode escolher <strong>Quiz</strong> ou <strong>Lab</strong> acima.
+          Olá! Pergunte qualquer coisa sobre <strong>este artigo</strong> ou sobre Azure, Terraform, DevOps, CAF e FinOps. Escolha um atalho abaixo ou escreva sua pergunta:
+        </div>
+        <div class="cs-ai-chips" id="cs-ai-chips">
+          <button type="button" class="cs-ai-chip" data-prompt="Explique os pontos principais deste artigo de forma clara e indique fontes oficiais para aprofundar.">
+            💡 Resumo + fontes
+          </button>
+          <button type="button" class="cs-ai-chip" data-prompt="Crie um quiz com 3 perguntas objetivas (A–D) sobre este artigo e inclua o gabarito em Markdown ao final.">
+            📝 Quiz + gabarito
+          </button>
+          <button type="button" class="cs-ai-chip" data-prompt="Proponha um cenário prático de laboratório mão na massa baseado neste artigo, com passos e gabarito em Markdown ao final.">
+            🧪 Lab + gabarito
+          </button>
         </div>
       </div>
 
@@ -91,7 +98,16 @@
   const form = document.getElementById('cs-ai-form') as HTMLFormElement | null;
   const input = document.getElementById('cs-ai-input') as HTMLInputElement | null;
   const sendBtn = document.getElementById('cs-ai-send') as HTMLButtonElement | null;
-  const modeSel = document.getElementById('cs-ai-mode') as HTMLSelectElement | null;
+  const chipsBox = document.getElementById('cs-ai-chips');
+
+  chipsBox?.querySelectorAll<HTMLButtonElement>('.cs-ai-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const prompt = chip.dataset.prompt || '';
+      if (!prompt || !input || !form) return;
+      input.value = prompt;
+      form.requestSubmit();
+    });
+  });
 
   let initialized = false;
   let isLoggedIn = false;
@@ -191,7 +207,6 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mode: modeSel?.value || 'qa',
           articleTitle,
           articleContext,
           question: q,

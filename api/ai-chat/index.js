@@ -151,7 +151,7 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const { mode = "qa", articleTitle = "", articleContext = "", question = "" } = req.body || {};
+  const { articleTitle = "", articleContext = "", question = "" } = req.body || {};
   const cleanQ = String(question || "").trim();
   if (!cleanQ) {
     context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Digite uma pergunta." } };
@@ -188,15 +188,15 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const modeInstructions = {
-    qa: "Responda à dúvida de forma clara, prática e objetiva, citando fontes oficiais (Microsoft Learn / Terraform Docs) quando aplicável.",
-    quiz: "Crie um quiz de 3 questões objetivas (A–D) sobre o tema/artigo e inclua ao final a seção **Gabarito** em Markdown com justificativa curta.",
-    lab: "Proponha 1 cenário prático de laboratório mão na massa (objetivo, pré-requisitos, passos e validação) e inclua ao final **Gabarito / Solução** em Markdown.",
-  };
+  const qLower = cleanQ.toLowerCase();
+  const mode = /\b(lab|laborat[oó]rio|exerc[ií]cio pr[aá]tico|cen[aá]rio pr[aá]tico)\b/.test(qLower)
+    ? "lab"
+    : /\b(quiz|quest[oõ]es|simulado|teste meus conhecimentos|perguntas de m[uú]ltipla)\b/.test(qLower)
+    ? "quiz"
+    : "qa";
 
   const userPrompt = [
-    `Modo: ${mode}`,
-    `Instrução: ${modeInstructions[mode] || modeInstructions.qa}`,
+    `Instrução: responda diretamente à pergunta do usuário. Se ele pedir quiz, crie questões objetivas A–D com seção **Gabarito** em Markdown ao final. Se pedir laboratório, crie um cenário mão na massa com passos, validação e seção **Gabarito / Solução** em Markdown ao final. Se for dúvida técnica, explique com clareza e cite fontes oficiais.`,
     `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
     `<user_question>\n${cleanQ}\n</user_question>`,
   ].join("\n");
