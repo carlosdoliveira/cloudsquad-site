@@ -19,60 +19,85 @@ const fmtDate = (d: Date) =>
           <span class="hero-eyebrow">Acesso autenticado</span>
           <h1 class="section-title" style="margin-bottom:0.35rem;">Área de Membros CloudSquad</h1>
           <p style="margin:0;color:#595959;">
-            Conteúdo reservado para membros autenticados via GitHub.
+            Conteúdo gratuito reservado para membros autenticados via GitHub.
             <span id="member-badge" style="font-weight:600;color:#3f3f3f;"></span>
           </p>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <a href="/membros/pro/" class="btn btn-primary">Acessar Squad Pro</a>
+          <a href="/artigos/" class="btn btn-outline">Explorar artigos</a>
           <a href="/.auth/logout?post_logout_redirect_uri=/" class="btn btn-outline">Sair</a>
         </div>
       </div>
 
       <div class="cards-grid">
+        <!-- Newsletter Email + OTP Card -->
+        <article class="hero-card" id="nl-otp-card">
+          <h3>Newsletter CloudSquad</h3>
+          <h2 style="font-size:1.18rem;margin-bottom:0.45rem;">Receba novidades no seu e-mail</h2>
+          <p style="color:#595959;font-size:0.9rem;margin-bottom:0.85rem;">
+            Como o login do GitHub nem sempre compartilha seu e-mail, confirme aqui com um código OTP de 6 dígitos.
+          </p>
+
+          <div id="nl-status" style="font-size:0.86rem;color:#595959;margin-bottom:0.65rem;">Verificando status…</div>
+
+          <form id="nl-email-form" style="display:flex;gap:0.45rem;flex-wrap:wrap;" hidden>
+            <input
+              id="nl-email-input"
+              type="email"
+              required
+              placeholder="voce@empresa.com"
+              style="flex:1;min-width:190px;padding:0.48rem 0.7rem;border:1px solid #d1d5db;border-radius:7px;font-size:0.88rem;"
+            />
+            <button type="submit" class="btn btn-primary" style="padding:0.48rem 0.9rem;font-size:0.85rem;">
+              Enviar código
+            </button>
+          </form>
+
+          <form id="nl-otp-form" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.55rem;" hidden>
+            <input
+              id="nl-otp-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              required
+              placeholder="000000"
+              style="width:120px;padding:0.48rem 0.7rem;border:1px solid #d1d5db;border-radius:7px;font-size:0.92rem;letter-spacing:0.18em;text-align:center;"
+            />
+            <button type="submit" class="btn btn-primary" style="padding:0.48rem 0.9rem;font-size:0.85rem;">
+              Confirmar OTP
+            </button>
+          </form>
+
+          <div id="nl-feedback" style="font-size:0.83rem;margin-top:0.6rem;"></div>
+        </article>
+
         <article class="hero-card">
           <h3>Checklist de Arquitetura</h3>
-          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Azure Landing Zone & Governança (CAF)</h2>
+          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Azure Landing Zone &amp; Governança (CAF)</h2>
           <p style="color:#595959;font-size:0.93rem;">
             Pontos obrigatórios antes de colocar produção na nuvem: Management Groups, RBAC, Azure Policy,
             DNS privado, Private Endpoints e orçamento/FinOps.
           </p>
           <ul style="font-size:0.88rem;color:#3f3f3f;padding-left:1.15rem;margin:0;">
             <li>Separar assinaturas por plataforma vs. workload</li>
-            <li>Tags obrigatórias via Azure Policy (`owner`, `env`, `cost-center`)</li>
+            <li>Tags obrigatórias via Azure Policy (<code>owner</code>, <code>env</code>, <code>cost-center</code>)</li>
             <li>Budgets e alertas em 50%, 80% e 100%</li>
             <li>Private Endpoint + Private DNS Zone centralizado no Hub</li>
           </ul>
         </article>
 
         <article class="hero-card">
-          <h3>Bastidores do Podcast</h3>
-          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Notas técnicas do Episódio #01</h2>
+          <h3>Laboratórios &amp; Tutor IA</h3>
+          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Estude de forma prática</h2>
           <p style="color:#595959;font-size:0.93rem;">
-            A arquitetura real usada para tirar o CloudSquad do Ghost offline e voltar no ar com custo
-            próximo de zero e nota A+ em segurança.
-          </p>
-          <ul style="font-size:0.88rem;color:#3f3f3f;padding-left:1.15rem;margin:0;">
-            <li>Astro 7 estático (`dist/` de 1,7 MB, build em ~3s)</li>
-            <li>Mídia no Azure Blob Storage (`cloudsquad/ghost-content`)</li>
-            <li>Headers A+ (HSTS 1y, CSP, Permissions-Policy, COOP/CORP)</li>
-            <li>Auth nativa GitHub no Azure SWA Free</li>
-          </ul>
-        </article>
-
-        <article class="hero-card">
-          <h3>Comunidade & Benefícios</h3>
-          <h2 style="font-size:1.18rem;margin-bottom:0.5rem;">Próximos passos</h2>
-          <p style="color:#595959;font-size:0.93rem;">
-            Participe da comunidade no Nas.io e acompanhe os novos episódios e repositórios de laboratórios.
+            Use o botão <strong>✦ Perguntar à IA</strong> no canto inferior direito para tirar dúvidas,
+            gerar quizzes interativos e praticar cenários de laboratório em qualquer artigo.
           </p>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
-            <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Comunidade Nas.io
-            </a>
-            <a href={theme.links.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <a href={theme.links.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               GitHub Labs
             </a>
+            <a href="/privacidade-e-ia/" class="btn btn-outline">Privacidade &amp; IA</a>
           </div>
         </article>
       </div>
@@ -107,16 +132,5 @@ const fmtDate = (d: Date) =>
     </div>
   </section>
 
-  <script>
-    fetch('/.auth/me')
-      .then((r) => r.json())
-      .then((data) => {
-        const p = data?.clientPrincipal;
-        const badge = document.getElementById('member-badge');
-        if (badge && p?.userDetails) {
-          badge.textContent = `• Logado como @${p.userDetails}`;
-        }
-      })
-      .catch(() => {});
-  </script>
+  <script src="/js/member-newsletter.js" defer></script>
 </BaseLayout>

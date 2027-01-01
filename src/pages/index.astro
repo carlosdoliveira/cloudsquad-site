@@ -18,7 +18,7 @@ const fmtDate = (d: Date) =>
   d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<BaseLayout title={`${theme.siteName} — Azure, Terraform, DevOps & Podcast`}>
+<BaseLayout title={`${theme.siteName} — Azure, Terraform & DevOps`}>
   <section class="hero">
     <div class="container hero-grid">
       <div>
@@ -26,28 +26,25 @@ const fmtDate = (d: Date) =>
         <h1>{theme.hero.title}</h1>
         <p>{theme.hero.subtitle}</p>
         <div class="hero-actions">
-          <a href="/podcast/" class="btn btn-primary">Ouvir o Podcast</a>
-          <a href="/artigos/" class="btn btn-outline">
+          <a href="/artigos/" class="btn btn-primary">
             {theme.features.showArchiveCount ? `Explorar acervo (${posts.length} artigos)` : 'Explorar acervo'}
           </a>
+          <a href="/membros/" class="btn btn-outline">Entrar na Área de Membros</a>
         </div>
       </div>
 
-      {theme.features.showPodcastOnHome && latestEpisode && (
-        <aside class="hero-card">
-          <h3>Último episódio • EP #{String(latestEpisode.data.episodeNumber).padStart(2, '0')}</h3>
-          <h2 style="font-size:1.25rem;margin-bottom:0.6rem;">{latestEpisode.data.title}</h2>
-          <p>{latestEpisode.data.description}</p>
-          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-            <a href="/podcast/" class="btn btn-primary">Abrir episódio</a>
-            {latestEpisode.data.githubUrl && (
-              <a href={latestEpisode.data.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Ver labs no GitHub
-              </a>
-            )}
-          </div>
-        </aside>
-      )}
+      <aside class="hero-card">
+        <h3>Grátis para membros</h3>
+        <h2 style="font-size:1.25rem;margin-bottom:0.6rem;">Tutor IA + Quizzes + Labs</h2>
+        <p>
+          Entre gratuitamente com sua conta do GitHub para tirar dúvidas sobre os artigos,
+          gerar quizzes interativos e praticar com cenários de laboratório.
+        </p>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="/membros/" class="btn btn-primary">Acessar agora</a>
+          <a href="/privacidade-e-ia/" class="btn btn-outline">Privacidade &amp; IA</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -94,18 +91,14 @@ const fmtDate = (d: Date) =>
     <section class="section section-alt">
       <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;">
         <div style="max-width:60ch;">
-          <h2 class="section-title" style="margin-bottom:0.6rem;">Comunidade & Biblioteca Freemium</h2>
+          <h2 class="section-title" style="margin-bottom:0.6rem;">Área de Membros CloudSquad</h2>
           <p style="margin:0;color:#595959;">
-            Conteúdo aberto no podcast e no GitHub para todo mundo. Para quem quer acelerar em produção,
-            conheça as camadas <strong>Insider</strong> e <strong>Squad Pro</strong> com bastidores,
-            módulos Terraform prontos e comunidade no <strong>Nas.io</strong>.
+            Conteúdo aberto para toda a comunidade. Cadastre-se gratuitamente com GitHub para
+            receber a newsletter e usar o Tutor IA nos artigos.
           </p>
         </div>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <a href="/comunidade/" class="btn btn-outline">Ver planos</a>
-          <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Entrar no Nas.io
-          </a>
+          <a href="/membros/" class="btn btn-primary">Entrar gratuitamente</a>
         </div>
       </div>
     </section>

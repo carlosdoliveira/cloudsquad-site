@@ -82,14 +82,9 @@ const themeVars = `
         <Logo />
         <nav class="site-nav" aria-label="Navegação principal">
           <a href="/" class={pathname === '/' ? 'active' : ''}>Início</a>
-          <a href="/podcast/" class={pathname.startsWith('/podcast') ? 'active' : ''}>Podcast</a>
           <a href="/artigos/" class={pathname.startsWith('/artigos') ? 'active' : ''}>Artigos</a>
-          <a href="/comunidade/" class={pathname.startsWith('/comunidade') ? 'active' : ''}>Planos</a>
-          <a href="/membros/" class={pathname.startsWith('/membros') ? 'active' : ''}>Membros</a>
           <a href="/sobre/" class={pathname.startsWith('/sobre') ? 'active' : ''}>Sobre</a>
-          <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="nav-cta">
-            {theme.links.communityLabel}
-          </a>
+          <a href="/membros/" class="nav-cta">Área de Membros</a>
         </nav>
       </div>
     </header>
@@ -107,8 +102,8 @@ const themeVars = `
         <div style="display:flex;gap:1rem;flex-wrap:wrap;">
           <a href={theme.links.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={theme.links.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="/podcast/">Podcast</a>
-          <a href="/comunidade/">Planos</a>
+          <a href="/artigos/">Artigos</a>
+          <a href="/membros/">Membros</a>
           <a href="/privacidade-e-ia/">Privacidade &amp; IA</a>
           <a href="/admin/" style="color:#7f7f7f;">Admin</a>
         </div>
@@ -117,35 +112,6 @@ const themeVars = `
 
     <AiTutorWidget />
 
-    <script>
-      const TIER_LABELS: Record<string, string> = {
-        public: 'Visitante (Público)',
-        free: 'Membro Gratuito',
-        insider: 'Membro Insider (R$ 29/mês)',
-        pro: 'Membro Squad Pro (R$ 69/mês)',
-      };
-      const params = new URLSearchParams(window.location.search);
-      const fromUrl = params.get('as');
-      if (fromUrl && TIER_LABELS[fromUrl]) {
-        localStorage.setItem('cs_impersonate_tier', fromUrl);
-      }
-      const current = localStorage.getItem('cs_impersonate_tier');
-      const banner = document.getElementById('impersonation-banner');
-      const label = document.getElementById('impersonation-label');
-      const exitBtn = document.getElementById('impersonation-exit');
-      if (current && TIER_LABELS[current] && banner && label) {
-        banner.style.display = 'block';
-        label.textContent = `Modo simulação (preview visual): visualizando como ${TIER_LABELS[current]}`;
-        document.documentElement.dataset.previewTier = current;
-      }
-      exitBtn?.addEventListener('click', () => {
-        localStorage.removeItem('cs_impersonate_tier');
-        if (window.location.search.includes('as=')) {
-          window.location.href = window.location.pathname;
-        } else {
-          window.location.reload();
-        }
-      });
-    </script>
+    <script src="/js/site-impersonation.js" defer></script>
   </body>
 </html>

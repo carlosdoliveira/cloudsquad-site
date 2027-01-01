@@ -16,6 +16,6 @@ Depois de um tempo offline, o **CloudSquad** está de volta — agora fora do Gh
 
 - **Novo formato:** episódios curtos em áudio + laboratórios práticos no GitHub.
 - **Acervo preservado:** os 79 artigos publicados desde 2016 continuam acessíveis com as mesmas URLs.
-- **Próximo passo:** acompanhar os novos episódios e entrar na comunidade no Nas.io.
+- **Próximo passo:** acompanhar os novos artigos e entrar gratuitamente na Área de Membros do CloudSquad.
 
-> **Como enviar:** revise o texto, mude `status` para `ready` e copie o conteúdo para disparar no **Nas.io** (ou Brevo/Buttondown).
+> **Como enviar:** revise o texto, mude `status` para `ready` e envie via CloudSquad Studio (Mailgun).

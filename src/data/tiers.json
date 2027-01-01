@@ -1,51 +1,21 @@
 {
   "currency": "BRL",
-  "updatedAt": "2026-12-31",
-  "provider": "Nas.io",
+  "updatedAt": "2027-01-01",
+  "provider": "CloudSquad",
   "tiers": [
     {
       "id": "free",
       "name": "Gratuito",
       "priceMonthly": 0,
       "badge": "Aberto",
-      "summary": "Acesso livre ao podcast semanal, artigos técnicos e laboratórios públicos no GitHub.",
-      "ctaLabel": "Começar grátis",
-      "ctaUrl": "https://nas.io",
+      "summary": "Acesso livre ao acervo de artigos técnicos, laboratórios públicos no GitHub e Tutor IA (10 perguntas/dia).",
+      "ctaLabel": "Entrar grátis",
+      "ctaUrl": "/membros/",
       "features": [
-        "Episódios públicos do Podcast CloudSquad",
         "Acervo completo de artigos técnicos",
         "Repositórios e labs públicos no GitHub",
-        "Newsletter resumida mensal"
-      ]
-    },
-    {
-      "id": "insider",
-      "name": "Insider",
-      "priceMonthly": 29,
-      "badge": "Popular",
-      "summary": "Para quem quer se aprofundar com bastidores, checklists e notas técnicas completas.",
-      "ctaLabel": "Assinar Insider",
-      "ctaUrl": "https://nas.io",
-      "features": [
-        "Tudo do plano Gratuito",
-        "Notas de bastidores e decisões de arquitetura de cada episódio",
-        "Checklists e guias rápidos para Azure, CAF e FinOps",
-        "Comunidade privada no Nas.io"
-      ]
-    },
-    {
-      "id": "pro",
-      "name": "Squad Pro",
-      "priceMonthly": 69,
-      "badge": "Completo",
-      "summary": "Biblioteca prática 'copie e adapte' com módulos Terraform e laboratórios guiados.",
-      "ctaLabel": "Assinar Squad Pro",
-      "ctaUrl": "https://nas.io",
-      "features": [
-        "Tudo do plano Insider",
-        "Biblioteca de módulos Terraform e templates prontos para produção",
-        "Laboratórios guiados de arquitetura e migração",
-        "Prioridade na sugestão de temas e sessões ocasionais de Q&A"
+        "Tutor IA nos artigos (10 perguntas/dia)",
+        "Newsletter CloudSquad"
       ]
     }
   ]

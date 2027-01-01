@@ -1,7 +1,7 @@
 {
   "siteName": "CloudSquad",
   "tagline": "Do zero à nuvem",
-  "description": "CloudSquad — Azure, Terraform, DevOps, podcast prático e laboratórios mão na massa por Carlos Oliveira.",
+  "description": "CloudSquad — Azure, Terraform, DevOps e laboratórios mão na massa por Carlos Oliveira.",
   "colors": {
     "primary": "#ff7d44",
     "primaryLight": "#ffa852",
@@ -11,18 +11,18 @@
     "textMuted": "#7f7f7f"
   },
   "links": {
-    "communityUrl": "https://nas.io",
-    "communityLabel": "Comunidade",
+    "communityUrl": "/membros/",
+    "communityLabel": "Área de Membros",
     "githubUrl": "https://github.com/carlosdoliveira",
     "linkedinUrl": "https://linkedin.com/in/carlosdoliveira",
     "spotifyShowUrl": "https://open.spotify.com/show/5VQyQXEuQuho8IbmUtk4nu",
-    "newsletterProviderUrl": "https://nas.io",
+    "newsletterProviderUrl": "/membros/",
     "mediaBaseUrl": "https://cloudsquad.blob.core.windows.net/ghost-content"
   },
   "hero": {
-    "eyebrow": "Nova fase • Áudio + Mão na massa",
+    "eyebrow": "Azure • Terraform • DevOps • Tutor IA",
     "title": "Cloud computing direto ao ponto, sem enrolação.",
-    "subtitle": "O novo CloudSquad une episódios curtos de podcast em áudio, laboratórios práticos de Azure, Terraform e DevOps no GitHub e um acervo técnico completo para quem constrói e opera em nuvem."
+    "subtitle": "Laboratórios práticos de Azure, Terraform e DevOps no GitHub, acervo técnico completo e um Tutor IA interativo com quizzes e cenários para quem constrói e opera em nuvem."
   },
   "analytics": {
     "clarityProjectId": "",
@@ -30,8 +30,8 @@
     "cloudflareBeaconToken": ""
   },
   "features": {
-    "showPodcastOnHome": true,
-    "showCommunityCta": true,
+    "showPodcastOnHome": false,
+    "showCommunityCta": false,
     "showArchiveCount": true
   }
 }

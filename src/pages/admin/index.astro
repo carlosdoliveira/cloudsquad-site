@@ -78,7 +78,7 @@ const analyticsConfigured = Boolean(
             Spotify Creators
           </a>
           <a href={theme.links.communityUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            Nas.io
+            Membros
           </a>
           <a href="/.auth/logout?post_logout_redirect_uri=/" class="btn btn-outline">
             Sair
@@ -225,7 +225,7 @@ const analyticsConfigured = Boolean(
             <a href="/?as=pro" class="btn btn-primary">Squad Pro</a>
           </div>
           <p style="font-size:0.78rem;color:#7f7f7f;margin-top:0.85rem;margin-bottom:0;">
-            Nota: controle criptográfico real de acesso pago é feito fora do estático (via Nas.io).
+            Nota: controle criptográfico real de acesso é feito via GitHub Auth no Azure SWA.
           </p>
         </div>
 
@@ -342,7 +342,7 @@ const analyticsConfigured = Boolean(
         <strong>Transparência da stack gratuita (Astro + GitHub Free + Azure SWA Free):</strong>
         <ul style="margin:0.45rem 0 0;padding-left:1.2rem;color:#595959;">
           <li><strong>100% nativo aqui:</strong> edição visual via Pages CMS, gerenciador de mídia/imagens, agendador diário via GitHub Actions, editor de tema (<code>theme.json</code>), métricas editoriais do acervo e preview/simulação de camadas.</li>
-          <li><strong>Requer serviço externo (sem servidor próprio):</strong> tráfego/cliques reais (Microsoft Clarity, GA4 ou Cloudflare Web Analytics em <code>theme.json</code>), plays/retenção de áudio (Spotify for Creators), cobrança/login real de membros (Nas.io) e disparo de e-mail em massa (Nas.io/Brevo/Buttondown).</li>
+          <li><strong>Requer serviço externo (sem servidor próprio):</strong> tráfego/cliques reais (Microsoft Clarity, GA4 ou Cloudflare Web Analytics em <code>theme.json</code>), cobrança futura e disparo de e-mail em massa (Mailgun / Brevo).</li>
         </ul>
       </div>
     </div>

@@ -1,71 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import tiersData from '../data/tiers.json';
-import theme from '../data/theme.json';
 ---
 
-<BaseLayout
-  title="Comunidade & Planos — CloudSquad"
-  description="Conheça as camadas do CloudSquad: conteúdo aberto gratuito, bastidores Insider e biblioteca prática Squad Pro."
->
+<BaseLayout title="Comunidade — CloudSquad" noIndex={true}>
   <section class="section">
-    <div class="container">
-      <h1 class="section-title">Comunidade & Planos</h1>
-      <p style="color:#595959;margin-top:-0.5rem;margin-bottom:2rem;max-width:65ch;">
-        O podcast e o acervo principal continuam abertos. As camadas pagas são gerenciadas via
-        <strong>{tiersData.provider}</strong> para entregar bastidores, templates Terraform e comunidade sem atrito.
-      </p>
-
-      <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        {tiersData.tiers.map((tier) => {
-          const isHighlight = tier.id === 'insider';
-          return (
-            <article
-              class="hero-card tier-card"
-              data-tier-id={tier.id}
-              style={`display:flex;flex-direction:column;border-top-color:${isHighlight ? theme.colors.primary : '#e8e2dc'};`}
-            >
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-                <h2 style="font-size:1.3rem;margin:0;">{tier.name}</h2>
-                {tier.badge && <span class="tag">{tier.badge}</span>}
-              </div>
-
-              <div style="font-size:2rem;font-weight:600;color:#3f3f3f;margin:0.35rem 0 0.75rem;">
-                {tier.priceMonthly === 0 ? (
-                  'Grátis'
-                ) : (
-                  <>
-                    R$ {tier.priceMonthly}
-                    <span style="font-size:0.9rem;font-weight:400;color:#7f7f7f;">/mês</span>
-                  </>
-                )}
-              </div>
-
-              <p style="color:#595959;font-size:0.95rem;margin-bottom:1rem;">{tier.summary}</p>
-
-              <ul style="padding-left:1.15rem;margin:0 0 1.4rem;color:#3f3f3f;font-size:0.92rem;flex:1;">
-                {tier.features.map((f) => (
-                  <li style="margin-bottom:0.4rem;">{f}</li>
-                ))}
-              </ul>
-
-              <a
-                href={tier.ctaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={isHighlight ? 'btn btn-primary' : 'btn btn-outline'}
-                style="justify-content:center;"
-              >
-                {tier.ctaLabel}
-              </a>
-            </article>
-          );
-        })}
+    <div class="container-narrow">
+      <div class="hero-card" style="text-align:center;padding:2.5rem 2rem;">
+        <span class="hero-eyebrow">Em reformulação</span>
+        <h1 style="font-size:1.8rem;margin:0.5rem 0 0.75rem;">Novos formatos em breve</h1>
+        <p style="color:#595959;max-width:52ch;margin:0 auto 1.5rem;">
+          Por enquanto, todo o acervo técnico do CloudSquad e o acesso à Área de Membros (incluindo
+          newsletter e Tutor IA) estão disponíveis gratuitamente via conta GitHub.
+        </p>
+        <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+          <a href="/artigos/" class="btn btn-primary">Explorar artigos</a>
+          <a href="/membros/" class="btn btn-outline">Área de Membros</a>
+        </div>
       </div>
-
-      <p style="font-size:0.85rem;color:#7f7f7f;margin-top:1.75rem;">
-        Atualizado em {tiersData.updatedAt}. Os planos e textos são editáveis diretamente via <code>src/data/tiers.json</code> ou Pages CMS.
-      </p>
     </div>
   </section>
 </BaseLayout>

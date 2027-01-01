@@ -19,6 +19,6 @@ Neste episódio inaugural, explico a virada de chave do **CloudSquad**: sair de 
 
 - **Áudio direto ao ponto:** episódios solo de 15 a 25 minutos sobre problemas reais de produção, arquitetura Azure, FinOps e decisões de negócio.
 - **Mão na massa com código:** cada episódio conectado a um repositório público no GitHub com exemplos reproduzíveis.
-- **Comunidade e camada freemium:** playbooks, módulos Terraform prontos para adaptar e bastidores técnicos no Nas.io.
+- **Comunidade e laboratórios:** playbooks, módulos Terraform prontos para adaptar e bastidores técnicos no GitHub e na Área de Membros.
 
 > **Como ativar o player:** assim que publicar no **Spotify for Creators**, copie o link de embed e cole no campo `spotifyEmbedUrl` no frontmatter deste arquivo.
