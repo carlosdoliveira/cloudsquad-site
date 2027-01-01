@@ -126,6 +126,97 @@
       .replace(/\n/g, '<br>');
   }
 
+  function renderQuizCard(container: HTMLElement, quiz: any) {
+    const qs = quiz.questions || [];
+    let idx = 0;
+    let score = 0;
+
+    const draw = () => {
+      if (!msgs) return;
+      if (idx >= qs.length) {
+        const pct = Math.round((score / qs.length) * 100);
+        container.innerHTML = `
+          <div class="cs-qz">
+            <div class="cs-qz-head">
+              <strong>${escHtml(quiz.title || 'Quiz concluído')}</strong>
+              <span class="cs-qz-step">Resultado</span>
+            </div>
+            <div class="cs-qz-score">
+              <div class="cs-qz-score-num">${score}/${qs.length} (${pct}%)</div>
+              <p>${pct >= 70 ? 'Mandou bem! Domínio sólido do tema.' : 'Vale revisar os pontos abaixo e tentar novamente.'}</p>
+            </div>
+            <button type="button" class="btn btn-primary cs-qz-next" data-qz-retry>Refazer quiz</button>
+          </div>
+        `;
+        container.querySelector('[data-qz-retry]')?.addEventListener('click', () => {
+          idx = 0; score = 0; draw();
+        });
+        msgs.scrollTop = msgs.scrollHeight;
+        return;
+      }
+
+      const q = qs[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+      const pct = Math.round(((idx + 1) / qs.length) * 100);
+      container.innerHTML = `
+        <div class="cs-qz">
+          <div class="cs-qz-head">
+            <strong>${escHtml(quiz.title || 'Quiz')}</strong>
+            <span class="cs-qz-step">${idx + 1}/${qs.length}</span>
+          </div>
+          <div class="cs-qz-progress"><div style="width:${pct}%"></div></div>
+          <div class="cs-qz-q">${escHtml(q.question)}</div>
+          <div class="cs-qz-opts">
+            ${q.options.map((opt: string, oi: number) => `
+              <button type="button" class="cs-qz-opt" data-oi="${oi}">
+                <span class="cs-qz-let">${letters[oi] || oi + 1}</span>
+                <span>${escHtml(opt.replace(/^[A-D]\)\s*/i, ''))}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="cs-qz-fb" hidden></div>
+          <button type="button" class="btn btn-primary cs-qz-next" data-qz-next hidden>
+            ${idx + 1 < qs.length ? 'Próxima pergunta →' : 'Ver resultado →'}
+          </button>
+        </div>
+      `;
+
+      const optBtns = Array.from(container.querySelectorAll<HTMLButtonElement>('.cs-qz-opt'));
+      const fb = container.querySelector<HTMLElement>('.cs-qz-fb');
+      const nextBtn = container.querySelector<HTMLButtonElement>('[data-qz-next]');
+
+      optBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.oi);
+          const correct = chosen === q.answerIndex;
+          if (correct) score++;
+
+          optBtns.forEach((b, bi) => {
+            b.disabled = true;
+            if (bi === q.answerIndex) b.classList.add('is-correct');
+            else if (bi === chosen && !correct) b.classList.add('is-wrong');
+          });
+
+          if (fb) {
+            fb.hidden = false;
+            fb.className = `cs-qz-fb ${correct ? 'is-ok' : 'is-bad'}`;
+            fb.innerHTML = `<strong>${correct ? '✅ Correto!' : '❌ Não foi dessa vez.'}</strong> ${escHtml(q.explanation || '')}`;
+          }
+          if (nextBtn) nextBtn.hidden = false;
+          msgs.scrollTop = msgs.scrollHeight;
+        });
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        idx++;
+        draw();
+      });
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+
+    draw();
+  }
+
   function updateQuota(q: any) {
     if (!quotaPill || !q) return;
     quotaPill.textContent = `${String(q.tier).toUpperCase()}: ${q.used}/${q.limit} · ${q.remaining} restantes`;
@@ -217,6 +308,10 @@
         botBubble.classList.add('is-error');
         botBubble.textContent = data?.error || 'Não foi possível responder agora.';
         if (data?.quota) updateQuota(data.quota);
+      } else if (data.quiz && Array.isArray(data.quiz.questions) && data.quiz.questions.length > 0) {
+        botBubble.classList.add('is-quiz');
+        renderQuizCard(botBubble, data.quiz);
+        if (data.quota) updateQuota(data.quota);
       } else {
         botBubble.innerHTML = miniMd(data.answer || '');
         if (data.quota) updateQuota(data.quota);

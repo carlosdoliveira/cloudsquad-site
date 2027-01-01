@@ -195,11 +195,20 @@ module.exports = async function (context, req) {
     ? "quiz"
     : "qa";
 
-  const userPrompt = [
-    `Instrução: responda diretamente à pergunta do usuário. Se ele pedir quiz, crie questões objetivas A–D com seção **Gabarito** em Markdown ao final. Se pedir laboratório, crie um cenário mão na massa com passos, validação e seção **Gabarito / Solução** em Markdown ao final. Se for dúvida técnica, explique com clareza e cite fontes oficiais.`,
-    `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
-    `<user_question>\n${cleanQ}\n</user_question>`,
-  ].join("\n");
+  const userPrompt = mode === "quiz"
+    ? [
+        `Instrução: crie um quiz interativo de 3 questões objetivas sobre o artigo/pergunta.`,
+        `RESPONDA APENAS COM JSON VÁLIDO (sem markdown, sem crases):`,
+        `{"type":"quiz","title":"...","questions":[{"question":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]}`,
+        `Cada pergunta deve ter exatamente 4 opções em português brasileiro, sem prefixos A)/B) duplicados, e answerIndex de 0 a 3.`,
+        `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
+        `<user_question>\n${cleanQ}\n</user_question>`,
+      ].join("\n")
+    : [
+        `Instrução: responda diretamente à pergunta do usuário. Se ele pedir laboratório, crie um cenário mão na massa com passos, validação e seção **Gabarito / Solução** em Markdown ao final. Se for dúvida técnica, explique com clareza e cite fontes oficiais.`,
+        `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
+        `<user_question>\n${cleanQ}\n</user_question>`,
+      ].join("\n");
 
   const candidates = primaryDep === fallbackDep ? [primaryDep] : [primaryDep, fallbackDep];
   let lastErr = "";
@@ -232,12 +241,36 @@ module.exports = async function (context, req) {
       const nextCount = quota.used + 1;
       await saveQuota(container, principal.userId, tier, quota.usage_date, nextCount);
 
+      let quiz = null;
+      if (mode === "quiz") {
+        try {
+          const cleaned = answer.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+            const validQs = parsed.questions
+              .filter((q) => q && typeof q.question === "string" && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answerIndex))
+              .map((q) => ({
+                question: q.question,
+                options: q.options.slice(0, 4).map(String),
+                answerIndex: Math.max(0, Math.min(q.options.length - 1, q.answerIndex)),
+                explanation: String(q.explanation || ""),
+              }));
+            if (validQs.length > 0) {
+              quiz = { type: "quiz", title: String(parsed.title || "Quiz CloudSquad"), questions: validQs };
+            }
+          }
+        } catch {
+          quiz = null;
+        }
+      }
+
       context.res = {
         status: 200,
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
         body: {
           ok: true,
           mode,
+          quiz,
           answer,
           quota: {
             ...quota,
