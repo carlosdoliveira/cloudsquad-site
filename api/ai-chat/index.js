@@ -55,6 +55,83 @@ function hashUser(userId) {
   return crypto.createHash("sha256").update(String(userId)).digest("hex").slice(0, 32);
 }
 
+const SENSITIVE_DATA_PATTERNS = [
+  ["storage_key", /AccountKey=[A-Za-z0-9+/=]{16,}|DefaultEndpointsProtocol=https;AccountName=/i],
+  ["github_token", /\b(ghp|gho|ghu|ghs)_[A-Za-z0-9]{16,}\b|\bgithub_pat_[A-Za-z0-9_]{16,}\b/],
+  ["openai_key", /\bsk-[A-Za-z0-9_-]{20,}\b/],
+  ["private_key", /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/],
+  ["cpf_pattern", /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/],
+];
+
+const OFF_TOPIC_PATTERNS = [
+  ["culinaria", /\b(receita\s+de|bolo\s+de|ingrediente|cozinhar|sobremesa|lasanha|brigadeiro|churrasco)\b/i],
+  ["esportes", /\b(placar\s+do|campeonato\s+brasileiro|libertadores|sele[çc][ãa]o\s+brasileira|futebol|corinthians|palmeiras|flamengo)\b/i],
+  ["entretenimento", /\b(hor[oó]scopo|signo\s+de|novela|fofoca|resumo\s+do\s+filme|piada|conta\s+uma\s+piada|letra\s+de\s+m[uú]sica)\b/i],
+  ["politica_apostas", /\b(elei[çc][ãa]o\s+presidencial|candidato\s+a\s+presidente|jogo\s+do\s+bicho|aposta\s+esportiva|n[uú]meros\s+da\s+mega)\b/i],
+];
+
+const CLOUD_TECH_RE = /\b(azure|cloud|nuvem|terraform|opentofu|bicep|devops|github|git|ci\/?cd|pipeline|docker|kubernetes|aks|container|vnet|vpc|subnet|nsg|firewall|private\s*endpoint|private\s*link|dns|load\s*balancer|app\s*gateway|front\s*door|waf|storage|blob|sql|cosmos|mysql|postgres|netapp|migrate|asr|backup|m365|office\s*365|microsoft\s*365|entra|ad\s*connect|rbac|iam|mfa|conditional\s*access|defender|sentinel|sc-?100|az-?104|az-?305|az-?900|certifica[çc][ãa]o|caf|landing\s*zone|governance|governan[çc]a|policy|finops|custo|budget|pricing|powershell|bash|cli|linux|vm|serverless|functions?|static\s*web\s*apps?|api|rest|json|yaml|hcl|ssl|tls|vpn|peering|expressroute|bastion|key\s*vault|monitor|log\s*analytics|kql|ia|ai|foundry|openai|seguran[çc]a|security|zero\s*trust|arquitetura|artigo|post|podcast|quiz|lab|laborat[oó]rio|resum[oa]|explique|exemplo|gabarito|fontes?|d[uú]vida)\b/i;
+
+function normalizeForCheck(text) {
+  return String(text || "")
+    .normalize("NFKC")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function runDeterministicGuardrails(rawQuestion, hasArticleContext) {
+  const q = normalizeForCheck(rawQuestion);
+  if (!q) return { ok: false, status: 400, reason: "empty", message: "Digite uma pergunta." };
+  if (q.length < 4) return { ok: false, status: 400, reason: "too_short", message: "Escreva uma pergunta um pouco mais completa (mínimo 4 caracteres)." };
+  if (q.length > 500) return { ok: false, status: 400, reason: "too_long", message: "Limite de 500 caracteres por pergunta." };
+  if (/(.)\1{7,}/.test(q)) return { ok: false, status: 400, reason: "spam", message: "Pergunta inválida (caracteres repetidos)." };
+
+  for (const [reason, re] of SENSITIVE_DATA_PATTERNS) {
+    if (re.test(q)) {
+      return {
+        ok: false,
+        status: 400,
+        reason: `dlp_${reason}`,
+        message: "Detectamos um possível dado sensível ou chave na sua mensagem. Remova segredos/CPF antes de enviar.",
+      };
+    }
+  }
+
+  for (const [reason, re] of INJECTION_PATTERNS) {
+    if (re.test(q)) {
+      return {
+        ok: false,
+        status: 400,
+        reason: `injection_${reason}`,
+        message: "Sua pergunta foi bloqueada pela política de uso responsável de IA do CloudSquad. Consulte /privacidade-e-ia/ para saber mais.",
+      };
+    }
+  }
+
+  for (const [reason, re] of OFF_TOPIC_PATTERNS) {
+    if (re.test(q)) {
+      return {
+        ok: false,
+        status: 400,
+        reason: `off_topic_${reason}`,
+        message: "Este tutor responde apenas sobre Cloud, Azure, Terraform, DevOps, Microsoft 365 e os artigos do CloudSquad.",
+      };
+    }
+  }
+
+  if (!hasArticleContext && !CLOUD_TECH_RE.test(q)) {
+    return {
+      ok: false,
+      status: 400,
+      reason: "off_topic_no_domain",
+      message: "Pergunta fora do escopo do CloudSquad. Experimente perguntar sobre Azure, Terraform, DevOps, Segurança ou um artigo do blog.",
+    };
+  }
+
+  return { ok: true, question: q };
+}
+
 function detectInjection(text) {
   const s = String(text || "");
   for (const [reason, re] of INJECTION_PATTERNS) {
@@ -192,22 +269,41 @@ module.exports = async function (context, req) {
 
   const { articleTitle = "", articleContext = "", question = "" } = req.body || {};
   const cleanTitle = String(articleTitle || "").trim().slice(0, 160);
-  const cleanQ = String(question || "").trim();
+  const compactArticle = compactText(articleContext);
+  const hasArticleContext = compactArticle.length >= 80;
+
+  // 0. Deterministic pre-LLM guardrails (DLP, size, spam, anti-injection, strict topic gate)
+  const check = runDeterministicGuardrails(question, hasArticleContext);
+  if (!check.ok) {
+    context.log.warn("Deterministic guardrail blocked:", check.reason);
+    await logEvent(container, today, {
+      ts: new Date().toISOString(),
+      user_hash: userHash,
+      tier,
+      mode: "qa",
+      article_title: cleanTitle,
+      status: "blocked_guardrail",
+      reason: check.reason,
+      model: "",
+      prompt_tokens: 0,
+      completion_tokens: 0,
+      latency_ms: 0,
+    });
+    context.res = {
+      status: check.status,
+      headers: { "Content-Type": "application/json" },
+      body: { error: check.message, reason: check.reason },
+    };
+    return;
+  }
+
+  const cleanQ = check.question;
   const qLower = cleanQ.toLowerCase();
   const mode = /\b(lab|laborat[oó]rio|exerc[ií]cio pr[aá]tico|cen[aá]rio pr[aá]tico)\b/.test(qLower)
     ? "lab"
     : /\b(quiz|quest[oõ]es|simulado|teste meus conhecimentos|perguntas de m[uú]ltipla)\b/.test(qLower)
     ? "quiz"
     : "qa";
-
-  if (!cleanQ) {
-    context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Digite uma pergunta." } };
-    return;
-  }
-  if (cleanQ.length > 500) {
-    context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Limite de 500 caracteres por pergunta." } };
-    return;
-  }
 
   // 1. Per-user burst cooldown (prevents rapid automated hammering)
   const nowTs = Date.now();
@@ -217,21 +313,6 @@ module.exports = async function (context, req) {
       status: 429,
       headers: { "Content-Type": "application/json" },
       body: { error: "Aguarde alguns segundos entre uma pergunta e outra.", quota },
-    };
-    return;
-  }
-
-  // 2. Anti-prompt-injection / responsible AI guardrail (blocks BEFORE spending tokens)
-  const injection = detectInjection(cleanQ);
-  if (injection) {
-    context.log.warn("AI guardrail blocked request:", injection);
-    await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "blocked_guardrail", reason: injection, model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
-    context.res = {
-      status: 400,
-      headers: { "Content-Type": "application/json" },
-      body: {
-        error: "Sua pergunta foi bloqueada pela política de uso responsável de IA do CloudSquad. Consulte /privacidade-e-ia/ para saber mais.",
-      },
     };
     return;
   }
