@@ -224,9 +224,19 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const tier = resolveTier(principal.userRoles || []);
+function getSaoPauloDateKey(date = new Date()) {
+  // Returns YYYY-MM-DD in America/Sao_Paulo (BRT/BRST) so quotas reset at 00:00 Brasília time
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+const tier = resolveTier(principal.userRoles || []);
   const userHash = hashUser(principal.userId);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getSaoPauloDateKey();
   const limit = TIER_LIMITS[tier] || 10;
   const container = await getQuotaContainer();
   const userBlob = `${today}/${userHash}.json`;
@@ -239,7 +249,7 @@ module.exports = async function (context, req) {
     used: Number(userRec.count || 0),
     limit,
     remaining: Math.max(0, limit - Number(userRec.count || 0)),
-    reset_at: `${today}T23:59:59Z`,
+    reset_at: `${today} 23:59 (BRT)`,
   };
 
   // GET -> return current quota without consuming
@@ -377,7 +387,7 @@ module.exports = async function (context, req) {
       status: 503,
       headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
       body: {
-        error: "O Tutor IA atingiu a capacidade diária global de proteção de uso. Tente novamente amanhã (UTC).",
+        error: "O Tutor IA atingiu a capacidade diária global de proteção de uso. Tente novamente amanhã (BRT).",
         quota,
       },
     };
