@@ -1411,3 +1411,48 @@ a:visited {
 .cs-qz-score { text-align: center; padding: 0.65rem 0.4rem; }
 .cs-qz-score-num { font-size: 1.45rem; font-weight: 800; color: #c24614; }
 .cs-qz-score p { margin: 0.3rem 0 0; font-size: 0.84rem; color: #475569; }
+
+/* Newsletter Contextual CTA Banner */
+.cs-nl-banner {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fffaf6 0%, #ffffff 100%);
+  border: 1px solid #f2d5be;
+  border-left: 4px solid var(--cs-orange, #FF7D44);
+  border-radius: 12px;
+}
+.cs-nl-banner[hidden] { display: none !important; }
+.cs-nl-banner-text {
+  max-width: 56ch;
+}
+.cs-nl-banner-text strong {
+  display: block;
+  font-size: 1.02rem;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+.cs-nl-banner-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #595959;
+  line-height: 1.45;
+}
+.cs-nl-banner .btn {
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  .cs-nl-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cs-nl-banner .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}

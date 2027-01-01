@@ -30,12 +30,12 @@ const fmtDate = (d: Date) =>
       </div>
 
       <div class="cards-grid">
-        <!-- Newsletter Email + OTP Card -->
+        <!-- Newsletter Email + OTP Card (Step 2 hidden until valid email + Enviar Código) -->
         <article class="hero-card" id="nl-otp-card">
           <h3>Newsletter CloudSquad</h3>
           <h2 style="font-size:1.18rem;margin-bottom:0.45rem;">Receba novidades no seu e-mail</h2>
           <p style="color:#595959;font-size:0.9rem;margin-bottom:0.85rem;">
-            Como o login do GitHub nem sempre compartilha seu e-mail, confirme aqui com um código OTP de 6 dígitos.
+            Como o login do GitHub nem sempre compartilha seu e-mail, informe abaixo para receber um código de verificação.
           </p>
 
           <div id="nl-status" style="font-size:0.86rem;color:#595959;margin-bottom:0.65rem;">Verificando status…</div>
@@ -48,25 +48,12 @@ const fmtDate = (d: Date) =>
               placeholder="voce@empresa.com"
               style="flex:1;min-width:190px;padding:0.48rem 0.7rem;border:1px solid #d1d5db;border-radius:7px;font-size:0.88rem;"
             />
-            <button type="submit" class="btn btn-primary" style="padding:0.48rem 0.9rem;font-size:0.85rem;">
-              Enviar código
+            <button id="nl-send-btn" type="submit" class="btn btn-primary" style="padding:0.48rem 0.9rem;font-size:0.85rem;">
+              Enviar Código
             </button>
           </form>
 
-          <form id="nl-otp-form" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.55rem;" hidden>
-            <input
-              id="nl-otp-input"
-              type="text"
-              inputmode="numeric"
-              maxlength="6"
-              required
-              placeholder="000000"
-              style="width:120px;padding:0.48rem 0.7rem;border:1px solid #d1d5db;border-radius:7px;font-size:0.92rem;letter-spacing:0.18em;text-align:center;"
-            />
-            <button type="submit" class="btn btn-primary" style="padding:0.48rem 0.9rem;font-size:0.85rem;">
-              Confirmar OTP
-            </button>
-          </form>
+          <div id="nl-otp-slot"></div>
 
           <div id="nl-feedback" style="font-size:0.83rem;margin-top:0.6rem;"></div>
         </article>

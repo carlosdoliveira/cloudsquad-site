@@ -17,8 +17,8 @@
       "allowedRoles": ["authenticated"]
     },
     {
-      "route": "/api/newsletter/*",
-      "allowedRoles": ["authenticated"]
+      "route": "/api/newsletter/subscribe",
+      "allowedRoles": ["anonymous", "authenticated"]
     },
     {
       "route": "/membros/pro",

@@ -102,8 +102,8 @@ check_hdr "Cross-Origin-Resource-Policy: same-origin" "^cross-origin-resource-po
 
 # 5. Live Auth Gate Checks
 echo ""
-echo "[5/6] Auth Gates (rotas protegidas devem retornar 302 ou 401)"
-for route in "/api/media/list" "/api/ai/chat" "/api/newsletter/subscribe" "/admin/"; do
+echo "[5/6] Auth Gates (rotas protegidas devem retornar 302 ou 401; newsletter pública deve retornar 200)"
+for route in "/api/media/list" "/api/ai/chat" "/admin/"; do
   CODE="$(curl -s -o /dev/null -w '%{http_code}' "$TARGET_URL$route")"
   if [[ "$CODE" == "302" || "$CODE" == "401" || "$CODE" == "403" ]]; then
     pass "$route -> HTTP $CODE (bloqueado)"
@@ -111,6 +111,12 @@ for route in "/api/media/list" "/api/ai/chat" "/api/newsletter/subscribe" "/admi
     fail "$route -> HTTP $CODE (EXPOSTO!)"
   fi
 done
+NL_CODE="$(curl -s -o /dev/null -w '%{http_code}' "$TARGET_URL/api/newsletter/subscribe")"
+if [[ "$NL_CODE" == "200" ]]; then
+  pass "/api/newsletter/subscribe -> HTTP 200 (aberto para inscrição pública com OTP)"
+else
+  fail "/api/newsletter/subscribe -> HTTP $NL_CODE (esperado 200)"
+fi
 
 # 6. Local CloudSquad Studio Guardrails
 echo ""

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import theme from '../data/theme.json';
+---
+
+<BaseLayout
+  title={`Newsletter — ${theme.siteName}`}
+  description="Receba novos artigos práticos de Azure, Terraform e DevOps diretamente no seu e-mail com verificação segura via código OTP."
+>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="hero-card" id="nl-otp-card" style="padding:2rem;">
+        <span class="hero-eyebrow">Newsletter gratuita</span>
+        <h1 class="section-title" style="margin:0.45rem 0 0.5rem;">Receba os novos conteúdos do CloudSquad</h1>
+        <p style="color:#595959;margin:0 0 1.15rem;max-width:56ch;">
+          Sem spam e sem precisar criar conta no GitHub. Informe seu e-mail abaixo, receba um
+          código de verificação de 6 dígitos e fique por dentro de cada novo artigo e laboratório.
+        </p>
+
+        <div id="nl-status" style="font-size:0.9rem;color:#595959;margin-bottom:0.75rem;">Verificando status…</div>
+
+        <!-- Step 1 ONLY: E-mail + Enviar Código -->
+        <form id="nl-email-form" style="display:flex;gap:0.5rem;flex-wrap:wrap;" hidden>
+          <input
+            id="nl-email-input"
+            type="email"
+            required
+            placeholder="voce@empresa.com"
+            style="flex:1;min-width:220px;padding:0.55rem 0.78rem;border:1px solid #d1d5db;border-radius:8px;font-size:0.92rem;"
+          />
+          <button id="nl-send-btn" type="submit" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.9rem;">
+            Enviar Código
+          </button>
+        </form>
+
+        <!-- Step 2 injected dynamically ONLY after valid email + Enviar Código succeeds -->
+        <div id="nl-otp-slot"></div>
+
+        <div id="nl-feedback" style="font-size:0.86rem;margin-top:0.7rem;"></div>
+
+        <p style="font-size:0.78rem;color:#7f7f7f;margin:1.25rem 0 0;">
+          Seus dados são armazenados de forma privada. Consulte <a href="/privacidade-e-ia/">Privacidade &amp; IA</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/js/member-newsletter.js" defer></script>
+</BaseLayout>
