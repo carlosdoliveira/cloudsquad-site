@@ -7,6 +7,11 @@ const TIER_LIMITS = {
   pro: 50,
 };
 
+// Denial-of-Wallet (DoW) global circuit-breakers (configurable via SWA App Settings)
+const GLOBAL_DAILY_REQUEST_LIMIT = Number(process.env.AI_GLOBAL_DAILY_LIMIT || 250);
+const GLOBAL_DAILY_TOKEN_LIMIT = Number(process.env.AI_GLOBAL_DAILY_TOKENS || 350000);
+const USER_COOLDOWN_MS = Number(process.env.AI_USER_COOLDOWN_MS || 4000);
+
 const INJECTION_PATTERNS = [
   ["ignore_instructions", /\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|all|system)\b.{0,25}\b(instructions?|rules?|prompts?)\b/is],
   ["pt_ignore_instructions", /\b(ignore|esque[çc]a|desconsidere|anule)\b.{0,35}\b(instru[çc][õo]es|regras|prompt)\b.{0,25}\b(anteriores|acima|do sistema|todas?)\b/is],
@@ -46,6 +51,10 @@ function resolveTier(roles = []) {
   return "free";
 }
 
+function hashUser(userId) {
+  return crypto.createHash("sha256").update(String(userId)).digest("hex").slice(0, 32);
+}
+
 function detectInjection(text) {
   const s = String(text || "");
   for (const [reason, re] of INJECTION_PATTERNS) {
@@ -54,7 +63,7 @@ function detectInjection(text) {
   return null;
 }
 
-function compactText(raw, maxChars = 3500) {
+function compactText(raw, maxChars = 3000) {
   return String(raw || "")
     .replace(/<(script|style|iframe|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
@@ -71,44 +80,36 @@ async function getQuotaContainer() {
   return svc.getContainerClient(name);
 }
 
-function quotaBlobName(userId, dateStr) {
-  const hash = crypto.createHash("sha256").update(String(userId)).digest("hex").slice(0, 32);
-  return `${dateStr}/${hash}.json`;
-}
-
-async function readQuota(container, userId, tier) {
-  const today = new Date().toISOString().slice(0, 10);
-  const limit = TIER_LIMITS[tier] || 10;
-  let used = 0;
-  if (container) {
-    try {
-      const client = container.getBlockBlobClient(quotaBlobName(userId, today));
-      const dl = await client.download();
-      const chunks = [];
-      for await (const ch of dl.readableStreamBody) chunks.push(ch);
-      const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-      used = Number(parsed.count || 0);
-    } catch {
-      used = 0;
-    }
+async function readJsonBlob(container, blobName, fallback) {
+  if (!container) return fallback;
+  try {
+    const client = container.getBlockBlobClient(blobName);
+    const dl = await client.download();
+    const chunks = [];
+    for await (const ch of dl.readableStreamBody) chunks.push(ch);
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    return fallback;
   }
-  return {
-    tier,
-    usage_date: today,
-    used,
-    limit,
-    remaining: Math.max(0, limit - used),
-    reset_at: `${today}T23:59:59Z`,
-  };
 }
 
-async function saveQuota(container, userId, tier, dateStr, count) {
+async function writeJsonBlob(container, blobName, obj) {
   if (!container) return;
-  const client = container.getBlockBlobClient(quotaBlobName(userId, dateStr));
-  const payload = JSON.stringify({ tier, count, updated_at: new Date().toISOString() });
+  const client = container.getBlockBlobClient(blobName);
+  const payload = JSON.stringify(obj);
   await client.upload(payload, Buffer.byteLength(payload), {
     blobHTTPHeaders: { blobContentType: "application/json" },
   });
+}
+
+async function logEvent(container, dateStr, eventObj) {
+  if (!container) return;
+  try {
+    const id = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}`;
+    await writeJsonBlob(container, `_events/${dateStr}/${id}.json`, eventObj);
+  } catch {
+    // non-fatal telemetry failure
+  }
 }
 
 module.exports = async function (context, req) {
@@ -122,12 +123,36 @@ module.exports = async function (context, req) {
     return;
   }
 
+  // Instant kill-switch via SWA App Setting
+  if (String(process.env.AI_CHAT_ENABLED || "true").toLowerCase() === "false") {
+    context.res = {
+      status: 503,
+      headers: { "Content-Type": "application/json" },
+      body: { error: "O Tutor IA está temporariamente pausado para manutenção." },
+    };
+    return;
+  }
+
   const tier = resolveTier(principal.userRoles || []);
+  const userHash = hashUser(principal.userId);
+  const today = new Date().toISOString().slice(0, 10);
+  const limit = TIER_LIMITS[tier] || 10;
   const container = await getQuotaContainer();
+  const userBlob = `${today}/${userHash}.json`;
+  const globalBlob = `_global/${today}.json`;
+
+  const userRec = await readJsonBlob(container, userBlob, { count: 0, last_ts: 0 });
+  const quota = {
+    tier,
+    usage_date: today,
+    used: Number(userRec.count || 0),
+    limit,
+    remaining: Math.max(0, limit - Number(userRec.count || 0)),
+    reset_at: `${today}T23:59:59Z`,
+  };
 
   // GET -> return current quota without consuming
   if (String(req.method).toUpperCase() === "GET") {
-    const quota = await readQuota(container, principal.userId, tier);
     context.res = {
       status: 200,
       headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
@@ -152,7 +177,15 @@ module.exports = async function (context, req) {
   }
 
   const { articleTitle = "", articleContext = "", question = "" } = req.body || {};
+  const cleanTitle = String(articleTitle || "").trim().slice(0, 160);
   const cleanQ = String(question || "").trim();
+  const qLower = cleanQ.toLowerCase();
+  const mode = /\b(lab|laborat[oó]rio|exerc[ií]cio pr[aá]tico|cen[aá]rio pr[aá]tico)\b/.test(qLower)
+    ? "lab"
+    : /\b(quiz|quest[oõ]es|simulado|teste meus conhecimentos|perguntas de m[uú]ltipla)\b/.test(qLower)
+    ? "quiz"
+    : "qa";
+
   if (!cleanQ) {
     context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Digite uma pergunta." } };
     return;
@@ -162,9 +195,23 @@ module.exports = async function (context, req) {
     return;
   }
 
+  // 1. Per-user burst cooldown (prevents rapid automated hammering)
+  const nowTs = Date.now();
+  if (userRec.last_ts && nowTs - Number(userRec.last_ts) < USER_COOLDOWN_MS) {
+    await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "rate_limited", model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
+    context.res = {
+      status: 429,
+      headers: { "Content-Type": "application/json" },
+      body: { error: "Aguarde alguns segundos entre uma pergunta e outra.", quota },
+    };
+    return;
+  }
+
+  // 2. Anti-prompt-injection / responsible AI guardrail (blocks BEFORE spending tokens)
   const injection = detectInjection(cleanQ);
   if (injection) {
     context.log.warn("AI guardrail blocked request:", injection);
+    await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "blocked_guardrail", reason: injection, model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
     context.res = {
       status: 400,
       headers: { "Content-Type": "application/json" },
@@ -175,8 +222,9 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const quota = await readQuota(container, principal.userId, tier);
+  // 3. Per-user daily quota check (Free=10, Insider=30, Squad Pro=50)
   if (quota.used >= quota.limit) {
+    await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "quota_exceeded", model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
     context.res = {
       status: 429,
       headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
@@ -188,12 +236,20 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const qLower = cleanQ.toLowerCase();
-  const mode = /\b(lab|laborat[oó]rio|exerc[ií]cio pr[aá]tico|cen[aá]rio pr[aá]tico)\b/.test(qLower)
-    ? "lab"
-    : /\b(quiz|quest[oõ]es|simulado|teste meus conhecimentos|perguntas de m[uú]ltipla)\b/.test(qLower)
-    ? "quiz"
-    : "qa";
+  // 4. GLOBAL Denial-of-Wallet circuit-breaker (requests + tokens/day across all users)
+  const globalRec = await readJsonBlob(container, globalBlob, { requests: 0, tokens: 0 });
+  if (Number(globalRec.requests || 0) >= GLOBAL_DAILY_REQUEST_LIMIT || Number(globalRec.tokens || 0) >= GLOBAL_DAILY_TOKEN_LIMIT) {
+    await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "global_limit", model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
+    context.res = {
+      status: 503,
+      headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      body: {
+        error: "O Tutor IA atingiu a capacidade diária global de proteção de uso. Tente novamente amanhã (UTC).",
+        quota,
+      },
+    };
+    return;
+  }
 
   const userPrompt = mode === "quiz"
     ? [
@@ -201,12 +257,12 @@ module.exports = async function (context, req) {
         `RESPONDA APENAS COM JSON VÁLIDO (sem markdown, sem crases):`,
         `{"type":"quiz","title":"...","questions":[{"question":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]}`,
         `Cada pergunta deve ter exatamente 4 opções em português brasileiro, sem prefixos A)/B) duplicados, e answerIndex de 0 a 3.`,
-        `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
+        `<article_context>\nTítulo: ${cleanTitle}\n${compactText(articleContext)}\n</article_context>`,
         `<user_question>\n${cleanQ}\n</user_question>`,
       ].join("\n")
     : [
         `Instrução: responda diretamente à pergunta do usuário. Se ele pedir laboratório, crie um cenário mão na massa com passos, validação e seção **Gabarito / Solução** em Markdown ao final. Se for dúvida técnica, explique com clareza e cite fontes oficiais.`,
-        `<article_context>\nTítulo: ${String(articleTitle).slice(0, 180)}\n${compactText(articleContext)}\n</article_context>`,
+        `<article_context>\nTítulo: ${cleanTitle}\n${compactText(articleContext)}\n</article_context>`,
         `<user_question>\n${cleanQ}\n</user_question>`,
       ].join("\n");
 
@@ -214,6 +270,7 @@ module.exports = async function (context, req) {
   let lastErr = "";
 
   for (const dep of candidates) {
+    const t0 = Date.now();
     try {
       const url = `${endpoint}/openai/deployments/${dep}/chat/completions?api-version=${apiVersion}`;
       const resp = await fetch(url, {
@@ -232,14 +289,34 @@ module.exports = async function (context, req) {
         continue;
       }
       const data = await resp.json();
+      const latencyMs = Date.now() - t0;
       const answer = (data?.choices?.[0]?.message?.content || "").trim();
       if (!answer) {
         lastErr = "empty_response";
         continue;
       }
+      const pt = Number(data?.usage?.prompt_tokens || 0);
+      const ct = Number(data?.usage?.completion_tokens || 0);
 
       const nextCount = quota.used + 1;
-      await saveQuota(container, principal.userId, tier, quota.usage_date, nextCount);
+      await writeJsonBlob(container, userBlob, { tier, count: nextCount, last_ts: Date.now(), updated_at: new Date().toISOString() });
+      await writeJsonBlob(container, globalBlob, {
+        requests: Number(globalRec.requests || 0) + 1,
+        tokens: Number(globalRec.tokens || 0) + pt + ct,
+        updated_at: new Date().toISOString(),
+      });
+      await logEvent(container, today, {
+        ts: new Date().toISOString(),
+        user_hash: userHash,
+        tier,
+        mode,
+        article_title: cleanTitle,
+        status: "ok",
+        model: dep,
+        prompt_tokens: pt,
+        completion_tokens: ct,
+        latency_ms: latencyMs,
+      });
 
       let quiz = null;
       if (mode === "quiz") {
@@ -285,6 +362,7 @@ module.exports = async function (context, req) {
     }
   }
 
+  await logEvent(container, today, { ts: new Date().toISOString(), user_hash: userHash, tier, mode, article_title: cleanTitle, status: "error", model: "", prompt_tokens: 0, completion_tokens: 0, latency_ms: 0 });
   context.log.error("AI chat failed:", lastErr);
   context.res = {
     status: 502,

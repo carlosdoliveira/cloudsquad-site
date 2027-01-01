@@ -47,6 +47,8 @@ import theme from '../data/theme.json';
         <ul>
           <li><strong>Autenticação:</strong> realizada via GitHub pelo Azure Static Web Apps. Não armazenamos sua senha.</li>
           <li><strong>Contador diário de cota:</strong> armazenamos apenas um <strong>hash SHA-256</strong> do identificador do usuário + contagem diária em um container privado no Azure Blob Storage (<code>ai-quotas</code>, sem acesso público).</li>
+          <li><strong>Métricas agregadas e anônimas:</strong> registramos apenas tipo de solicitação (dúvida, quiz ou lab), título do artigo, camada, status (sucesso/bloqueio/limite) e consumo de tokens para melhorar os conteúdos — <strong>o texto completo da sua pergunta não é salvo</strong>.</li>
+          <li><strong>Proteção contra abuso (custo):</strong> além da cota individual diária, aplicamos intervalo mínimo entre perguntas e um teto diário global de capacidade para garantir estabilidade do serviço.</li>
           <li><strong>Processamento de IA:</strong> as perguntas são processadas via <strong>Azure AI Foundry</strong> (região <code>eastus2</code>) e <strong>não</strong> são usadas para treinar modelos públicos.</li>
           <li><strong>Não envie dados sensíveis:</strong> nunca cole senhas, chaves de API, connection strings, dados pessoais de clientes ou informações confidenciais no chat.</li>
         </ul>
