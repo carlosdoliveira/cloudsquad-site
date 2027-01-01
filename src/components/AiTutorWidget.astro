@@ -72,15 +72,16 @@
           id="cs-ai-input"
           type="text"
           class="cs-ai-input"
-          maxlength="1000"
+          maxlength="500"
           placeholder="Ex.: Explique o papel da Private DNS Zone…"
           required
         />
         <button id="cs-ai-send" type="submit" class="btn btn-primary cs-ai-send">Enviar</button>
       </form>
 
-      <div class="cs-ai-policy">
-        Não envie dados sensíveis. Uso exclusivo para Cloud/TI • <a href="/privacidade-e-ia/">Privacidade e IA</a>
+      <div class="cs-ai-policy" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <span>Não envie dados sensíveis • <a href="/privacidade-e-ia/">Privacidade e IA</a></span>
+        <span id="cs-ai-char-count" style="font-variant-numeric:tabular-nums;">0/500</span>
       </div>
     </div>
   </div>
@@ -97,8 +98,15 @@
   const msgs = document.getElementById('cs-ai-messages');
   const form = document.getElementById('cs-ai-form') as HTMLFormElement | null;
   const input = document.getElementById('cs-ai-input') as HTMLInputElement | null;
+  const charCount = document.getElementById('cs-ai-char-count');
   const sendBtn = document.getElementById('cs-ai-send') as HTMLButtonElement | null;
   const chipsBox = document.getElementById('cs-ai-chips');
+
+  const updateCharCount = () => {
+    if (!charCount || !input) return;
+    charCount.textContent = `${input.value.length}/500`;
+  };
+  input?.addEventListener('input', updateCharCount);
 
   chipsBox?.querySelectorAll<HTMLButtonElement>('.cs-ai-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -288,6 +296,7 @@
     msgs.scrollTop = msgs.scrollHeight;
 
     input.value = '';
+    updateCharCount();
     sendBtn.disabled = true;
 
     const articleTitle = document.querySelector('article h1')?.textContent?.trim() || document.title;

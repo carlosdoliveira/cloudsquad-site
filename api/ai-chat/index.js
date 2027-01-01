@@ -204,8 +204,8 @@ module.exports = async function (context, req) {
     context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Digite uma pergunta." } };
     return;
   }
-  if (cleanQ.length > 1000) {
-    context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Limite de 1.000 caracteres por pergunta." } };
+  if (cleanQ.length > 500) {
+    context.res = { status: 400, headers: { "Content-Type": "application/json" }, body: { error: "Limite de 500 caracteres por pergunta." } };
     return;
   }
 
