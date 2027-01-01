@@ -108,8 +108,10 @@
   const STORE_HIST = 'cs_ai_panel_history';
   const STORE_QUOTA = 'cs_ai_panel_quota';
 
-  type HistEntry = { role: 'user' | 'bot' | 'error'; text?: string; quiz?: any };
+  type QuizState = { idx: number; score: number; chosen: number | null };
+  type HistEntry = { role: 'user' | 'bot' | 'error'; text?: string; quiz?: any; quizState?: QuizState };
   let history: HistEntry[] = [];
+  const STORE_SCROLL = 'cs_ai_panel_scroll';
 
   const loadHistory = () => {
     try {
@@ -155,15 +157,14 @@
       .replace(/\n/g, '<br>');
   }
 
-  function renderQuizCard(container: HTMLElement, quiz: any) {
+  function renderQuizCard(container: HTMLElement, quiz: any, stateObj?: QuizState) {
     const qs = quiz.questions || [];
-    let idx = 0;
-    let score = 0;
+    const st: QuizState = stateObj || { idx: 0, score: 0, chosen: null };
 
     const draw = () => {
       if (!msgs) return;
-      if (idx >= qs.length) {
-        const pct = Math.round((score / qs.length) * 100);
+      if (st.idx >= qs.length) {
+        const pct = Math.round((st.score / qs.length) * 100);
         container.innerHTML = `
           <div class="cs-qz">
             <div class="cs-qz-head">
@@ -171,27 +172,27 @@
               <span class="cs-qz-step">Resultado</span>
             </div>
             <div class="cs-qz-score">
-              <div class="cs-qz-score-num">${score}/${qs.length} (${pct}%)</div>
+              <div class="cs-qz-score-num">${st.score}/${qs.length} (${pct}%)</div>
               <p>${pct >= 70 ? 'Mandou bem! Domínio sólido do tema.' : 'Vale revisar os pontos abaixo e tentar novamente.'}</p>
             </div>
             <button type="button" class="btn btn-primary cs-qz-next" data-qz-retry>Refazer quiz</button>
           </div>
         `;
         container.querySelector('[data-qz-retry]')?.addEventListener('click', () => {
-          idx = 0; score = 0; draw();
+          st.idx = 0; st.score = 0; st.chosen = null; saveHistory(); draw();
         });
         msgs.scrollTop = msgs.scrollHeight;
         return;
       }
 
-      const q = qs[idx];
+      const q = qs[st.idx];
       const letters = ['A', 'B', 'C', 'D'];
-      const pct = Math.round(((idx + 1) / qs.length) * 100);
+      const pct = Math.round(((st.idx + 1) / qs.length) * 100);
       container.innerHTML = `
         <div class="cs-qz">
           <div class="cs-qz-head">
             <strong>${escHtml(quiz.title || 'Quiz')}</strong>
-            <span class="cs-qz-step">${idx + 1}/${qs.length}</span>
+            <span class="cs-qz-step">${st.idx + 1}/${qs.length}</span>
           </div>
           <div class="cs-qz-progress"><div style="width:${pct}%"></div></div>
           <div class="cs-qz-q">${escHtml(q.question)}</div>
@@ -205,7 +206,7 @@
           </div>
           <div class="cs-qz-fb" hidden></div>
           <button type="button" class="btn btn-primary cs-qz-next" data-qz-next hidden>
-            ${idx + 1 < qs.length ? 'Próxima pergunta →' : 'Ver resultado →'}
+            ${st.idx + 1 < qs.length ? 'Próxima pergunta →' : 'Ver resultado →'}
           </button>
         </div>
       `;
@@ -214,30 +215,40 @@
       const fb = container.querySelector<HTMLElement>('.cs-qz-fb');
       const nextBtn = container.querySelector<HTMLButtonElement>('[data-qz-next]');
 
-      optBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const chosen = Number(btn.dataset.oi);
-          const correct = chosen === q.answerIndex;
-          if (correct) score++;
-
-          optBtns.forEach((b, bi) => {
-            b.disabled = true;
-            if (bi === q.answerIndex) b.classList.add('is-correct');
-            else if (bi === chosen && !correct) b.classList.add('is-wrong');
-          });
-
-          if (fb) {
-            fb.hidden = false;
-            fb.className = `cs-qz-fb ${correct ? 'is-ok' : 'is-bad'}`;
-            fb.innerHTML = `<strong>${correct ? '✅ Correto!' : '❌ Não foi dessa vez.'}</strong> ${escHtml(q.explanation || '')}`;
-          }
-          if (nextBtn) nextBtn.hidden = false;
-          msgs.scrollTop = msgs.scrollHeight;
+      const revealAnswer = (chosen: number) => {
+        const correct = chosen === q.answerIndex;
+        optBtns.forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === q.answerIndex) b.classList.add('is-correct');
+          else if (bi === chosen && !correct) b.classList.add('is-wrong');
         });
-      });
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `cs-qz-fb ${correct ? 'is-ok' : 'is-bad'}`;
+          fb.innerHTML = `<strong>${correct ? '✅ Correto!' : '❌ Não foi dessa vez.'}</strong> ${escHtml(q.explanation || '')}`;
+        }
+        if (nextBtn) nextBtn.hidden = false;
+      };
+
+      if (st.chosen !== null && st.chosen >= 0) {
+        revealAnswer(st.chosen);
+      } else {
+        optBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = Number(btn.dataset.oi);
+            st.chosen = chosen;
+            if (chosen === q.answerIndex) st.score++;
+            saveHistory();
+            revealAnswer(chosen);
+            msgs.scrollTop = msgs.scrollHeight;
+          });
+        });
+      }
 
       nextBtn?.addEventListener('click', () => {
-        idx++;
+        st.idx++;
+        st.chosen = null;
+        saveHistory();
         draw();
       });
       msgs.scrollTop = msgs.scrollHeight;
@@ -266,15 +277,22 @@
         b.className = 'cs-ai-msg is-bot is-error';
         b.textContent = item.text || '';
       } else if (item.quiz && Array.isArray(item.quiz.questions) && item.quiz.questions.length > 0) {
+        if (!item.quizState) item.quizState = { idx: 0, score: 0, chosen: null };
         b.className = 'cs-ai-msg is-bot is-quiz';
-        renderQuizCard(b, item.quiz);
+        renderQuizCard(b, item.quiz, item.quizState);
       } else {
         b.className = 'cs-ai-msg is-bot';
         b.innerHTML = miniMd(item.text || '');
       }
       msgs.appendChild(b);
     }
-    msgs.scrollTop = msgs.scrollHeight;
+    try {
+      const savedScroll = Number(sessionStorage.getItem(STORE_SCROLL) || 0);
+      msgs.scrollTop = savedScroll > 0 ? savedScroll : msgs.scrollHeight;
+    } catch { msgs.scrollTop = msgs.scrollHeight; }
+    msgs.addEventListener('scroll', () => {
+      try { sessionStorage.setItem(STORE_SCROLL, String(msgs.scrollTop)); } catch { /* ignore */ }
+    }, { passive: true });
   }
 
   async function initAuth() {
@@ -392,9 +410,10 @@
         saveHistory();
         if (data?.quota) updateQuota(data.quota);
       } else if (data.quiz && Array.isArray(data.quiz.questions) && data.quiz.questions.length > 0) {
+        const qState: QuizState = { idx: 0, score: 0, chosen: null };
         botBubble.classList.add('is-quiz');
-        renderQuizCard(botBubble, data.quiz);
-        history.push({ role: 'user', text: q }, { role: 'bot', quiz: data.quiz });
+        history.push({ role: 'user', text: q }, { role: 'bot', quiz: data.quiz, quizState: qState });
+        renderQuizCard(botBubble, data.quiz, qState);
         saveHistory();
         if (data.quota) updateQuota(data.quota);
       } else {
